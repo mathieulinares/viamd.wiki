@@ -71,7 +71,7 @@ Selects all atoms in the dataset
 ```Py
 # selects all atoms
 sel1 = all;
-sel2 = all();
+sel2 = all(); # The parenthesis is optional when we don't have any arguments
 ```
 
 ***protein*** (void) -> bitfield[N]
@@ -194,7 +194,25 @@ sel2 = residue({1,5,10:20});
 
 ***resid*** (int[] / irange[]) -> bitfield[N]
 
+Selects all atoms in residues that have a residue id corresponding to the supplied argument. Returns an array of bitfields of size N, where N is the number of residues that had matching indices. (*Note: This is the id, not the index in which residues were supplied in the dataset.)
+```Py
+# selects residues with id 1 through 3
+sel1 = resid(1:3);
+# selects residues with id 1, 5, and 10 through 13
+sel2 = resid({1,5,10:13});
+```
+
 ***chain*** (int[] / irange[] / string[]) -> bitfield[N]
+
+Selects all atoms in chains that match the supplied argument. Returns an array of bitfields of size N, where N is the number of chains that had matched. 
+If an **int** or **irange** is supplied, this is matched against the index of the chain.
+If strings are supplied, this is matched to the label of the chains.
+```Py
+# selects chains with index 1 to 3
+sel1 = chain(1:3);
+# selects chains that have labels 'A', 'B' or 'C'.
+sel2 = chain({'A','B','C'});
+```
 
 ### Dynamic Selectors ###
 Dynamic selectors are functions that generate selections (bitfields) but depend on the atomic positions and thus need to be re-evaluated for every trajectory frame.
@@ -216,6 +234,7 @@ sel2 = residue({1,5,10:20});
 The following functions compute atomic/molecular properties and all depend on the atomic positions. Thus they need to be evaluated for every trajectory frame.
 
 ***angle*** (float[3], float[3], float[3]) -> float
+
 
 ***distance*** (float[3], float[3]) -> float
 
