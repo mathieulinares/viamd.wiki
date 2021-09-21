@@ -6,6 +6,8 @@ VIAMD is developed in the Department for Media and Information Technology (LIU, 
 
 After loading a trajectory, you can navigate through it using the [animation window](https://github.com/scanberg/viamd/wiki/Windows#animation). Using the [script editor](https://github.com/scanberg/viamd/wiki/Windows#script-editor) and VIAMD [language](https://github.com/scanberg/viamd/wiki/Language), one can derive a series of geometrical parameters for a molecule or an ensemble of molecules. This parameters can then be followed in the [timeline](https://github.com/scanberg/viamd/wiki/Windows#timeline) and [distribution](https://github.com/scanberg/viamd/wiki/Windows#distribution) window.
  
+By using the [filtering](https://github.com/scanberg/viamd/wiki/Windows#timeline) in the timeline, you can compare your distribution for the full trajectory and for the filtered part of your trajectory. Alternatively, filtering in the distribution will be highlighted in the timeline. 
+
 representations
 
 Density
