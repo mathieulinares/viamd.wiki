@@ -8,20 +8,6 @@ To illustrate the functionalities of VIAM--MD, this manual will used as examples
 
 VIAMD is using a python based [language](https://github.com/scanberg/viamd/wiki/Language).... 
 
-# Loading structures
-VIAMD does not have restrictions for atom type and can visualize any residue (protein, DNA, organic molecule, solvent,…). However, we recommend to visualize only the essential part of your system and accordingly to remove solvent molecules and ions. 
-To load a PDB file, click on File>Load Data and choose your pdb file.
-To load a Gromacs geometry file click on File>Load Data and choose your .gro gromacs file.
-To load a trajectory file on top of the gromacs trajectory, click on File>Load Data and choose your .xtc gromacs file. Important: your xtc file must contain the same number of atom as the gro file.
-
-# Script window
-
-
-# Representations
-
-By clicking on Windows>Representations, you open the representation window where You can create/remove, enabled/disabled, clone and edit different representations for your system.
-
-
 
 
 
