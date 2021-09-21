@@ -1,14 +1,15 @@
-Welcome to the viamd wiki!
-
-![Environment](https://github.com/scanberg/viamd/wiki/img/viamd_environment.png)
-
 # About
 
 VIAMD is developed in the Department for Media and Information Technology (LIU, Norrköping). It allows a visual exploration of large-scale spatio-temporal molecular dynamics simulation data. VIAMD can read single or multiple PDB files as well as Gromacs files (gro + xtc).
 
-VIAMD is using a python based [language](https://github.com/scanberg/viamd/wiki/Language).... 
+![Environment](https://github.com/scanberg/viamd/wiki/img/viamd_environment.png)
 
-After 
+After loading a trajectory, you can navigate through it using the animation window. Using the script editor and VIAMD [language](https://github.com/scanberg/viamd/wiki/Language), one can derive a series of geometrical parameters for a molecule or an ensemble of molecules. This parameters can then be followed in the timeline and distribution window.
+ 
+representations
+
+Density
+
 
 VIAMD offers tool for recentering of your trajectory and selections
 
