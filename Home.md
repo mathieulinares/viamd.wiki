@@ -1,5 +1,7 @@
 Welcome to the viamd wiki!
 
+![Environment](https://github.com/scanberg/viamd/wiki/img/viamd_environment.png)
+
 # About
 
 VIAMD is developed in the Department for Media and Information Technology (LIU, Norrköping). It allows a visual exploration of large-scale spatio-temporal molecular dynamics simulation data. VIAMD can read single or multiple PDB files as well as Gromacs files (gro + xtc).
