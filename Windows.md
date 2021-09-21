@@ -11,6 +11,7 @@ You can type your selection and formula.
 
 # Timeline
 
+## Filtering
 
 
 # Distribution
