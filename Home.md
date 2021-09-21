@@ -25,5 +25,5 @@ To load a trajectory file on top of the gromacs trajectory, click on File>Load D
 
 # Representations
 
-By clicking on Windows>Representations, you open the representation window where You can create/remove, enabled/disabled, clone and edit different representations for your system.
+
 
