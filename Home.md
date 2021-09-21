@@ -6,7 +6,7 @@ VIAMD is developed in the Department for Media and Information Technology (LIU, 
 
 To illustrate the functionalities of VIAM--MD, this manual will used as examples two dataset: (A) a multiple PDB file of a poly-alanine chain; (B) a gromacs trajectory of luminescent probes in interaction with AB-amyloid. (More details in the dataset sections)
 
-VIAMD is using a python based langage.... 
+VIAMD is using a python based [language](https://github.com/scanberg/viamd/wiki/Language).... 
 
 # Loading structures
 VIAMD does not have restrictions for atom type and can visualize any residue (protein, DNA, organic molecule, solvent,…). However, we recommend to visualize only the essential part of your system and accordingly to remove solvent molecules and ions. 
