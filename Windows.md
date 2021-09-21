@@ -11,7 +11,7 @@ You can type your selection and formula.
 
 
 
-# Distributions
+# Distribution
 
 
 # Volume
