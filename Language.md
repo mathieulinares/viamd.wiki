@@ -1,7 +1,5 @@
-# Scripting Language #
-
 ## Overview ##
-The scripting language in VIAMD is designed as a declarative language meaning we declare variables and assign them values through expressions. There is no explicit control flow such as **for** **do/while**. Every statement must end up being assigned to a variable.
+The scripting language in VIAMD is designed as a declarative language meaning we declare variables and assign them values through expressions. There is no explicit control flow such as **for** **do/while**. Every statement must end up being assigned to a variable. Variables that involve computations specific to molecular structures become properties that can be visualized in the different windows within VIAMD.
 
 ## Types ##
 - string
