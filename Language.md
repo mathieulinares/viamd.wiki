@@ -137,7 +137,7 @@ sel2 = ion();
 
 ***type*** / ***name*** / ***label*** (string[]) -> bitfield
 
-Selects atoms with a label matching the supplied argument string (case sensetive).
+Selects atoms with a label matching the supplied argument string (case sensitive).
 ```Py
 # selects all atoms named CA
 sel1 = label("CA");
