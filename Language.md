@@ -45,9 +45,9 @@ Most functions have built-in visualizations to provide feedback on what action i
 
 ## Context System ##
 ### What is it ###
-Bitfields represent a collection of atoms. This collection of atoms may also serve as a context for doing operations. Imagine the following scenario: we would like to compute the angle between three specific atoms within a certain residue type.
+Bitfields represent a set of atoms, every bitfield may also serve as a context for operations. Imagine the following scenario: we would like to compute the angle between three specific atoms within a certain residue type.
 
-This can be realized with the following snippet.
+This can be realized by the usage of the keyword 'in' as shown in the following snippet:
 ```Py
 # Computes the angle between atoms 1,2,3 within all residues named "ALA"
 a1 = angle(1,2,3) in resname("ALA");
