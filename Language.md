@@ -142,7 +142,7 @@ Selects atoms with a label matching the supplied argument string (case sensitive
 # selects all atoms named CA
 sel1 = label("CA");
 # selects all atoms named SA2
-sel2 = name("SA2);
+sel2 = name("SA2");
 ```
 
 ***element*** (string[] / int[] / irange[]) -> bitfield
