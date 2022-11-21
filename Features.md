@@ -4,9 +4,6 @@ The spatial view shows graphical representation(s) of the molecular structure th
 # Animation
 In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the space bar to start and stop the animation. The speed slider can be used to tune the speed of the animation. Three sort of interpolation methods are provided: nearest, linear and cubic. The interpolation takes into account any periodic boundary conditions (PBC), we recommend the user to deperiodize the interpolated frame by ticking the Apply PDC box.  
 
-# Selection and interaction
-
-
 # Representations
 By clicking on Windows>Representations, you open the representation window where You can create/remove, enabled/disabled, clone and edit different representations for your system: A representation is comprised of a text-based filter using VIAMD [language](https://github.com/scanberg/viamd/wiki/Language), which evaluates into an atom visibility mask, a visualization type and a color scheme.
 
@@ -45,7 +42,21 @@ and is not guaranteed to be unique. The color is determined by hashing the id yi
 a pseudo-random color.
 
 
+# Selection and interaction
+## Remaping
+
+## Selection
+VIAMD supports different ways of selecting and interacting with the data through the different views, but all share some commonalities. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left-click of the mouse in combination with the SHIFT key. To unselect, SHIFT + right-click. With a right-click on the elected region and choosing the 
+
+## Recentering
+
+
+
+
+
 # Script Editor
+## Property Export
+
 
 # Timeline
 
