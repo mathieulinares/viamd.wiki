@@ -1,30 +1,51 @@
 # Spatial View
-The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](https://github.com/scanberg/viamd/wiki/Representations) window using filtering enabled by VIAMD [language](https://github.com/scanberg/viamd/wiki/Language).
+The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](https://github.com/scanberg/viamd/wiki/Features#Representations) window using filtering enabled by VIAMD [language](https://github.com/scanberg/viamd/wiki/Language). With left-click button of your mouse, you can rotate your 3D model while a right-click will allow translation. A double click on a atom, will recenter the view on this specific atom while a double click on empty will reinitialize the view. By hovering your mouse over an atom, you will find information regarding its number, type, residue, coordinate and so on...
 
 # Animation
+In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the space bar to start and stop the animation. The speed slider can be used to tune the speed of the animation. Three sort of interpolation methods are provided: nearest, linear and cubic. The interpolation takes into account any periodic boundary conditions (PBC), we recommend the user to deperiodize the interpolated frame by ticking the Apply PDC box.  
 
-By clicking on Windows>Representations, you open the representation window where You can create/remove, enabled/disabled, clone and edit different representations for your system.
+# Selection and interaction
 
-# Selection and Filtering
 
 # Representations
+By clicking on Windows>Representations, you open the representation window where You can create/remove, enabled/disabled, clone and edit different representations for your system: A representation is comprised of a text-based filter using VIAMD [language](https://github.com/scanberg/viamd/wiki/Language), which evaluates into an atom visibility mask, a visualization type and a color scheme.
+
+## Visualization Types
+• Spacefill - Atoms are visualized as spheres with a radius defined by the VDW-radius
+of the atomic element.
+• Licorice - Covalent bonds are visualized as capsules connecting atoms.
+• Ball & Stick - A combination of spheres and capsules.
+• Ribbons - The Protein Backbone splines are visualized using a rectangular profile pro-
+ducing flat ribbons.
+• Cartoon - The Protein Backbone splines are visualized using a profile based on its
+secondary structure, small circular (coil), elliptical (helix) and rectangular (sheet)
+
+## Color Mapping
+• Custom Color - Assign a user defined color.
+• CPK - Assign colors by element type, using a predefined palette: Oxygen: Red, Car-
+bon: Black/Gray, Nitrogen: Blue, Hydrogen: White, etc.
+• Atom Type/Label - Assign colors by the atoms label, the color is determined by hashing
+the atom label yielding a pseudo-random color.
+• Atom Index - Assign colors by atom index, the color is determined by hashing the
+unique atom index yielding a pseudo-random color.
+• Element Type - Assign colors by element type, the color is determined by hashing the
+element type yielding a pseudo-random color.
+• Residue Index - Assign colors by residue index, the color is determined by hashing the
+unique residue index yielding a pseudo-random color.
+• Residue Id - Assign colors by residue id, notice that the id is different than the index
+and is not guaranteed to be unique. The color is determined by hashing the id yielding
+a pseudo-random color.
 
 # Script Editor
 
-You can type your selection and formula. 
-
 # Timeline
 
-## Filtering
-
+# Filtering
 
 # Distribution
 
-
 # Volume
 
-
 # Ramachadran
-
 
 # Shape Space
