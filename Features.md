@@ -13,7 +13,9 @@ By clicking on Windows>Representations, you open the representation window where
 ## Visualization Types
 • Spacefill - Atoms are visualized as spheres with a radius defined by the VDW-radius
 of the atomic element.
+
 • Licorice - Covalent bonds are visualized as capsules connecting atoms.
+
 • Ball & Stick - A combination of spheres and capsules.
 • Ribbons - The Protein Backbone splines are visualized using a rectangular profile pro-
 ducing flat ribbons.
