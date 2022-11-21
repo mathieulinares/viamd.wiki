@@ -18,7 +18,7 @@ To load a trajectory file on top of the gromacs file, click on File>Load Data an
 
 # Citations
 
-If you are using VIAMD for your research, please cite the following article.
+If you are using VIAMD for your research, please cite the following article:
 
 Robin Skånberg, Martin Falk, Mathieu Linares, Anders Ynnerman, Ingrid Hotz, Tracking Internal Frames of Reference for Consistent Molecular Distribution Functions, IEEE Transactions on Visualization and Computer Graphics
 
