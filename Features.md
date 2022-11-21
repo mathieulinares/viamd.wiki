@@ -1,5 +1,5 @@
 # Spatial View
-The spatial view shows graphical representation(s) of the molecular structure that can be defined in the Representation window using filtering enabled by VIAMD language.
+The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](https://github.com/scanberg/viamd/wiki/Representations) window using filtering enabled by VIAMD [language](https://github.com/scanberg/viamd/wiki/Language).
 
 # Animation
 
