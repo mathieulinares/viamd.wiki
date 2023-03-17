@@ -74,15 +74,18 @@ VIAMD support dynamic re-centering of the trajectory, by selecting an atom, resi
 
 
 # Script Editor
-
+The scripting editor, can be seen as a workspace where the user can write expressions and assign them to identifiers. These identifiers are then exposed throughout the application where they can be visualized.
 
 ![script_editor](https://user-images.githubusercontent.com/38646069/225880268-2ddec919-f632-41a0-875d-7da3a5b74afd.png)
 
+In the example above, d1 is evaluated as the distance between atom 10 and 30. a1 is evaluated as the dihedral angle between atom 1, 2 and 3 of every alanine residue in my system. r is the radial distribution function between C and H in a radius of 10 Å. and v is the spatial distribution function of the hydrogen with respect to the alanine 2 to 8.
+
+## Script Visualization
+By overlaying over expressions in the script editor window, you can get visual feedback of the expression you are trying to evaluate, the following three examples are given:
 ![script_helpview_distance_on](https://user-images.githubusercontent.com/38646069/225915255-6a288f51-fac3-4dc7-9fef-9ddfc924399e.png)
 ![script_helpview_angle_on](https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png)
 ![script_helpview_dihedral_on](https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png)
 
-## Script Visualization
 
 ## Property export
 
