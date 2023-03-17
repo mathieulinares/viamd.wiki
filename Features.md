@@ -44,12 +44,15 @@ a pseudo-random color.
 • Property - Assign color in function of a property evaluated by the script. Note that for the moment, only a single representation can be colored by property
 
 # Selection and interaction
+![context_menu](https://user-images.githubusercontent.com/38646069/225879178-dd503e9d-daea-42b8-a044-ea8345a29782.png)
 By right-clicking on an atom or selection of atoms, you will activate a menu allowing you to do the following:
 
 ## Remapping
-By right clicking on a atom 
+![remap_menu](https://user-images.githubusercontent.com/38646069/225879505-a9e0b1d3-985e-497c-9007-c25c84ba6c5a.png)
+By right clicking on a atom, you can remap a wrongly assign type to a new atom type, this will be propagated to all the atom with the same atom type.
 
 ## Selection
+![selection_menu](https://user-images.githubusercontent.com/38646069/225879783-8cac2e16-d84a-42cc-b819-abd46856af2b.png)
 VIAMD supports different ways of selecting and interacting with the data through the different views, but all share some commonalities. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left-click of the mouse in combination with the SHIFT key. To unselect, SHIFT + right-click. With a right-click on the selected region and choosing the Selection menu, you can invert, query or grow your selection. In the selection menu, you can choose your level of granularity (Atom, residue or chain) and grow following covalent bond or radially. Finally your selection can be stored and used later in the script editor or in the representation window.
 
 ## Recentering
@@ -59,17 +62,23 @@ VIAMD support dynamic re-centering of the trajectory, by selecting an atom, resi
 
 
 # Script Editor
-## Property Export
+![script_editor](https://user-images.githubusercontent.com/38646069/225880268-2ddec919-f632-41a0-875d-7da3a5b74afd.png)
 
+# Timeline and Filtering
+![temporal](https://user-images.githubusercontent.com/38646069/225879927-223994d3-5f5b-44a8-ae5d-270db9f2367a.png)
 
-# Timeline
-
-# Filtering
-
-# Distribution
+# Distribution and Filtering
+![distribution](https://user-images.githubusercontent.com/38646069/225880069-a90c4863-1057-427f-a7ac-94142fd3ea3a.png)
 
 # Volume
 
 # Ramachadran
 
 # Shape Space
+![shapespace](https://user-images.githubusercontent.com/38646069/225879859-9d7cb6ed-f83e-4d41-b00f-d320fcf0b6be.png)
+
+# Property Export
+
+# Saving/Opening workspace
+A workspace file (.via) can be saved and will include information regarding your trajectory input file(s) (relative path with respect to via file), the camera position and focus, the different representations used, the content of your VIAMD script editor as well as some rendering information (SSAO,...).
+This .via file can then be loaded directly in VIAMD. Alternatively, you can drag and drop a via file in VIAMD for automatic loading.
