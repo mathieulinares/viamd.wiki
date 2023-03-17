@@ -50,9 +50,8 @@ a pseudo-random color.
 • Property - Assign color in function of a property evaluated by the script. Note that for the moment, only a single representation can be colored by property
 
 # Selection and interaction
-![context_menu](https://user-images.githubusercontent.com/38646069/225879178-dd503e9d-daea-42b8-a044-ea8345a29782.png)
-
 By right-clicking on an atom or selection of atoms, you will activate a menu allowing you to do the following:
+![context_menu](https://user-images.githubusercontent.com/38646069/225879178-dd503e9d-daea-42b8-a044-ea8345a29782.png)
 
 ## Remapping
 By right clicking on a atom, you can remap a wrongly assign type to a new atom type, this will be propagated to all the atom with the same atom type.
