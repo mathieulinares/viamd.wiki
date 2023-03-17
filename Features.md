@@ -77,10 +77,10 @@ VIAMD support dynamic re-centering of the trajectory, by selecting an atom, resi
 
 
 ![script_editor](https://user-images.githubusercontent.com/38646069/225880268-2ddec919-f632-41a0-875d-7da3a5b74afd.png)
-![script_helpview_dihedral_on](https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png)
-![script_helpview_distance_on](https://user-images.githubusercontent.com/38646069/225915255-6a288f51-fac3-4dc7-9fef-9ddfc924399e.png)
 
-![Uploading script_helpview_angle_on.png…]()
+![script_helpview_distance_on](https://user-images.githubusercontent.com/38646069/225915255-6a288f51-fac3-4dc7-9fef-9ddfc924399e.png)
+![script_helpview_angle_on](https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png)
+![script_helpview_dihedral_on](https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png)
 
 ## Script Visualization
 
