@@ -23,7 +23,7 @@ In the animation windows, you can start and pause the animation of your trajecto
 # Representations
 By clicking on Windows>Representations, you open the representation window where You can create/remove, enabled/disabled, clone and edit different representations for your system: A representation is comprised of a text-based filter using VIAMD [language](https://github.com/scanberg/viamd/wiki/Language), which evaluates into an atom visibility mask, a visualization type and a color scheme.
 
-<img src="https://user-images.githubusercontent.com/38646069/226301350-b0eb536a-ef6d-4151-893b-d39099b91e63.png" width="600">
+<img src="https://user-images.githubusercontent.com/38646069/226342270-7621f22a-64fc-462e-8008-1d54e37cff8e.png" width="600">
 
 ## Visualization Types
 • Spacefill - Atoms are visualized as spheres with a radius defined by the VDW-radius
@@ -100,7 +100,7 @@ By overlaying over expressions in the script editor window, you can get visual f
 <img src="https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png" width="600">
 <img src="https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png" width="600">
 
-
+For more details about the semantic and functions available, please read the language page.
 
 
 # Timeline and Filtering
