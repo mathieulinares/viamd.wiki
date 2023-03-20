@@ -1,17 +1,29 @@
 # Loading structures
 VIAMD does not have restrictions for atom type and can visualize any residue (protein, DNA, organic molecule, solvent,…). However, we recommend to visualize only the essential part of your system and accordingly to remove solvent molecules and ions. The following format are supported by VIAMD: xyz, xmol, pdb, arc (tinker) as well as Gromacs files (gro + xtc). 
 To load a PDB, xyz, or xmol file, click on File>Load Data and choose your file.
+
+<img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600">
+
 To load a Gromacs geometry file click on File>Load Data and choose your .gro gromacs file.
-To load a trajectory file on top of the gromacs file, click on File>Load Data and choose your .xtc gromacs file. Important: your xtc file must contain the same number of atom as the gro file. Alternatively, you can now drag and drop a file in VIAMD to activate the loading window.
+To load a trajectory file on top of the gromacs file, click on File>Load Data and choose your .xtc gromacs file. Important: your xtc file must contain the same number of atom as the gro file. 
+
+Alternatively, you can now drag and drop a file in VIAMD to activate the loading window.
 
 # Spatial View
-The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](https://github.com/scanberg/viamd/wiki/Features#Representations) window using filtering enabled by VIAMD [language](https://github.com/scanberg/viamd/wiki/Language). With left-click button of your mouse, you can rotate your 3D model while a right-click will allow translation. A double click on a atom, will recenter the view on this specific atom while a double click on empty will reinitialize the view. By hovering your mouse over an atom, you will find information regarding its number, type, residue, coordinate and so on...
+The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](https://github.com/scanberg/viamd/wiki/Features#Representations) window using filtering enabled by VIAMD [language](https://github.com/scanberg/viamd/wiki/Language). With left-click button of your mouse, you can rotate your 3D model while a right-click will allow translation. A double click on a atom, will recenter the view on this specific atom while a double click on empty will reinitialize the view. 
+By hovering your mouse over an atom, you will find information regarding its number, type, residue, coordinate and so on...
+
+<img src="https://user-images.githubusercontent.com/38646069/226299440-de3d0427-3713-4bf8-ab4f-f20d1352275a.png"  width="600">
 
 # Animation
 In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the space bar to start and stop the animation. The speed slider can be used to tune the speed of the animation. Three sort of interpolation methods are provided: nearest, linear and cubic. The interpolation takes into account any periodic boundary conditions (PBC), we recommend the user to deperiodize the interpolated frame by ticking the Apply PBC box.  
 
+<img src="https://user-images.githubusercontent.com/38646069/226300140-1d08ac9e-840e-4c62-a658-e2712cca1d56.png" width="600">
+
 # Representations
 By clicking on Windows>Representations, you open the representation window where You can create/remove, enabled/disabled, clone and edit different representations for your system: A representation is comprised of a text-based filter using VIAMD [language](https://github.com/scanberg/viamd/wiki/Language), which evaluates into an atom visibility mask, a visualization type and a color scheme.
+
+<img src="https://user-images.githubusercontent.com/38646069/226301350-b0eb536a-ef6d-4151-893b-d39099b91e63.png" width="600">
 
 ## Visualization Types
 • Spacefill - Atoms are visualized as spheres with a radius defined by the VDW-radius
@@ -51,41 +63,42 @@ a pseudo-random color.
 
 # Selection and interaction
 By right-clicking on an atom or selection of atoms, you will activate a menu allowing you to do the following:
-![context_menu](https://user-images.githubusercontent.com/38646069/225879178-dd503e9d-daea-42b8-a044-ea8345a29782.png)
+
+<img src="https://user-images.githubusercontent.com/38646069/225879178-dd503e9d-daea-42b8-a044-ea8345a29782.png" width="600">
 
 ## Remapping
 By right clicking on a atom, you can remap a wrongly assign type to a new atom type, this will be propagated to all the atom with the same atom type.
 
-![remap_menu](https://user-images.githubusercontent.com/38646069/225879505-a9e0b1d3-985e-497c-9007-c25c84ba6c5a.png)
+<img src="https://user-images.githubusercontent.com/38646069/225879505-a9e0b1d3-985e-497c-9007-c25c84ba6c5a.png" width="300">
 
 ## Selection
 VIAMD supports different ways of selecting and interacting with the data through the different views, but all share some commonalities. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left-click of the mouse in combination with the SHIFT key. To unselect, SHIFT + right-click. With a right-click on the selected region and choosing the Selection menu, you can invert, query or grow your selection.
 
-![selection_menu](https://user-images.githubusercontent.com/38646069/225879783-8cac2e16-d84a-42cc-b819-abd46856af2b.png)
+<img src="https://user-images.githubusercontent.com/38646069/225879783-8cac2e16-d84a-42cc-b819-abd46856af2b.png" width="200">
 
 In the selection menu, you can choose your level of granularity (Atom, residue or chain) and grow following covalent bond or radially. Finally your selection can be stored and used later in the script editor or in the representation window.
+
+<img src="https://user-images.githubusercontent.com/38646069/226302917-8121a6cf-f48d-478a-b47a-96916526bd4e.png" width="400">
+
 
 ## Recentering
 VIAMD support dynamic re-centering of the trajectory, by selecting an atom, residue, chain or arbitrary set of atoms, the center of mass of that structure is used to recenter the full trajectory. This functionality is accesible by right-clicking on any  atom of your system and choosing the Recenter Trajectory menu.
 
-![recenter_menu](https://user-images.githubusercontent.com/38646069/225907787-aec98a94-c3e3-4c5b-b5d0-24274cfa3e38.png)
-
-
-
+<img src="https://user-images.githubusercontent.com/38646069/225907787-aec98a94-c3e3-4c5b-b5d0-24274cfa3e38.png" width="300">
 
 # Script Editor
 The scripting editor, can be seen as a workspace where the user can write expressions and assign them to identifiers. These identifiers are then exposed throughout the application where they can be visualized.
 
-![script_editor](https://user-images.githubusercontent.com/38646069/225880268-2ddec919-f632-41a0-875d-7da3a5b74afd.png)
+<img src="https://user-images.githubusercontent.com/38646069/225880268-2ddec919-f632-41a0-875d-7da3a5b74afd.png" width="600">
 
 In the example above, d1 is evaluated as the distance between atom 10 and 30. a1 is evaluated as the dihedral angle between atom 1, 2 and 3 of every alanine residue in my system. r is the radial distribution function between C and H in a radius of 10 Å. and v is the spatial distribution function of the hydrogen with respect to the alanine 2 to 8.
 
 ## Script Visualization
 By overlaying over expressions in the script editor window, you can get visual feedback of the expression you are trying to evaluate, the following three examples are given:
-![script_helpview_distance_on](https://user-images.githubusercontent.com/38646069/225915255-6a288f51-fac3-4dc7-9fef-9ddfc924399e.png)
-![script_helpview_angle_on](https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png)
-![script_helpview_dihedral_on](https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png)
 
+<img src="https://user-images.githubusercontent.com/38646069/225915255-6a288f51-fac3-4dc7-9fef-9ddfc924399e.png" width="600">
+<img src="https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png" width="600">
+<img src="https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png" width="600">
 
 ## Property export
 
