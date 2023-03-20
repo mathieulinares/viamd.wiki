@@ -100,7 +100,7 @@ By overlaying over expressions in the script editor window, you can get visual f
 <img src="https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png" width="600">
 <img src="https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png" width="600">
 
-For more details about the semantic and functions available, please read the language page.
+For more details about the semantic and functions available, please read the [language](https://github.com/scanberg/viamd/wiki/Language) page.
 
 
 # Timeline and Filtering
