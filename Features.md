@@ -100,7 +100,8 @@ By overlaying over expressions in the script editor window, you can get visual f
 <img src="https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png" width="600">
 <img src="https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png" width="600">
 
-## Property export
+
+
 
 # Timeline and Filtering
 ![temporal](https://user-images.githubusercontent.com/38646069/225879927-223994d3-5f5b-44a8-ae5d-270db9f2367a.png)
@@ -118,6 +119,16 @@ By overlaying over expressions in the script editor window, you can get visual f
 ![shapespace](https://user-images.githubusercontent.com/38646069/225879859-9d7cb6ed-f83e-4d41-b00f-d320fcf0b6be.png)
 
 # Property Export
+In the Script Editor, File > Export, you have the possibility to export temporal, and distribution data that you have evaluated in the script editor as xvg or csv format.
+
+<img src="https://user-images.githubusercontent.com/38646069/226317981-96eb2d59-7a43-45b8-8d05-f45ebce93f72.png" width="600" >
+
+The density evaluated in the volume window can also be saved as cube file:
+
+<img src="https://user-images.githubusercontent.com/38646069/226318605-0f44ea8d-3206-424e-923a-49d654234bb4.png" width="600" >
+
+
+ 
 
 # Saving/Opening workspace
 A workspace file (.via) can be saved and will include information regarding your trajectory input file(s) (relative path with respect to via file), the camera position and focus, the different representations used, the content of your VIAMD script editor as well as some rendering information (SSAO,...).
