@@ -143,9 +143,15 @@ A workspace file (.via) can be saved and will include information regarding your
 This .via file can then be loaded directly in VIAMD. Alternatively, you can drag and drop a via file in VIAMD for automatic loading.
 
 # Visual
-## Remapping
+## Camera
+## Background
+## Temporal Effects and Motion Blur
+##SSAO
+## Depth of Field
+## Tonemapping
 
-
+## Simulation Box
+Ticking the box will display the simulation box in the spatial view.
 
 # Screenshot
 The screenshot button will allow you to take a jpg, png or bmp of your 3d view.
