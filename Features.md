@@ -1,11 +1,9 @@
 # Loading structures
 VIAMD does not have restrictions for atom type and can visualize any residue (protein, DNA, organic molecule, solvent,…). However, we recommend to visualize only the essential part of your system and accordingly to remove solvent molecules and ions. The following format are supported by VIAMD: xyz, xmol, pdb, arc (tinker) as well as Gromacs files (gro + xtc). 
 To load a PDB, xyz, or xmol file, click on File>Load Data and choose your file.
-
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600">
 </p>
-
 To load a Gromacs geometry file click on File>Load Data and choose your .gro gromacs file.
 To load a trajectory file on top of the gromacs file, click on File>Load Data and choose your .xtc gromacs file. Important: your xtc file must contain the same number of atom as the gro file. 
 
