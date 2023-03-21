@@ -143,10 +143,13 @@ A workspace file (.via) can be saved and will include information regarding your
 This .via file can then be loaded directly in VIAMD. Alternatively, you can drag and drop a via file in VIAMD for automatic loading.
 
 # Visual
+In the Visual window, you can tune several parameters to improve your visualization.
+<img src="https://user-images.githubusercontent.com/38646069/226549498-69c7555c-dbe0-404e-ae1e-d3a5590e3460.png" width="400">
 
-<img src="https://user-images.githubusercontent.com/38646069/226549498-69c7555c-dbe0-404e-ae1e-d3a5590e3460.png" width="300">
+Vsync is short for Vertical Sync which is a boolean to control if it should wait to render next frame until the current one has been fully drawn to screen. It is activated by default and can be disable if you want to control the performance in FPS.
 
-## Camera
+You can choose Camera mode between Orthographic and Perspective and change the field of view for the latter. 
+
 ## Background
 ## Temporal Effects and Motion Blur
 # SSAO
