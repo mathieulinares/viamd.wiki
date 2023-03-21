@@ -142,11 +142,17 @@ The distribution of properties evaluated in the script editor are plotted in the
 
 In the Filter menu of the Distribution window, you can activate filtering and click and drag with your left-mouse button a window for each distribution. The time matching your filtered distribution will appear in grey in the timelime. 
 
-# Volume
-
+# Density Volume
+In the Density volume window, you can visualize spatial distribution function evaluated in the script editor.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225915400-1224eade-f864-495d-a2c2-ab62b9831829.png" width="900">
 </p>
+You can hide or show properties by clicking on Properties and a specific volume. We propose two options for rendering. The first one is a Direct Volume Rendering (DVR) where you can scale the Density as well of the Alpha for a specific color scale (We recommend the use of Viridis or Plasma). Another option is to plot isosurfaces with specific isovalue. You can adjust the color and alpha for the different isovalue. Note that it is possible to combine 
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/38646069/226570789-f8975510-66af-4c32-a0b5-4fc2b11b2c6e.png" width="900">
+</p>
+
 
 # Ramachadran
 
@@ -167,7 +173,7 @@ In the Script Editor, File > Export, you have the possibility to export temporal
 <img src="https://user-images.githubusercontent.com/38646069/226317981-96eb2d59-7a43-45b8-8d05-f45ebce93f72.png" width="600" >
 </p>
 
-The density evaluated in the volume window can also be saved as cube file:
+The density evaluated in the density volume window can also be saved as cube file:
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226318605-0f44ea8d-3206-424e-923a-49d654234bb4.png" width="600" >
