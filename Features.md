@@ -145,8 +145,9 @@ In the Filter menu of the Distribution window, you can activate filtering and cl
 # Density Volume
 In the Density volume window, you can visualize spatial distribution function evaluated in the script editor.
 
+
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226573980-79617712-8b6a-49b3-bfb2-33396efbdd23.png" width="900">
+<img src="https://user-images.githubusercontent.com/38646069/226574473-7de69d26-9e7d-41c1-abd5-101d51aaa823.png" width="900">
 </p>
 
 You can hide or show properties by clicking on Properties and a specific volume. We propose two options for rendering. The first one is a Direct Volume Rendering (DVR) where you can scale the Density as well of the Alpha for a specific color scale (We recommend the use of Viridis or Plasma). Another option is to plot isosurfaces with specific isovalue. You can adjust the color and alpha for the different isovalue. Note that it is possible to combine DVR and IsoSurfaces.
