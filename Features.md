@@ -151,15 +151,21 @@ In the Density volume window, you can visualize spatial distribution function ev
 <img src="https://user-images.githubusercontent.com/38646069/226574727-9255013c-988e-4ffe-a092-f2946826d83f.png" width="900">
 </p>
 
-You can hide or show properties by clicking on Properties and a specific volume. We propose two options for rendering. The first one is a Direct Volume Rendering (DVR) where you can scale the Density as well of the Alpha for a specific color scale (We recommend the use of Viridis or Plasma). Another option is to plot isosurfaces with specific isovalue. You can adjust the color and alpha for the different isovalue. Note that it is possible to combine DVR and IsoSurfaces.
+You can interact (zoom and translate) with your molecular representation in the Density Volume in the same that you do in the spatial view. You can hide or show properties by clicking on Properties and a specific volume. We propose two options for rendering. The first one is a Direct Volume Rendering (DVR) where you can scale the Density as well the Alpha for a specific color scale (We recommend the use of Viridis or Plasma). Another option is to plot isosurfaces with specific isovalue. You can adjust the color and alpha for the different isovalues. Note that it is possible to combine DVR and IsoSurfaces.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226570789-f8975510-66af-4c32-a0b5-4fc2b11b2c6e.png" width="400">
 </p>
 
-Clip Plane
+You have the possibility to clip the plane in the three directions. This is useful when your distribution occur along an axis.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/38646069/226582672-fbcf244b-d5f3-4b98-8576-c69502dc258a.png" width="300">
+<img src="https://user-images.githubusercontent.com/38646069/226582850-9d405198-c449-4b06-826c-f8179bc116fb.png" width="300">
+</p>
 
-Show
+
+Show option
+
 
 
 
