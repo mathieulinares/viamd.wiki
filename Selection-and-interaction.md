@@ -1,4 +1,3 @@
-# Selection and interaction
 By right-clicking on an atom or selection of atoms, you will activate a menu allowing you to do the following:
 
 <p align="center">
