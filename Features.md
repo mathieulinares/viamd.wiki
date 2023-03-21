@@ -115,7 +115,7 @@ The distribution of properties evaluated in the script editor are plotted in the
 
 <img src="https://user-images.githubusercontent.com/38646069/226543241-0c0e9552-bb7b-4823-abdc-4b40b4ab244a.png" width="400">
 
-In the 
+In the Filter menu of the Distribution window, you can activate filtering and click and drag with your left-mouse button a window for each distribution. The time matching your filtered distribution will appear in grey in the timelime. 
 
 # Volume
 ![volume](https://user-images.githubusercontent.com/38646069/225915400-1224eade-f864-495d-a2c2-ab62b9831829.png)
@@ -150,7 +150,9 @@ Vsync is short for Vertical Sync which is a boolean to control if it should wait
 
 You can choose Camera mode between Orthographic and Perspective and change the field of view for the latter. 
 
-## Background
+You also have the possibility to change the background color and saturation.
+
+
 ## Temporal Effects and Motion Blur
 # SSAO
 ## Depth of Field
