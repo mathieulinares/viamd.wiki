@@ -3,7 +3,7 @@ VIAMD does not have restrictions for atom type and can visualize any residue (pr
 To load a PDB, xyz, or xmol file, click on File>Load Data and choose your file.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600">
+<img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600" alt="This is not a picture - René Magritte" >
 </p>
 
 To load a Gromacs geometry file click on File>Load Data and choose your .gro gromacs file.
@@ -144,8 +144,6 @@ In the Filter menu of the Distribution window, you can activate filtering and cl
 
 # Density Volume
 In the Density volume window, you can visualize spatial distribution function evaluated in the script editor.
-![image]()
-
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226574727-9255013c-988e-4ffe-a092-f2946826d83f.png" width="900">
@@ -162,7 +160,6 @@ You have the possibility to clip the plane in the three directions. This is usef
 <img src="https://user-images.githubusercontent.com/38646069/226582672-fbcf244b-d5f3-4b98-8576-c69502dc258a.png" width="400">
 <img src="https://user-images.githubusercontent.com/38646069/226582850-9d405198-c449-4b06-826c-f8179bc116fb.png" width="400">
 </p>
-
 
 In the show menu, you can change the color of the bounding box. For the reference structure, you can show only the frame of reference or superimpose all the similar structure as well as change the type and color of the representations. You can also display the legend 
 and have several options for the colormap (opaque, transparent, and split) with or without checkerboard.
