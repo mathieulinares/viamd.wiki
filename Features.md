@@ -149,14 +149,16 @@ In the Visual window, you can tune several parameters to improve your visualizat
 Vsync is short for Vertical Sync which is a boolean to control if it should wait to render next frame until the current one has been fully drawn to screen. It is activated by default and can be disable if you want to control the performance in FPS.
 
 You can choose Camera mode between Orthographic and Perspective and change the field of view for the latter and change the background color and saturation.
+
 Temporal effects is a package feature which includes temporal anti-aliasing and optional motion blur. 
+
 You can tune the following Screen Space Ambient Occlusion (SSAO) parameters: Intensity, Radius, Bias. These parameters are important to play with to properly describe shadow in cavity for example.
 
-## Depth of Field
-## Tonemapping
+You can also change the Depth of Field to create some blur effect. Note that the focus of your camera can be changed by double clicking on a specific atom.
 
-## Simulation Box
-Ticking the box will display the simulation box in the spatial view.
+Tonemapping
+
+Ticking the box will display the simulation box in the spatial view. you can adjust the width and line color.
 
 # Screenshot
 The screenshot button will allow you to take a jpg, png or bmp of your 3d view.
