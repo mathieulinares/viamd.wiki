@@ -3,7 +3,7 @@ VIAMD does not have restrictions for atom type and can visualize any residue (pr
 To load a PDB, xyz, or xmol file, click on File>Load Data and choose your file.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600" alt="This is not a picture - René Magritte" >
+<img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600" alt="" >
 </p>
 
 To load a Gromacs geometry file click on File>Load Data and choose your .gro gromacs file.
@@ -16,14 +16,14 @@ The spatial view shows graphical representation(s) of the molecular structure th
 By hovering your mouse over an atom, you will find information regarding its number, type, residue, coordinate and so on...
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226299440-de3d0427-3713-4bf8-ab4f-f20d1352275a.png"  width="600">
+<img src="https://user-images.githubusercontent.com/38646069/226299440-de3d0427-3713-4bf8-ab4f-f20d1352275a.png"  width="600" alt="">
 </p>
 
 # Animation
 In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the space bar to start and stop the animation. The speed slider can be used to tune the speed of the animation. Three sort of interpolation methods are provided: nearest, linear and cubic. The interpolation takes into account any periodic boundary conditions (PBC), we recommend the user to deperiodize the interpolated frame by ticking the Apply PBC box.  
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226300140-1d08ac9e-840e-4c62-a658-e2712cca1d56.png" width="600">
+<img src="https://user-images.githubusercontent.com/38646069/226300140-1d08ac9e-840e-4c62-a658-e2712cca1d56.png" width="600" alt="">
 </p>
 
 # Representations
@@ -169,6 +169,24 @@ and have several options for the colormap (opaque, transparent, and split) with 
 </p>
 
 # Ramachadran
+The Ramachadran window present by default a side-by-side view of the general, glycine, proline and prepoline Ramachandra plot. You can change for of the specific plot in the view menu. You can navigate in the Ramachadran plot by left-click and drag and zoom in and out with the scroll wheel.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/38646069/226607020-9bd52119-a336-491a-a6b1-6a5812107c06.png" width="400">
+</p>
+
+In the layers menu, you can choose to display up to four layers:
+• the reference Ramachandran distribution based on the most 500 popular pdb files.
+• the Ramachandran distribution for the full trajectory
+• the Ramachandran distribution for the filtered trajectory
+• the Ramachandran distribution for the current frame.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/38646069/226607243-ef4cb07d-6503-4dff-8fed-1acaf2462b88.png" width="400">
+<img src="https://user-images.githubusercontent.com/38646069/226607169-118c189a-0238-4115-9922-acf01c71d286.png" width="400">
+</p>
+
+For the first three layers, one can choose three different representations: Isolevels, Isolines or colormap; while the current frame is represented as point which size can be adjusted.
+
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225915352-1683d264-863b-45f4-93a7-ef2e38d1ee28.png" width="400">
