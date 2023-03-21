@@ -164,7 +164,10 @@ You have the possibility to clip the plane in the three directions. This is usef
 </p>
 
 
-Show option
+In the show menu,
+<p align="center">
+<img src="https://user-images.githubusercontent.com/38646069/226597270-4048d3ac-0c12-4d94-bb02-be59a27fd8b9.png" width="400">
+</p>
 
 
 
