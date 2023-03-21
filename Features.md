@@ -1,9 +1,11 @@
 # Loading structures
 VIAMD does not have restrictions for atom type and can visualize any residue (protein, DNA, organic molecule, solvent,…). However, we recommend to visualize only the essential part of your system and accordingly to remove solvent molecules and ions. The following format are supported by VIAMD: xyz, xmol, pdb, arc (tinker) as well as Gromacs files (gro + xtc). 
 To load a PDB, xyz, or xmol file, click on File>Load Data and choose your file.
+
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600">
 </p>
+
 To load a Gromacs geometry file click on File>Load Data and choose your .gro gromacs file.
 To load a trajectory file on top of the gromacs file, click on File>Load Data and choose your .xtc gromacs file. Important: your xtc file must contain the same number of atom as the gro file. 
 
@@ -20,12 +22,16 @@ By hovering your mouse over an atom, you will find information regarding its num
 # Animation
 In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the space bar to start and stop the animation. The speed slider can be used to tune the speed of the animation. Three sort of interpolation methods are provided: nearest, linear and cubic. The interpolation takes into account any periodic boundary conditions (PBC), we recommend the user to deperiodize the interpolated frame by ticking the Apply PBC box.  
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226300140-1d08ac9e-840e-4c62-a658-e2712cca1d56.png" width="600">
+</p>
 
 # Representations
 By clicking on Windows>Representations, you open the representation window where You can create/remove, enabled/disabled, clone and edit different representations for your system: A representation is comprised of a text-based filter using VIAMD [language](https://github.com/scanberg/viamd/wiki/Language), which evaluates into an atom visibility mask, a visualization type and a color scheme.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226342270-7621f22a-64fc-462e-8008-1d54e37cff8e.png" width="600">
+</p>
 
 ## Visualization Types
 • Spacefill - Atoms are visualized as spheres with a radius defined by the VDW-radius
@@ -66,41 +72,54 @@ a pseudo-random color.
 # Selection and interaction
 By right-clicking on an atom or selection of atoms, you will activate a menu allowing you to do the following:
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225879178-dd503e9d-daea-42b8-a044-ea8345a29782.png" width="600">
+</p>
 
 ## Remapping
 By right clicking on a atom, you can remap a wrongly assign type to a new atom type, this will be propagated to all the atom with the same atom type.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225879505-a9e0b1d3-985e-497c-9007-c25c84ba6c5a.png" width="300">
+</p>
 
 ## Selection
 VIAMD supports different ways of selecting and interacting with the data through the different views, but all share some commonalities. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left-click of the mouse in combination with the SHIFT key. To unselect, SHIFT + right-click. With a right-click on the selected region and choosing the Selection menu, you can invert, query or grow your selection.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225879783-8cac2e16-d84a-42cc-b819-abd46856af2b.png" width="200">
+</p>
 
 In the selection menu, you can choose your level of granularity (Atom, residue or chain) and grow following covalent bond or radially. Finally your selection can be stored and used later in the script editor or in the representation window.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226302917-8121a6cf-f48d-478a-b47a-96916526bd4e.png" width="400">
-
+</p>
 
 ## Recentering
 VIAMD support dynamic re-centering of the trajectory, by selecting an atom, residue, chain or arbitrary set of atoms, the center of mass of that structure is used to recenter the full trajectory. This functionality is accesible by right-clicking on any  atom of your system and choosing the Recenter Trajectory menu.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225907787-aec98a94-c3e3-4c5b-b5d0-24274cfa3e38.png" width="300">
+</p>
 
 # Script Editor
 The scripting editor, can be seen as a workspace where the user can write expressions and assign them to identifiers. These identifiers are then exposed throughout the application where they can be visualized.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225880268-2ddec919-f632-41a0-875d-7da3a5b74afd.png" width="600">
+</p>
 
 In the example above, d1 is evaluated as the distance between atom 10 and 30. a1 is evaluated as the dihedral angle between atom 1, 2 and 3 of every alanine residue in my system. r is the radial distribution function between C and H in a radius of 10 Å. and v is the spatial distribution function of the hydrogen with respect to the alanine 2 to 8.
 
 ## Script Visualization
 By overlaying over expressions in the script editor window, you can get visual feedback of the expression you are trying to evaluate, the following three examples are given:
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225915255-6a288f51-fac3-4dc7-9fef-9ddfc924399e.png" width="600">
 <img src="https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png" width="600">
 <img src="https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png" width="600">
+</p>
 
 For more details about the semantic and functions available, please read the [language](https://github.com/scanberg/viamd/wiki/Language) page.
 
@@ -108,40 +127,51 @@ For more details about the semantic and functions available, please read the [la
 # Timeline and Filtering
 Once a temporal parameter is evaluated, it is displayed in the Temporal window. You can hide or show properties by clicking on Properties and a specific parameters. In the Settings, you can adjust the height of the plot. Note that clicking on a point of the temporal window will jump to this specific point of the trajectory. You can also zoom in and out with the scroll button of your mouse and navigate by right click and drag. 
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226543621-7f52688d-5a65-4627-9db5-99af86ef2f9e.png" width="900">
+</p>
 
 In the Filter menu of the Temporal window, you can enabled filtering and decide the extent of your temporal. This will create in the   [Distribution](https://github.com/scanberg/viamd/wiki/Features#distribution-and-filtering) window and for each parameters evaluated a second distribution (filt) in addition to the distribution for the full trajectory (full). 
 
 # Distribution and Filtering
 The distribution of properties evaluated in the script editor are plotted in the distribution window. You can hide or show properties by clicking on Properties and a specific parameters. In the Settings, you can adjust the height of the plot. You can also zoom in and out with the scroll button of your mouse and zoom on a specific are by a right click and drag. 
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226543241-0c0e9552-bb7b-4823-abdc-4b40b4ab244a.png" width="400">
+</p>
 
 In the Filter menu of the Distribution window, you can activate filtering and click and drag with your left-mouse button a window for each distribution. The time matching your filtered distribution will appear in grey in the timelime. 
 
 # Volume
 
-<img src="https://user-images.githubusercontent.com/38646069/225915400-1224eade-f864-495d-a2c2-ab62b9831829.png" width="400">
+<p align="center">
+<img src="https://user-images.githubusercontent.com/38646069/225915400-1224eade-f864-495d-a2c2-ab62b9831829.png" width="900">
+</p>
 
 # Ramachadran
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225915352-1683d264-863b-45f4-93a7-ef2e38d1ee28.png" width="400">
+</p>
 
 # Shape Space
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225879859-9d7cb6ed-f83e-4d41-b00f-d320fcf0b6be.png" width="400">
+</p>
 
 # Property Export
 In the Script Editor, File > Export, you have the possibility to export temporal, and distribution data that you have evaluated in the script editor as xvg or csv format.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226317981-96eb2d59-7a43-45b8-8d05-f45ebce93f72.png" width="600" >
+</p>
 
 The density evaluated in the volume window can also be saved as cube file:
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226318605-0f44ea8d-3206-424e-923a-49d654234bb4.png" width="600" >
-
-
- 
+</p> 
 
 # Saving/Opening workspace
 A workspace file (.via) can be saved and will include information regarding your trajectory input file(s) (relative path with respect to via file), the camera position and focus, the different representations used, the content of your VIAMD script editor as well as some rendering information (SSAO,...).
@@ -149,7 +179,10 @@ This .via file can then be loaded directly in VIAMD. Alternatively, you can drag
 
 # Visual
 In the Visual window, you can tune several parameters to improve your visualization.
+
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226549498-69c7555c-dbe0-404e-ae1e-d3a5590e3460.png" width="400">
+</p>
 
 Vsync is short for Vertical Sync which is a boolean to control if it should wait to render next frame until the current one has been fully drawn to screen. It is activated by default and can be disable if you want to control the performance in FPS.
 
