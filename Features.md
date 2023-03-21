@@ -159,8 +159,8 @@ You can interact (zoom and translate) with your molecular representation in the 
 
 You have the possibility to clip the plane in the three directions. This is useful when your distribution occur along an axis.
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226582672-fbcf244b-d5f3-4b98-8576-c69502dc258a.png" width="300">
-<img src="https://user-images.githubusercontent.com/38646069/226582850-9d405198-c449-4b06-826c-f8179bc116fb.png" width="300">
+<img src="https://user-images.githubusercontent.com/38646069/226582672-fbcf244b-d5f3-4b98-8576-c69502dc258a.png" width="400">
+<img src="https://user-images.githubusercontent.com/38646069/226582850-9d405198-c449-4b06-826c-f8179bc116fb.png" width="400">
 </p>
 
 
