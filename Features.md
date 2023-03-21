@@ -1,9 +1,11 @@
 # Loading structures
 VIAMD does not have restrictions for atom type and can visualize any residue (protein, DNA, organic molecule, solvent,…). However, we recommend to visualize only the essential part of your system and accordingly to remove solvent molecules and ions. The following format are supported by VIAMD: xyz, xmol, pdb, arc (tinker) as well as Gromacs files (gro + xtc). 
 To load a PDB, xyz, or xmol file, click on File>Load Data and choose your file.
+
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600">
 </p>
+
 To load a Gromacs geometry file click on File>Load Data and choose your .gro gromacs file.
 To load a trajectory file on top of the gromacs file, click on File>Load Data and choose your .xtc gromacs file. Important: your xtc file must contain the same number of atom as the gro file. 
 
@@ -13,7 +15,9 @@ Alternatively, you can now drag and drop a file in VIAMD to activate the loading
 The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](https://github.com/scanberg/viamd/wiki/Features#Representations) window using filtering enabled by VIAMD [language](https://github.com/scanberg/viamd/wiki/Language). With left-click button of your mouse, you can rotate your 3D model while a right-click will allow translation. A double click on a atom, will recenter the view and the focus of the camera (see [Depth of Field](https://github.com/scanberg/viamd/wiki/Features#Visual)) on this specific atom while a double click on empty space will reinitialize the view. 
 By hovering your mouse over an atom, you will find information regarding its number, type, residue, coordinate and so on...
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226299440-de3d0427-3713-4bf8-ab4f-f20d1352275a.png"  width="600">
+</p>
 
 # Animation
 In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the space bar to start and stop the animation. The speed slider can be used to tune the speed of the animation. Three sort of interpolation methods are provided: nearest, linear and cubic. The interpolation takes into account any periodic boundary conditions (PBC), we recommend the user to deperiodize the interpolated frame by ticking the Apply PBC box.  
