@@ -181,9 +181,10 @@ In the layers menu, you can choose to display up to four layers:
 • the Ramachandran distribution for the current frame.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226607243-ef4cb07d-6503-4dff-8fed-1acaf2462b88.png" width="400">
+<img src="https://user-images.githubusercontent.com/38646069/226607867-e5771225-2f4f-4864-ad11-627162fcf586.png" width="400">
 <img src="https://user-images.githubusercontent.com/38646069/226607169-118c189a-0238-4115-9922-acf01c71d286.png" width="400">
 </p>
+![image]()
 
 For the first three layers, one can choose three different representations: Isolevels, Isolines or colormap; while the current frame is represented as point which size can be adjusted.
 
