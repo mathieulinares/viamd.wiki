@@ -187,6 +187,11 @@ For the first three layers, one can choose three different representations: Isol
 <img src="https://user-images.githubusercontent.com/38646069/226607169-118c189a-0238-4115-9922-acf01c71d286.png" width="400">
 </p>
 
+You can interactively select between the spatial view and the Ramachandran plot by selecting a residue in the space view to highlight in the Ramachadran plot, and vice versa. You can also right-click and drag to select a set of points in the Ramachadran plot to highlight them in the spatial view.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/38646069/226609083-53684415-29fe-40e4-a200-c11b501fae1d.png" width="400">
+</p>
+
 
 
 # Shape Space
