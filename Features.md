@@ -104,15 +104,18 @@ For more details about the semantic and functions available, please read the [la
 
 
 # Timeline and Filtering
-Once a temporal parameter is evaluated, it is displayed in the Temporal window. You can hide or show parameters by clicking on Properties and a specific parameters. In the Settings, you can adjust the height of the plot. Note that clicking on a point of the temporal window will jump to this specific point of the trajectory.
+Once a temporal parameter is evaluated, it is displayed in the Temporal window. You can hide or show properties by clicking on Properties and a specific parameters. In the Settings, you can adjust the height of the plot. Note that clicking on a point of the temporal window will jump to this specific point of the trajectory. You can also zoom in and out with the scroll button of your mouse and navigate by right click and drag. 
 
 <img src="https://user-images.githubusercontent.com/38646069/226543621-7f52688d-5a65-4627-9db5-99af86ef2f9e.png" width="900">
 
-In the Filter menu of the Temporal window, you can enabled filtering and decide the extent of your temporal. This will create in the   [Distribution](https://github.com/scanberg/viamd/wiki/Features#distribution-and-filtering) window and for each parameters evaluated a second distribution (filt) in addition to the distribution for the full trajectory (full)
+In the Filter menu of the Temporal window, you can enabled filtering and decide the extent of your temporal. This will create in the   [Distribution](https://github.com/scanberg/viamd/wiki/Features#distribution-and-filtering) window and for each parameters evaluated a second distribution (filt) in addition to the distribution for the full trajectory (full). 
 
 # Distribution and Filtering
+The distribution of properties evaluated in the script editor are plotted in the distribution window. You can hide or show properties by clicking on Properties and a specific parameters. In the Settings, you can adjust the height of the plot. You can also zoom in and out with the scroll button of your mouse and zoom on a specific are by a right click and drag. 
 
 <img src="https://user-images.githubusercontent.com/38646069/226543241-0c0e9552-bb7b-4823-abdc-4b40b4ab244a.png" width="400">
+
+In the 
 
 # Volume
 ![volume](https://user-images.githubusercontent.com/38646069/225915400-1224eade-f864-495d-a2c2-ab62b9831829.png)
