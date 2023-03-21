@@ -164,14 +164,12 @@ You have the possibility to clip the plane in the three directions. This is usef
 </p>
 
 
-In the show menu,
+In the show menu, you can change the color of the bounding box. For the reference structure, you can show only the frame of reference or superimpose all the similar structure as well as change the type and color of the representations. You can also display the legend 
+and have several options for the colormap (opaque, transparent, and split) with or without checkerboard.
+
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226597270-4048d3ac-0c12-4d94-bb02-be59a27fd8b9.png" width="400">
 </p>
-
-
-
-
 
 # Ramachadran
 
