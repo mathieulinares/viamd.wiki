@@ -2,7 +2,7 @@
 VIAMD does not have restrictions for atom type and can visualize any residue (protein, DNA, organic molecule, solvent,…). However, we recommend to visualize only the essential part of your system and accordingly to remove solvent molecules and ions. The following format are supported by VIAMD: xyz, xmol, pdb, arc (tinker) as well as Gromacs files (gro + xtc). 
 To load a PDB, xyz, or xmol file, click on File>Load Data and choose your file.
 
-<img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600" align="center">
+<img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600">
 
 To load a Gromacs geometry file click on File>Load Data and choose your .gro gromacs file.
 To load a trajectory file on top of the gromacs file, click on File>Load Data and choose your .xtc gromacs file. Important: your xtc file must contain the same number of atom as the gro file. 
@@ -108,7 +108,7 @@ Once a temporal parameter is evaluated, it is displayed in the Temporal window. 
 
 <img src="https://user-images.githubusercontent.com/38646069/226543621-7f52688d-5a65-4627-9db5-99af86ef2f9e.png" width="900">
 
-In the Filter menu of the Temporal window, you can enabled filtering and decide the extent of your temporal. This will 
+In the Filter menu of the Temporal window, you can enabled filtering and decide the extent of your temporal. This will create in the   [Distribution](https://github.com/scanberg/viamd/wiki/Features#distribution-and-filtering) window and for each parameters evaluated a second distribution (filt) in addition to the distribution for the full trajectory (full)
 
 # Distribution and Filtering
 
