@@ -118,13 +118,16 @@ The distribution of properties evaluated in the script editor are plotted in the
 In the Filter menu of the Distribution window, you can activate filtering and click and drag with your left-mouse button a window for each distribution. The time matching your filtered distribution will appear in grey in the timelime. 
 
 # Volume
-![volume](https://user-images.githubusercontent.com/38646069/225915400-1224eade-f864-495d-a2c2-ab62b9831829.png)
+
+<img src="https://user-images.githubusercontent.com/38646069/225915400-1224eade-f864-495d-a2c2-ab62b9831829.png" width="400">
 
 # Ramachadran
-![rama](https://user-images.githubusercontent.com/38646069/225915352-1683d264-863b-45f4-93a7-ef2e38d1ee28.png)
+
+<img src="https://user-images.githubusercontent.com/38646069/225915352-1683d264-863b-45f4-93a7-ef2e38d1ee28.png" width="400">
 
 # Shape Space
-![shapespace](https://user-images.githubusercontent.com/38646069/225879859-9d7cb6ed-f83e-4d41-b00f-d320fcf0b6be.png)
+
+<img src="https://user-images.githubusercontent.com/38646069/225879859-9d7cb6ed-f83e-4d41-b00f-d320fcf0b6be.png" width="400">
 
 # Property Export
 In the Script Editor, File > Export, you have the possibility to export temporal, and distribution data that you have evaluated in the script editor as xvg or csv format.
@@ -156,7 +159,7 @@ You can tune the following Screen Space Ambient Occlusion (SSAO) parameters: Int
 
 You can also change the Depth of Field to create some blur effect. Note that the focus of your camera can be changed by double clicking on a specific atom.
 
-Tonemapping
+Tonemapping: VIAMD internally uses an ad-hoc physically based lighting model with photometric units as floating point numbers that needs to be mapped to the display range (0-255). The tonemapper controls performs this operations and can be configured using parameters such as exposure and gamma to control the curve.
 
 Ticking the box will display the simulation box in the spatial view. you can adjust the width and line color.
 
