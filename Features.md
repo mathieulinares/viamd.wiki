@@ -10,7 +10,7 @@ To load a trajectory file on top of the gromacs file, click on File>Load Data an
 Alternatively, you can now drag and drop a file in VIAMD to activate the loading window.
 
 # Spatial View
-The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](https://github.com/scanberg/viamd/wiki/Features#Representations) window using filtering enabled by VIAMD [language](https://github.com/scanberg/viamd/wiki/Language). With left-click button of your mouse, you can rotate your 3D model while a right-click will allow translation. A double click on a atom, will recenter the view on this specific atom while a double click on empty will reinitialize the view. 
+The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](https://github.com/scanberg/viamd/wiki/Features#Representations) window using filtering enabled by VIAMD [language](https://github.com/scanberg/viamd/wiki/Language). With left-click button of your mouse, you can rotate your 3D model while a right-click will allow translation. A double click on a atom, will recenter the view and the focus of the camera (see [Depth of Field](https://github.com/scanberg/viamd/wiki/Language)) on this specific atom while a double click on empty space will reinitialize the view. 
 By hovering your mouse over an atom, you will find information regarding its number, type, residue, coordinate and so on...
 
 <img src="https://user-images.githubusercontent.com/38646069/226299440-de3d0427-3713-4bf8-ab4f-f20d1352275a.png"  width="600">
@@ -141,3 +141,16 @@ The density evaluated in the volume window can also be saved as cube file:
 # Saving/Opening workspace
 A workspace file (.via) can be saved and will include information regarding your trajectory input file(s) (relative path with respect to via file), the camera position and focus, the different representations used, the content of your VIAMD script editor as well as some rendering information (SSAO,...).
 This .via file can then be loaded directly in VIAMD. Alternatively, you can drag and drop a via file in VIAMD for automatic loading.
+
+# Visual
+## Remapping
+
+
+
+# Screenshot
+The screenshot button will allow you to take a jpg, png or bmp of your 3d view.
+
+# Settings
+Settings allow you to adjust the font size.
+
+
