@@ -144,7 +144,7 @@ This .via file can then be loaded directly in VIAMD. Alternatively, you can drag
 
 # Visual
 
-< img src="https://user-images.githubusercontent.com/38646069/226549498-69c7555c-dbe0-404e-ae1e-d3a5590e3460.png" width="300">
+<img src="https://user-images.githubusercontent.com/38646069/226549498-69c7555c-dbe0-404e-ae1e-d3a5590e3460.png" width="300">
 
 ## Camera
 ## Background
