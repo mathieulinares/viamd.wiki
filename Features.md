@@ -104,7 +104,11 @@ For more details about the semantic and functions available, please read the [la
 
 
 # Timeline and Filtering
-![temporal](https://user-images.githubusercontent.com/38646069/225879927-223994d3-5f5b-44a8-ae5d-270db9f2367a.png)
+Once a temporal parameter is evaluated, it is displayed in the Temporal window. You can hide or show parameters by clicking on Properties and a specific parameters. In the Settings, you can adjust the height of the plot. Note that clicking on a point of the temporal window will jump to this specific point of the trajectory.
+
+<img src="https://user-images.githubusercontent.com/38646069/226543241-0c0e9552-bb7b-4823-abdc-4b40b4ab244a.png" width="600">
+
+In the Filter menu of the Temporal window, you can enabled filtering and decide the extent of your temporal. This will 
 
 # Distribution and Filtering
 ![distribution](https://user-images.githubusercontent.com/38646069/225880069-a90c4863-1057-427f-a7ac-94142fd3ea3a.png)
