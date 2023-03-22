@@ -8,7 +8,7 @@ After [loading a trajectory](https://github.com/scanberg/viamd/wiki/1.-Visual#lo
  
 By using the [filtering in the timeline](https://github.com/scanberg/viamd/wiki/2.-Analysis#timeline-and-filtering), you can compare your distribution for the full trajectory and for the filtered part of your trajectory. Alternatively, [filtering in the distribution](https://github.com/scanberg/viamd/wiki/2.-Analysis#distribution-and-filtering) will be highlighted in the timeline. 
 
-To illustrate the functionalities of VIAMD, this manual will used as examples three datasets: (A) a multiple PDB file of a poly-alanine chain; (B) A Gromacs trajectory of an aspirin molecule being pulled out of its specific binding to Phospholipase A2. The dynamic was performed from the crystal structure (1OXR) of the complex (C) a gromacs trajectory of luminescent probes in interaction with AB-amyloid. (More details in the dataset sections)
+To illustrate the functionalities of VIAMD, this manual will used as examples three datasets: (A) a multiple PDB file of a poly-alanine chain; (B) A Gromacs trajectory of an aspirin molecule being pulled out of its specific binding to Phospholipase A2. The dynamic was performed from the crystal structure (1OXR) of the complex (C) a gromacs trajectory of luminescent probes in interaction with AB-amyloid. (More details in the [dataset](https://github.com/scanberg/viamd/wiki/5.-Datasets) section)
 
 
 
