@@ -2,7 +2,7 @@
 
 VIAMD is developed in the Department for Media and Information Technology (LIU, Norrköping). It allows a visual exploration of large-scale spatio-temporal molecular dynamics simulation data. 
 
-![overview_2](https://user-images.githubusercontent.com/38646069/225882518-85309730-47bf-4b3a-9237-cdacbd0f3ecf.png)
+![overview_2](https://github.com/scanberg/viamd/assets/38646069/eaafdacf-a67d-4193-9f81-a6ec3c37d6d3)
 
 After [loading a trajectory](https://github.com/scanberg/viamd/wiki/1.-Visual#loading-structures), you can navigate through it using the [animation window](https://github.com/scanberg/viamd/wiki/1.-Visual#animation). Using the [script editor](https://github.com/scanberg/viamd/wiki/2.-Analysis#script-editor) and VIAMD [language](https://github.com/scanberg/viamd/wiki/3.-Language), one can derive a series of geometrical parameters for a molecule or an ensemble of molecules. This parameters can then be followed in the [timeline](https://github.com/scanberg/viamd/wiki/2.-Analysis#timeline-and-filtering) and [distribution](https://github.com/scanberg/viamd/wiki/2.-Analysis#distribution-and-filtering) window.
  
