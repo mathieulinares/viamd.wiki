@@ -18,7 +18,7 @@ If you want to stay informed about the latest update of VIAMD, please register y
 If you are using VIAMD for your research, please cite the following article:
 
 * General Framework:
-  * R Skånberg, I Hotz, A Ynnerman, M Linares, VIAMD: a Software for Visual Interactive Analysis of Molecular Dynamics, J. Chem. Inf. Model. 2023, XXXX, XXX, XXX, https://doi.org/10.1021/acs.jcim.3c01033
+  * R Skånberg, I Hotz, A Ynnerman, M Linares, VIAMD: a Software for Visual Interactive Analysis of Molecular Dynamics, J. Chem. Inf. Model. 2023, 63, 23, 7382–7391 - https://doi.org/10.1021/acs.jcim.3c01033
   * R Skånberg, C König, P Norman, M Linares, D Jönsson, I Hotz, A Ynnerman, VIA-MD: Visual Interactive Analysis of Molecular Dynamics, 2018, Eurographics Proceedings, p. 19–27
 
 * Specific tool:
