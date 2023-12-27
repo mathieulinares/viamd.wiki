@@ -10,6 +10,8 @@ By using the [filtering in the timeline](https://github.com/scanberg/viamd/wiki/
 
 To illustrate the functionalities of VIAMD, this manual will used as examples three datasets: (A) a multiple PDB file of a poly-alanine chain; (B) A Gromacs trajectory of an aspirin molecule being pulled out of its specific binding to Phospholipase A2. The dynamic was performed from the crystal structure (1OXR) of the complex (C) a gromacs trajectory of luminescent probes in interaction with AB-amyloid. (More details in the [dataset](https://github.com/scanberg/viamd/wiki/5.-Datasets) section)
 
+A series of videos is available on [youtube](https://youtube.com/playlist?list=PLNx9MpJY8ffr9CeK7WefdOnuGRw_E5rSj&si=VatBHEwiL7jWyhPK).
+
 # Update
 If you want to stay informed about the latest update of VIAMD, please register your email address to the [form](https://forms.gle/fAxuWob8nMLcrS5h9). 
 
