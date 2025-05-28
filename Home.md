@@ -1,6 +1,6 @@
 # About
 
-VIAMD is developed in the Department for Media and Information Technology (LIU, Norrköping). It allows a visual exploration of large-scale spatio-temporal molecular dynamics simulation data. 
+VIAMD is an interactive analysis tool for molecular dynamics (MD) written in C/C++. VIAMD is developed at the PDC Center for High Performance Computing (KTH, Stockholm). It allows a visual exploration of large-scale spatio-temporal molecular dynamics simulation data. 
 
 ![overview_2](https://github.com/scanberg/viamd/assets/38646069/eaafdacf-a67d-4193-9f81-a6ec3c37d6d3)
 
