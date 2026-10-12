@@ -1,6 +1,6 @@
 # Quick tour
 
-> Draft. The annotated screenshot of the current GUI is still to be taken.
+<!-- TODO screenshot: the whole window with the main parts numbered -->
 
 This page names the parts of the VIAMD window so that the other pages can refer to them.
 

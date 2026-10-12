@@ -1,6 +1,6 @@
 # Animation
 
-In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the <kbd>Space</kbd> key to start and stop the animation. The speed slider can be used to tune the speed of the animation. Three sort of interpolation methods are provided: nearest, linear and cubic.
+In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the <kbd>Space</kbd> key to start and stop the animation, and <kbd>←</kbd> and <kbd>→</kbd> to step one frame (with <kbd>Ctrl</kbd>, ten frames). The speed slider can be used to tune the speed of the animation. Three sort of interpolation methods are provided: nearest, linear and cubic.
 
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/5db30452-36e9-41ea-9ba1-9aa154be476d" width="600" alt="">

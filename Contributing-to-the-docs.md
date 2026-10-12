@@ -35,3 +35,23 @@ Put a note at the top of the page: "Requires VIAMD version X or newer".
 ## Example workspaces
 
 Workspaces live in `examples/` and are linked from [Example workspaces](Example-workspaces) with raw links of the form `https://raw.githubusercontent.com/wiki/<owner>/viamd/examples/<file>`. When the wiki moves to another owner, replace the owner in that page.
+
+## Screenshots to take
+
+Each is a `TODO screenshot` comment in the page source. Use `showcase_gui.via` unless noted, with the window at a fixed size.
+
+| Page | Screenshot |
+|---|---|
+| [Quick tour](Quick-tour) | the whole window with the main parts numbered |
+| [Timeline](Timeline) | two subplots and the legend |
+| [Distributions](Distributions) | full and filtered series |
+| [Ramachandran](Ramachandran) | two chips and the **Create Property** row |
+| [Shape space](Shape-space) | the triangle with two chips |
+| [Density volume](Density-volume) | two layers and the chips |
+| [Attributes](Attributes) | the table, filtered, with a drag in progress |
+| [Output and timing](Movie-output-and-timing) | the Output tab; the Timing tab with the keyframe table |
+| [Camera and keyframes](Movie-camera-and-keyframes) | the keyframe table with a key waiting for an atom to be picked |
+| [Looks and representations](Movie-looks-and-representations) | the Looks tab with a look-parameter lane |
+| [The timeline](Movie-timeline) | the movie timeline with its lanes |
+
+The older pages still carry screenshots of the 2023 GUI: Spatial view, Representations, Script editor, Animation, Rendering, Install and the four tutorials (about 50 images). Replace them when the GUI is stable.

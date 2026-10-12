@@ -14,7 +14,7 @@ A series is a property written in the [script](Script-editor):
 r = ramachandran(sel);
 ```
 
-where `sel` is a selection. Without an argument it covers the whole system. See the [Language reference](Language-reference#ramachandran). Each series is a **chip** under the menu bar: click it to show or hide it, right click it to edit its style, duplicate it or remove it, or drag it out of the window to remove it. A right click on its legend entry gives the same editor. The general rules are on [Working with series](Working-with-series).
+where `sel` is a selection. Without an argument it covers the whole system. See the [Language reference](Language-reference). Each series is a **chip** under the menu bar: click it to show or hide it, right click it to edit its style, duplicate it or remove it, or drag it out of the window to remove it. A right click on its legend entry gives the same editor. The general rules are on [Working with series](Working-with-series).
 
 To create a series from a selection without typing, use the **Create Property** row: type a name and click the button. The property is added to the script, and the series appears.
 

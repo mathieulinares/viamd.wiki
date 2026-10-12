@@ -14,7 +14,7 @@ A series is a property written in the [script](Script-editor):
 s = shapespace(sel);
 ```
 
-where `sel` is a selection with one or several members, such as the molecules of a group. Without an argument it covers the whole system. `shapespace_weights` gives the three weights separately. See the [Language reference](Language-reference#shapespace). Each series is a **chip** under the menu bar: click it to show or hide it, right click it to edit, duplicate or remove it, or drag it out of the window to remove it. The general rules are on [Working with series](Working-with-series).
+where `sel` is a selection with one or several members, such as the molecules of a group. Without an argument it covers the whole system. `shapespace_weights` gives the three weights separately. See the [Language reference](Language-reference). Each series is a **chip** under the menu bar: click it to show or hide it, right click it to edit, duplicate or remove it, or drag it out of the window to remove it. The general rules are on [Working with series](Working-with-series).
 
 To create a series from the current selection without typing, use the **Create Property** row.
 
