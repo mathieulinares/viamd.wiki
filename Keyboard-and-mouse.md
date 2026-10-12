@@ -15,6 +15,7 @@
 | Deselect atoms | <kbd>Shift</kbd> + right click |
 | Context menu of a selection or an atom | right click |
 | Play and pause | <kbd>Space</kbd> |
+| Recenter the view on the highlighted atoms, or on the selection if nothing is highlighted | <kbd>F2</kbd> (not while the script editor has the focus) |
 
 ## Plot windows
 
@@ -35,3 +36,16 @@
 |---|---|
 | Comment a line | `#` at the start of the line |
 | See what an expression selects | hover it |
+| Open the reference at the identifier under the mouse, or at the text cursor | <kbd>F1</kbd> |
+
+## Everywhere
+
+| Action | Input |
+|---|---|
+| Open the [Attributes](Attributes) window | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> |
+| Open the debug window | <kbd>F11</kbd> |
+| Recompile the shaders (for developers) | <kbd>F5</kbd> |
+
+## Movie maker
+
+See the pages of the [Movie maker](Movie-maker) for all its keys. The main ones: <kbd>K</kbd> adds a keyframe, <kbd>Tab</kbd> switches between Scene view and Movie preview, <kbd>Space</kbd> plays the movie, <kbd>Esc</kbd> stops a recording, <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo.

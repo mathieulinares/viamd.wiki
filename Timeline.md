@@ -1,20 +1,42 @@
 # Timeline
 
-Once a temporal parameter is evaluated, you can display it in the Timeline window. For that you can click on Properties in the Timeline window and drag and drop the property or properties of your choice in the temporal window. Note that you can increase the number of subplots. To navigate on the timeline, you can zoom in and out with the scroll button of your mouse. Once zoomed in, you can drag and navigate your timeline by left clicking and dragging. While pressing the <kbd>Ctrl</kbd> key and left mouse button, you will jump to this specific point of the trajectory. Double click to reset the view. By hovering on the time line you get a visual feedback of the calculated property in the 3D view.
+The Timeline shows properties as a function of time. Open it with **Windows > Timelines**. Properties come from the [script](Script-editor): evaluate it, then add the properties you want to look at.
 
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/21e3ad32-e4a0-42e8-bdbe-a102eaa4b991" width="900">
-</p>
+<!-- TODO screenshot: the Timeline with two subplots and the legend -->
 
-In the Filter menu of the Timeline window, you can enabled filtering and decide the extent of your temporal. This will create in the   [Distribution](Distributions) window and for each parameters evaluated, a second distribution (filt) in addition to the distribution for the full trajectory. 
+## Adding series
 
-## Adding a series
-
-- Click or drag it from **Properties** in the Timeline window.
+- Click a property in the **Properties** menu of the window, or drag it into a subplot.
 - Drag it from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>), which also lists loaded files such as energies.
 
-Both give a [series](Working-with-series) with the same style editor.
+Each entry is a [series](Working-with-series). You can add subplots to separate quantities with different units.
+
+## Moving around
+
+| Action | Input |
+|---|---|
+| Zoom | mouse wheel |
+| Pan | left mouse button, drag |
+| Jump to a frame | <kbd>Ctrl</kbd> + left click |
+| Reset the view | double click |
+| Play and pause | <kbd>Space</kbd> |
+
+Hovering the plot shows the property in the 3D view at that frame.
+
+## Styling a series
+
+Right click the legend entry. The editor sets the plot type, the colour or a colormap, and the marker and its size. A property with one value per residue or atom can be shown as a scatter coloured by a colormap. **Duplicate** shows the same property a second time with another style.
+
+> Showing the same series twice needs the VIAMD version with the unified series model.
+
+## Filtering
+
+The **Filter** menu enables filtering and sets the temporal window. A filtered evaluation is shown as a series of its own next to the full one, and the [Distributions](Distributions) get a filtered series too. Play the movie and watch how the filtered distribution changes.
+
+## Export
+
+The **Export** entry opens [Import and export](Import-and-export) with the first series selected.
 
 ## Try it
 
-Open the [showcase workspace](Example-workspaces) and look at the Timeline.
+Open the [showcase workspace](Example-workspaces). Its Timeline shows a distance, the Coulomb energy (read with `attr`), a count, a dihedral and a drift in separate series.

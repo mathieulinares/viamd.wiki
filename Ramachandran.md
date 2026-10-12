@@ -1,28 +1,51 @@
 # Ramachandran
 
-The Ramachandran window present by default a side-by-side view of the general, glycine, proline and pre-proline Ramachandran plot. You can change for of the specific plot in the View menu. You can navigate in the Ramachandran plot by left click and drag and zoom in and out with the scroll wheel.
+> The series chips, the **Create Property** row and the **Export** entry need the VIAMD version with the unified series model, not yet released.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/225915352-1683d264-863b-45f4-93a7-ef2e38d1ee28.png" width="400">
-</p>
+The Ramachandran window shows the backbone angles $\phi$ and $\psi$ of the residues you choose, as a density, as isolines or as points. Open it with **Windows > Ramachandran**.
 
-In the layers menu, you can choose to display up to four layers:
-• the reference Ramachandran distribution based on the most 500 popular pdb files.
-• the Ramachandran distribution for the full trajectory
-• the Ramachandran distribution for the filtered trajectory
-• the Ramachandran distribution for the current frame.
-For the first three layers, one can choose three different representations: Isolevels, Isolines or colormap; while the current frame is represented as point which size can be adjusted.
+<!-- TODO screenshot: the Ramachandran window with two chips and the shortcut row -->
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226607867-e5771225-2f4f-4864-ad11-627162fcf586.png" width="400">
-<img src="https://user-images.githubusercontent.com/38646069/226607169-118c189a-0238-4115-9922-acf01c71d286.png" width="400">
-</p>
+## Series
 
-You can interactively select between the spatial view and the Ramachandran plot by selecting a residue in the space view to highlight in the Ramachandran plot, and vice versa. You can also right click and drag to select a set of points in the Ramachandran plot to highlight them in the spatial view.
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226609083-53684415-29fe-40e4-a200-c11b501fae1d.png" width="700">
-</p>
+A series is a property written in the [script](Script-editor):
+
+```
+r = ramachandran(sel);
+```
+
+where `sel` is a selection. Without an argument it covers the whole system. See the [Language reference](Language-reference#ramachandran). Each series is a **chip** under the menu bar: click it to show or hide it, right click it to edit its style, duplicate it or remove it, or drag it out of the window to remove it. A right click on its legend entry gives the same editor. The general rules are on [Working with series](Working-with-series).
+
+To create a series from a selection without typing, use the **Create Property** row: type a name and click the button. The property is added to the script, and the series appears.
+
+## Style of a series
+
+- **What is drawn:** points for the displayed frame or for every frame, isolines, filled levels between them, or a density colormap.
+- **Number of levels**, **Opacity** and **smoothing** of the density.
+- **Colour:** one colour per series, or one per member of the population (for example one per residue).
+
+The same property can be shown twice with different styles (**Duplicate**). A filtered evaluation appears as a series of its own. The densities are computed in the background, so the window stays responsive while you move the filter.
+
+## Menus
+
+| Menu | Contents |
+|---|---|
+| **Properties** | the properties of the script that the window can show. The colour of a series already in the window is shown |
+| **Layers** | the style settings, for every series, and the **Reference** distribution built from a large set of structures |
+| **View** | the **Display** choice: general, glycine, proline and pre-proline plots, side by side or one at a time |
+| **Export** | opens [Import and export](Import-and-export) on the Ramachandran kind: one column per angle of each member, angles in degrees, XVG or CSV |
+
+## Interacting
+
+| Action | Input |
+|---|---|
+| Zoom | mouse wheel |
+| Pan | left mouse button, drag |
+| Select points | right mouse button, drag |
+| Play and pause | <kbd>Space</kbd> |
+
+Selecting a residue in the 3D view highlights it in the plot, and selecting points in the plot highlights the residues in the 3D view.
 
 ## Try it
 
-Open the [showcase workspace](Example-workspaces) and look at the Ramachandran window and the `ramachandran(...)` lines of the script.
+Open the [showcase workspace](Example-workspaces): `rama = ramachandran(protein);` and `rama_loop = ramachandran(residue(100:140));` give two series that can be compared.

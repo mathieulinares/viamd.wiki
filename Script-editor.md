@@ -8,6 +8,8 @@ The scripting editor, can be seen as a workspace where the user can write expres
 
 In the example above, d1 is evaluated as the distance between atom 10 and 30. a1 is evaluated as the dihedral angle between atom 1, 2 and 3 of every alanine residue in my system. r is the radial distribution function between C and H in a radius of 10 Å. and v is the spatial distribution function of the hydrogen with respect to the alanine 2 to 8. You can then compute properties by pressing the evaluate button. You can comment a line in the script editor with #.
 
+Press <kbd>F1</kbd> with the mouse over a name in the script, or with the text cursor in it, to open the reference for that procedure. The same text is on the [Language reference](Language-reference) page.
+
 ## Script Visualization
 By hovering over expressions in the script editor window, you can get visual feedback of the expression you are trying to evaluate, the following three examples are given:
 

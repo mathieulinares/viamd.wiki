@@ -2,6 +2,8 @@
 
 The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](Representations) window using filtering enabled by VIAMD [language](Language-reference). With left click button of your mouse, you can rotate your 3D model while a right click will allow translation. A double click on a atom, will recenter the view and the focus of the camera (see [Depth of Field](Rendering#visual)) on this specific atom while a double click on empty space will reinitialize the view. 
 By hovering your mouse over an atom, you will find information regarding its number, type, residue, coordinate and so on...
+
+Press <kbd>F2</kbd> to recenter the view on the atoms that are highlighted, for example by hovering a property in a plot. When nothing is highlighted, the view recenters on the selection. The key does nothing while the script editor has the focus.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226299440-de3d0427-3713-4bf8-ab4f-f20d1352275a.png"  width="600" alt="">
 </p>

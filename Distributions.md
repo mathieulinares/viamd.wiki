@@ -1,18 +1,32 @@
 # Distributions
 
-The distribution of properties evaluated in the script editor are plotted in the distribution window. The functioning is very similar to the Timeline window as you can drag and drop properties in the window. You can plot several distributions on the same plot and/or use different subplots. You can also zoom in and out with the scroll button of your mouse and navigate with a left click and drag. Double click to reset the view. The distribution is also linked to the timeline and by hovering you get visual feedback in the timeline and in the 3D view.
+The Distributions window plots the distribution of properties evaluated in the [script](Script-editor): a histogram of the values over the trajectory, or a distribution computed by the script itself, such as `rdf`. Open it with **Windows > Distributions**.
 
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/0b866677-77da-485e-b466-2fb330d20de4" width="400">
-</p>
+<!-- TODO screenshot: the Distributions with full and filtered series -->
 
-## Adding a series
+It works like the [Timeline](Timeline): add series by clicking in **Properties** or by dragging from the window or from the [Attributes](Attributes) window, use several subplots, and style series from their legend with a right click. Several distributions can share a plot.
 
-- Click or drag it from **Properties** in the Distributions window.
-- Drag it from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>).
+| Action | Input |
+|---|---|
+| Zoom | mouse wheel |
+| Pan | left mouse button, drag |
+| Reset the view | double click |
+| Play and pause | <kbd>Space</kbd> |
 
-Both give a [series](Working-with-series) with the same style editor.
+The window is linked to the Timeline and the 3D view: hovering a distribution shows where in the Timeline and in the structure those values occur.
+
+## Filtering
+
+When filtering is enabled in the Timeline, each property gets a second, filtered series next to the one for the full trajectory. You can also filter in the Distributions: drag the filter at the edge of a plot to keep, for example, only short distances. The matching stretches are highlighted in the Timeline.
+
+## Bins
+
+The number of bins is set per series in the legend editor. A distribution computed by the script, such as an RDF, can only be coarsened to a divisor of the resolution it was evaluated at.
+
+## Export
+
+The **Export** entry opens [Import and export](Import-and-export) with the first series selected.
 
 ## Try it
 
-Open the [showcase workspace](Example-workspaces) and look at the Distributions.
+Open the [showcase workspace](Example-workspaces) and look at the two series of its Distributions window.

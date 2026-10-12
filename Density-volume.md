@@ -1,34 +1,41 @@
 # Density volume
 
-In the Density volume window, you can visualize spatial distribution function evaluated in the script editor.
+The Density volume window shows the spatial distribution functions (SDF) that the [script](Script-editor) evaluates, such as `sdf(...)`, as a volume around a reference structure. Open it with **Windows > Density Volume**.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226574727-9255013c-988e-4ffe-a092-f2946826d83f.png" width="900">
-</p>
+<!-- TODO screenshot: the Density volume with two layers and the chips -->
 
-You can interact (zoom and translate) with your molecular representation in the Density Volume in the same that you do in the spatial view. You can hide or show properties by clicking on Properties and a specific volume. We propose two options for rendering. The first one is a Direct Volume Rendering (DVR) where you can scale the Density as well the Alpha for a specific color scale (We recommend the use of Viridis or Plasma). Another option is to plot isosurfaces with specific isovalue. You can adjust the color and alpha for the different isovalues. Note that it is possible to combine DVR and IsoSurfaces.
+> The layers as chips, **Layers** and **View** menus, and several volumes at once need the VIAMD version with the unified series model, not yet released.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226570789-f8975510-66af-4c32-a0b5-4fc2b11b2c6e.png" width="400">
-</p>
+## Layers
 
-You have the possibility to clip the plane in the three directions. This is useful when your distribution occur along an axis.
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226582672-fbcf244b-d5f3-4b98-8576-c69502dc258a.png" width="400">
-<img src="https://user-images.githubusercontent.com/38646069/226582850-9d405198-c449-4b06-826c-f8179bc116fb.png" width="400">
-</p>
+Each volume you show is a **layer**, drawn by the window as a **chip** under the menu bar.
 
-In the show menu, you can change the color of the bounding box. For the reference structure, you can show only the frame of reference or superimpose all the similar structure as well as change the type and color of the representations. You can also display the legend 
-and have several options for the colormap (opaque, transparent, and split) with or without checkerboard.
+- **Add** a volume from the **Properties** menu, or drag it from there or from a cube-marked row of the [Attributes](Attributes) window onto the 3D canvas.
+- **Show or hide**: click the chip.
+- **Edit**: right click the chip for its style, **Duplicate** or **Remove**. The same volume can be shown twice with different styles.
+- **Remove** by dragging the chip out of the window.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226597270-4048d3ac-0c12-4d94-bb02-be59a27fd8b9.png" width="400">
-</p>
+Up to six volumes share one camera. The **Layers** menu holds the same settings for every layer, **View** the settings of the window, and **Export** opens [Import and export](Import-and-export) on the active layer to save it as a `.cube` file. A new layer is drawn as one isosurface in a colour of its own, so that several are told apart at once. Direct volume rendering stays available, but several of them are hard to read.
 
-## Adding a volume
+## Rendering
 
-Click it in **Properties**, or drag a scalar volume from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) into the window (rows with the cube icon).
+- **Isosurfaces:** set the isovalue, its colour and its opacity. Several isovalues can be shown.
+- **Direct volume rendering (DVR):** scale the density and the opacity for a colour scale. Viridis or Plasma are good choices. DVR and isosurfaces can be combined.
+- **Clip planes** cut the volume along the three axes. This is useful when the distribution lies along one of them.
+- The **bounding box** has its own colour.
+- **Reference structures:** show the frame of reference only, or superimpose all similar structures; choose their type and colour.
+- **Legend and colormap:** opaque, transparent or split, with or without a checkerboard.
+
+Layers are sorted by depth along each ray, so the order of the chips does not matter. With several layers the isosurfaces are found by sampling the volume in half-voxel steps, which can miss features smaller than a voxel; the window says so. To see an exact isosurface of one volume, hide the other layers. Isosurfaces that coincide have no front or back, so give them different isovalues.
+
+## Moving the camera
+
+You zoom and translate the structure the same way as in the spatial view. The first volume you add fits the camera and later ones keep it.
+
+## The workspace
+
+Layers are saved in the [workspace](Load-data-and-workspaces) with their style, visibility and order. Workspaces that hold a single density from an earlier version open unchanged. The coordinate system widget is a setting of the window.
 
 ## Try it
 
-Open the [showcase workspace](Example-workspaces) and look at the Density volume with several layers.
+Open the [showcase workspace](Example-workspaces): the `sdf` lines of its script give two volumes, shown as two layers. The [Tutorial 3](Tutorial-3-Amyloid-probes) also uses this window.
