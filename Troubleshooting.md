@@ -14,7 +14,7 @@
 
 ## An energy file does not show up
 
-- The system and the trajectory must be loaded before the `.edr` file.
+- The system and the trajectory must be loaded before the `.edr` file. The [System window](System-window) shows which files were loaded and in which order.
 - When the trajectory has times, every frame has to find a row in the energy file. A file that does not cover the trajectory is ignored. See [File formats](File-formats#gromacs-energies-edr).
 - A script that uses `import(...)` fails: `import` was removed. Load the file and read it with `attr("edr/...")`. See [Import and export](Import-and-export).
 

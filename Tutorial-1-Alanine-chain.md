@@ -7,7 +7,7 @@ There is no prerequisite knowledge for this tutorial except a curiosity about mo
    
 ## Navigation 
 * Take some time to get familiar with the navigation in the spatial view. Using the left mouse button, you can rotate the 3D model while holding the right mouse button translates the model. A double click on an atom re-centers the view and sets the camera focus to this specific atom while a double click on the empty background will reset the view. 
-* Hover around atoms to get information. The first line indicates the global atom number, residue atom number, atom type, element as well as xyz coordinates. The second line indicates residue name and residue number. And the last line indicates chain name and number. 
+* Hover around to get information. The tooltip gives the name and number of the residue under the cursor and its chain, its kind, the secondary structure, the angles φ and ψ, and its number of atoms.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226299440-de3d0427-3713-4bf8-ab4f-f20d1352275a.png"  width="600" alt="">
 </p>

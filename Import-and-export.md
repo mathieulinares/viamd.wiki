@@ -34,6 +34,6 @@ LJ = attr("edr/lj_sr_protein_ain");
 Tot = Coul + LJ;
 ```
 
-Once evaluated, the properties appear in the Timeline and Distributions windows like any other. The [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) lists every term and column that was loaded, and you can drag one into the Timeline without writing a line of script. Hover `attr` in the script editor to see what it can read.
+Once evaluated, the properties appear in the Timeline and Distributions windows like any other. The [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) lists every term and column that was loaded, and you can drag one into the Timeline without writing a line of script. The [System window](System-window#series) lists them by file, and its context menu has **Copy script expression**. Hover `attr` in the script editor to see what it can read.
 
 > `import()` no longer exists. A script that uses it must be changed to load the file and read it with `attr`.

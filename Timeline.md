@@ -2,12 +2,15 @@
 
 The Timeline shows properties as a function of time. Open it with **Windows > Timelines**. Properties come from the [script](Script-editor): evaluate it, then add the properties you want to look at.
 
-<!-- TODO screenshot: the Timeline with two subplots and the legend -->
+![The Timeline with three subplots](img/Timeline/timeline.png)
 
 ## Adding series
 
+![The Properties menu](img/Timeline/properties-menu.png)
+
 - Click a property in the **Properties** menu of the window, or drag it into a subplot.
 - Drag it from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>), which also lists loaded files such as energies.
+- Drag a row of **Series** in the [System window](System-window#series), which groups the series by loaded file.
 
 Each entry is a [series](Working-with-series). You can add subplots to separate quantities with different units.
 
@@ -25,7 +28,11 @@ Hovering the plot shows the property in the 3D view at that frame.
 
 ## Styling a series
 
-Right click the legend entry. The editor sets the plot type, the colour or a colormap, and the marker and its size. A property with one value per residue or atom can be shown as a scatter coloured by a colormap. **Duplicate** shows the same property a second time with another style.
+Right click the legend entry.
+
+![The editor of a series](img/Timeline/legend-editor.png)
+
+The editor has **Remove**, **Duplicate**, the *Plot Type* and the *Color*, and for the plot types that need them the marker and its size and a colormap. A property with one value per residue or atom can be shown as a scatter coloured by a colormap. **Duplicate** shows the same property a second time with another style.
 
 > Showing the same series twice needs the VIAMD version with the unified series model.
 

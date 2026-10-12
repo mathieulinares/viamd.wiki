@@ -2,7 +2,7 @@
 
 The spatial view shows the graphical representation(s) of the molecular structure. What is drawn is defined in the [Representations](Representations) window, with filters written in the VIAMD [language](Language-reference).
 
-<!-- TODO screenshot: the spatial view with a hovered atom and its information -->
+![The information shown while hovering a residue](img/Spatial-view/tooltip.png)
 
 ## Moving around
 
@@ -16,7 +16,7 @@ The spatial view shows the graphical representation(s) of the molecular structur
 | Recenter on the highlighted atoms, or on the selection | <kbd>F2</kbd> |
 | Play and pause the trajectory | <kbd>Space</kbd> |
 
-By hovering your mouse over an atom, you find information about it: its number, type, residue, coordinates and so on. The first line gives the global atom number, the residue atom number, the atom type, the element and the xyz coordinates, the second line the residue name and number, the last line the chain.
+Hover the structure to see what is under the cursor. For a residue, the tooltip gives its name and number and the chain, its kind (amino acid, for example), the secondary structure, the angles φ and ψ, the number of atoms, the entity and the indices of the component and of the instance.
 
 ## Coordinate system widget
 
@@ -47,14 +47,14 @@ The selection is applied to the representations that are active.
 
 ## The context menu
 
-Right click an atom, or the selection, for a menu with:
+Right click an atom, or the selection.
 
-<!-- TODO screenshot: the context menu on a selection of four atoms -->
+![The context menu](img/Spatial-view/context-menu.png)
 
-- **Script**: VIAMD proposes expressions for the atoms you selected. With two atoms it proposes a distance, with three an angle, with four a dihedral angle, and any selection can be saved as a named selection. Choosing one adds the line to the script. See the [script editor](Script-editor#create-properties-from-spatial-view).
-- **Remap Element for 'type'**: when an atom has the wrong element, give it the right one. This applies to all the atoms of the same atom type.
-- **Selection**: the same entries as the **Selection** menu.
-- **Set as Centering Target**: use the atom or selection as the target for centering. See below.
+The menu has two entries:
+
+- **Script**: VIAMD proposes expressions for the atoms you selected. With two atoms it proposes a distance, with three an angle, with four a dihedral angle, and a selection can be saved under a name. Choosing one adds the line to the script. It says *No suggestions for current selection* when it has none. See the [script editor](Script-editor#create-properties-from-spatial-view).
+- **Selection**: *Invert* and *Query*, as in the **Selection** menu of the menu bar. With atoms selected the menu offers more, for example **Grow**, **Clear**, **Set as Centering Target** and **Remap Element**, which gives an atom the right element when VIAMD guessed it wrong (it applies to all the atoms of the same atom type, see the [System window](System-window#atom-types)).
 
 ## Centering the trajectory
 

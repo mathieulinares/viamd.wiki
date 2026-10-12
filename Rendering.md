@@ -4,7 +4,9 @@
 
 The **Visuals** menu of the menu bar tunes how the 3D view is drawn.
 
-<!-- TODO screenshot: the Visuals menu -->
+![The Visuals menu](img/Rendering/visuals-menu.png)
+
+**Reset View** at the top of the menu puts the camera back.
 
 ### Camera and background
 

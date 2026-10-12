@@ -2,9 +2,9 @@
 
 > The series chips, the **Create Property** row and the **Export** entry need the VIAMD version with the unified series model, not yet released.
 
-The Shape space window shows how linear, planar or isotropic the shape of a selection is, frame by frame. Open it with **Windows > Shape Space**. A point is at a corner of the triangle when the selection is linear, planar or isotropic.
+The Shape space window shows how linear, planar or isotropic the shape of a selection is, frame by frame. Open it with **Windows > Shapespace**. A point is at a corner of the triangle when the selection is linear, planar or isotropic.
 
-<!-- TODO screenshot: the Shape space triangle with two chips -->
+![The Shape space window](img/Shape-space/shapespace.png)
 
 ## Series
 

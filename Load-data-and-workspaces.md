@@ -13,7 +13,7 @@ To load a trajectory file on top of the gromacs file, click on File > Open File.
 
 Alternatively, you can now drag and drop a file in VIAMD to load it.
 
-Load the system first (`.gro`, `.pdb` or a `.tpr`, which also brings the full topology), then the trajectory, then the files that add data next to it, such as a `.edr` energy file. These become [attributes](Attributes) that you can drag into the plots.
+Load the system first (`.gro`, `.pdb` or a `.tpr`, which also brings the full topology), then the trajectory, then the files that add data next to it, such as a `.edr` energy file. These become [attributes](Attributes) that you can drag into the plots. Open the [System window](System-window) (**Windows > System**) to check what was loaded: the files in their order, the components found, the frames of the trajectory and the series of the loaded files.
 
 Note that upon loading, VIAMD is going to create predefined representation and hide water for clarity.
 

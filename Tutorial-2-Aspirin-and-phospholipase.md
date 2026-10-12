@@ -10,7 +10,7 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 ## Loading and basic representations
 * By using the menu *File* > *Open File...*, load the file aspirin-phospholipase.gro. 
 * Then by using the menu *File* > *Open File...*, load the corresponding trajectory file aspirin-phospholipase.xtc.
-* Alternatively you can drag and drop the two files successively. 
+* Alternatively you can drag and drop the two files successively. Open **Windows > System** to see what was loaded (see the [System window](System-window)).
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
   * One for the aspirin (residue name: AIN) with Spacefill type and Type coloring.
@@ -157,7 +157,7 @@ d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
 </details>
 
 ## Import parameters
-Load the energy file `aspirin-phospholipase.edr` like the other files (**File > Open File...**, or drop it on the window). Then [read](Import-and-export#importing-data-from-files) the LJ and Coulombic interaction energies between the protein and the aspirin molecule with `attr`, and sum them as a new property `Tot`. You can also find the energy terms in the [System](File-formats#the-system-window) window, under *Series*, and drag them into the Timeline:
+Load the energy file `aspirin-phospholipase.edr` like the other files (**File > Open File...**, or drop it on the window). Then [read](Import-and-export#importing-data-from-files) the LJ and Coulombic interaction energies between the protein and the aspirin molecule with `attr`, and sum them as a new property `Tot`. You can also find the energy terms in the [System window](System-window#series), under *Series*, and drag them into the Timeline:
 
 ```
 Coul = attr("edr/coul_sr_protein_ain");

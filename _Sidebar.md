@@ -5,6 +5,7 @@
 - [Quick tour](Quick-tour)
 - [Load data and workspaces](Load-data-and-workspaces)
 - [File formats](File-formats)
+- [System window](System-window)
 - [Keyboard and mouse](Keyboard-and-mouse)
 
 **Visualize**

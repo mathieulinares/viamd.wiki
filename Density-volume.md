@@ -2,7 +2,7 @@
 
 The Density volume window shows the spatial distribution functions (SDF) that the [script](Script-editor) evaluates, such as `sdf(...)`, as a volume around a reference structure. Open it with **Windows > Density Volume**.
 
-<!-- TODO screenshot: the Density volume with two layers and the chips -->
+![The Density volume window with three layers](img/Density-volume/densityvolume.png)
 
 > The layers as chips, **Layers** and **View** menus, and several volumes at once need the VIAMD version with the unified series model, not yet released.
 
@@ -16,6 +16,14 @@ Each volume you show is a **layer**, drawn by the window as a **chip** under the
 - **Remove** by dragging the chip out of the window.
 
 Up to six volumes share one camera. The **Layers** menu holds the same settings for every layer, **View** the settings of the window, and **Export** opens [Import and export](Import-and-export) on the active layer to save it as a `.cube` file. A new layer is drawn as one isosurface in a colour of its own, so that several are told apart at once. Direct volume rendering stays available, but several of them are hard to read.
+
+![The editor of a layer](img/Density-volume/layer-editor.png)
+
+The editor of a layer has **Remove**, **Duplicate** and **Visible**, then three sections:
+
+- **Volume**: *Isosurfaces* (a list of isovalues, each with its colour, and **Add** and **Clear**), *Direct Volume Rendering*, or *Off*.
+- **Clip planes**: a range along x, y and z.
+- **Show**: the *Bounding Box* and its colour, and the *Reference Structure* with *Show Superimposed Structures* and its type and colour.
 
 ## Rendering
 

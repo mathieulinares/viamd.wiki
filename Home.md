@@ -16,6 +16,7 @@ By using the [filtering in the Timeline](Timeline), you can compare the distribu
 | See what the window shows | [Quick tour](Quick-tour) |
 | Learn by doing | [Tutorials](Tutorials) |
 | Look up a mouse or keyboard action | [Keyboard and mouse](Keyboard-and-mouse) |
+| See what is loaded | [System window](System-window) |
 | Compute and plot properties | [Script editor](Script-editor), [Working with series](Working-with-series) |
 | Look up a script function | [Language reference](Language-reference) |
 | Make a movie | [Movie maker](Movie-maker) |

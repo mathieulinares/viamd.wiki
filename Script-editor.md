@@ -2,9 +2,7 @@
 
 The scripting editor, can be seen as a workspace where the user can write expressions and assign them to identifiers. These identifiers are then exposed throughout the application where they can be visualized.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226834924-ab2a138f-1cbd-4aff-b914-800509a8464f.png" width="600">
-</p>
+![The script editor](img/Script-editor/script-editor.png)
 
 In the example above, d1 is evaluated as the distance between atom 10 and 30. a1 is evaluated as the dihedral angle between atom 1, 2 and 3 of every alanine residue in my system. r is the radial distribution function between C and H in a radius of 10 Å. and v is the spatial distribution function of the hydrogen with respect to the alanine 2 to 8. You can then compute properties by pressing the evaluate button, or <kbd>Shift</kbd> + <kbd>Enter</kbd>. You can comment a line in the script editor with #.
 

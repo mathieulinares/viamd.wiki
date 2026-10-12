@@ -1,6 +1,6 @@
 # Quick tour
 
-<!-- TODO screenshot: the whole window with the main parts numbered -->
+![The VIAMD window](img/Quick-tour/overview.png)
 
 This page names the parts of the VIAMD window so that the other pages can refer to them.
 
@@ -10,9 +10,16 @@ This page names the parts of the VIAMD window so that the other pages can refer 
 - **Spatial view**: the 3D view of your system. See [Spatial view](Spatial-view).
 - **Animation**: playback of the trajectory. See [Animation](Animation).
 - **Representations**: what is drawn and how. See [Representations](Representations).
+- **System**: the files that are loaded, what the system is made of, and the series of the loaded files. See [System window](System-window).
 - **Attributes**: every property and loaded value in one table, to drag into plots. See [Attributes](Attributes).
 - **Script editor**: where properties and selections are defined. See [Script editor](Script-editor).
 - **Plot windows**: [Timeline](Timeline), [Distributions](Distributions), [Ramachandran](Ramachandran), [Shape space](Shape-space), [Density volume](Density-volume). They share the model described in [Working with series](Working-with-series).
+
+## The menu bar
+
+**File**, **Visuals** ([Rendering](Rendering)), **Windows**, **Selection** ([Spatial view](Spatial-view#selecting)), **Screenshot**, **Operations** ([Animation](Animation#operations)) and **Settings**.
+
+The **Windows** menu opens: Animation, Representations, Script Editor, Script Reference, Timelines, Distributions, Structure Export, Attributes, Contacts, System, Density Volume, Ramachandran and Shapespace.
 
 ## A first session in six steps
 

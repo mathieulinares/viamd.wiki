@@ -8,7 +8,7 @@ The Timeline, Distributions, Ramachandran, Shape space and Density volume window
 
 1. Evaluate the script so that the properties exist.
 2. Open the **Properties** menu of the window. It lists what the window can show.
-3. Add a property to the window, either by clicking it or by dragging it into the window. You can also drag it from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>), which lists everything that can be shown, including loaded files.
+3. Add a property to the window, either by clicking it or by dragging it into the window. You can also drag it from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>), which lists everything that can be shown, including loaded files, or from **Series** in the [System window](System-window#series).
 4. Each series appears as a **chip** under the menu bar (Ramachandran, Shape space, Density volume) or as an entry of the legend (Timeline, Distributions). Both give the same style editor.
 5. Style it: colour, plot type, opacity and so on, depending on the window.
 

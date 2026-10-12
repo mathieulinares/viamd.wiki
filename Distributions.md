@@ -2,9 +2,9 @@
 
 The Distributions window plots the distribution of properties evaluated in the [script](Script-editor): a histogram of the values over the trajectory, or a distribution computed by the script itself, such as `rdf`. Open it with **Windows > Distributions**.
 
-<!-- TODO screenshot: the Distributions with full and filtered series -->
+![The Distributions window with two subplots](img/Distributions/distributions.png)
 
-It works like the [Timeline](Timeline): add series by clicking in **Properties** or by dragging from the window or from the [Attributes](Attributes) window, use several subplots, and style series from their legend with a right click. Several distributions can share a plot.
+It works like the [Timeline](Timeline): add series by clicking in **Properties** or by dragging from the window or from the [Attributes](Attributes) window or the **Series** of the [System window](System-window#series), use several subplots, and style series from their legend with a right click. Several distributions can share a plot.
 
 | Action | Input |
 |---|---|

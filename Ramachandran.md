@@ -4,7 +4,7 @@
 
 The Ramachandran window shows the backbone angles $\phi$ and $\psi$ of the residues you choose, as a density, as isolines or as points. Open it with **Windows > Ramachandran**.
 
-<!-- TODO screenshot: the Ramachandran window with two chips and the shortcut row -->
+![The Ramachandran window with three series](img/Ramachandran/ramachandran.png)
 
 ## Series
 
@@ -20,9 +20,12 @@ To create a series from a selection without typing, use the **Create Property** 
 
 ## Style of a series
 
-- **What is drawn:** points for the displayed frame or for every frame, isolines, filled levels between them, or a density colormap.
-- **Number of levels**, **Opacity** and **smoothing** of the density.
-- **Colour:** one colour per series, or one per member of the population (for example one per residue).
+![The editor of a series](img/Ramachandran/chip-editor.png)
+
+Right click a chip: the editor has **Remove**, **Duplicate** and **Visible**, then two sections.
+
+- **Points**: *Points* on or off, the *Marker* shape, its size (*Marker Size*) and its *Color*. The points are the residues of the displayed frame.
+- **Density**: *Isolines*, *Filled levels* and *Colormap* on or off, the number of *Levels*, the *Opacity* and the *Smoothing*.
 
 The same property can be shown twice with different styles (**Duplicate**). A filtered evaluation appears as a series of its own. The densities are computed in the background, so the window stays responsive while you move the filter.
 

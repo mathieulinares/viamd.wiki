@@ -4,6 +4,8 @@ The Attributes window lists **everything VIAMD holds as data** in one table: the
 
 Open it with **Windows > Attributes** or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> from anywhere.
 
+![The Attributes window](img/Attributes/attributes.png)
+
 ## The table
 
 | Column | Meaning |
@@ -31,7 +33,7 @@ Right click a row for **Show in timeline**, **Show distribution** and **Copy pat
 
 ## Files you loaded
 
-Energy files (`.edr`), xmgrace files (`.xvg`) and tables (`.csv`) loaded with **File > Open File...** appear here with their terms and columns. Drag the one you want into the Timeline, or read it in the script with `attr`. See [Import and export](Import-and-export#importing-data-from-files).
+Energy files (`.edr`), xmgrace files (`.xvg`) and tables (`.csv`) loaded with **File > Open File...** appear here with their terms and columns. Drag the one you want into the Timeline, or read it in the script with `attr`. The [System window](System-window#series) shows the same series grouped by file. See [Import and export](Import-and-export#importing-data-from-files).
 
 ## Try it
 

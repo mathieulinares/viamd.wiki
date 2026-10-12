@@ -8,9 +8,9 @@ Open the **Representations** window from **Windows > Representations**. There yo
 - a **type**, which says how the atoms are drawn;
 - a **color**, which says how the atoms are colored.
 
-<!-- TODO screenshot: the Representations window with two representations -->
+![The Representations window](img/Representations/representations.png)
 
-Each representation has a name, an eye button to show or hide it, and a copy button to clone it. Name representations after what they show: in the [movie maker](Movie-looks-and-representations) the name decides how the overview groups them.
+The buttons **create new** and **remove all** at the top add and remove representations. Each representation has a name, an eye button to show or hide it, a copy button to clone it and a button to remove it. Name representations after what they show: in the [movie maker](Movie-looks-and-representations) the name decides how the overview groups them.
 
 ## Visualization types
 
