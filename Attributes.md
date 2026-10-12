@@ -31,7 +31,7 @@ Right click a row for **Show in timeline**, **Show distribution** and **Copy pat
 
 ## Files you loaded
 
-Energy files (`.edr`), xmgrace files (`.xvg`) and tables (`.csv`) loaded with **File > Load Data** appear here with their terms and columns. Drag the one you want into the Timeline, or read it in the script with `attr`. See [Import and export](Import-and-export#importing-data-from-files).
+Energy files (`.edr`), xmgrace files (`.xvg`) and tables (`.csv`) loaded with **File > Open File...** appear here with their terms and columns. Drag the one you want into the Timeline, or read it in the script with `attr`. See [Import and export](Import-and-export#importing-data-from-files).
 
 ## Try it
 

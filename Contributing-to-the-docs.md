@@ -3,7 +3,7 @@
 ## Style
 
 - Keys are written with `<kbd>`: <kbd>Shift</kbd> + left click, <kbd>Ctrl</kbd> + <kbd>S</kbd>.
-- Menu paths use `>`: **File > Load Data**. UI labels are bold.
+- Menu paths use `>`: **File > Open File...**. UI labels are bold.
 - Script code and file names are `code`.
 - One instruction per sentence. Use the imperative: "Select two atoms".
 - Use the names of the windows as they appear in the GUI: Timeline, Distributions, Ramachandran, Shape space, Density volume.

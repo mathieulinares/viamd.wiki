@@ -4,6 +4,7 @@
 - [Install](Install)
 - [Quick tour](Quick-tour)
 - [Load data and workspaces](Load-data-and-workspaces)
+- [File formats](File-formats)
 - [Keyboard and mouse](Keyboard-and-mouse)
 
 **Visualize**

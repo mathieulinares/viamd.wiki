@@ -10,8 +10,8 @@ This third tutorial is going to use the dataset #3. This non-biased molecular dy
 You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [second](Tutorial-2-Aspirin-and-phospholipase) tutorial before starting this one.
    
 ## Loading and basic representations
-* By using the menu *File* -> *Load Data*, load the file amyloid-pftaa.gro 
-* Then by using the menu *File* -> *Load Data*, load the corresponding trajectory file amyloid-pftaa.xtc
+* By using the menu *File* > *Open File...*, load the file amyloid-pftaa.gro 
+* Then by using the menu *File* > *Open File...*, load the corresponding trajectory file amyloid-pftaa.xtc
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
   * One for the PFTAA molecules, aks probes (residue name: PFT) with VdW type and CPK coloring.

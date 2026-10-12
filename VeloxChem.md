@@ -43,7 +43,7 @@ cd bin
 # Visualizing VeloxChem output
 ## Loading and Representations
 As output, VeloxChem is producing a file.out and a file.h5. Only the h5 file is used for visualization in VIAMD. For the following we are going to use the [output files provided](https://drive.google.com/drive/folders/1hO0n-yMODM_IZ30IdQAhA_T-VPNkj0on?usp=sharing) for a thiophene quinoxaline system.
-* By using the menu *File* -> *Load Data*, load the file tq.h5
+* By using the menu *File* > *Open File...*, load the file tq.h5
 * Alternatively you can drag and drop the file tq.h5 in VIAMD.
 
 By default VIAMD is going to create two representations, one for the atomic structure using Ball and Stick representation, and one for the electronic structure, with the HOMO orbital represented by default.

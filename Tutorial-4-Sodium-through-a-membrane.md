@@ -8,8 +8,8 @@ This simulation shows sodium ions passing though a membrane under an electric fi
 You are expected to have performed the [first](Tutorial-1-Alanine-chain), [second](Tutorial-2-Aspirin-and-phospholipase), and [third](Tutorial-3-Amyloid-probes) tutorial before starting this one.
 
 ## Loading data and representations
-* By using the menu *File* -> *Load Data*, load the file step7_production_rest.gro 
-* Then by using the menu *File* -> *Load Data*, load the corresponding trajectory file ef.xtc
+* By using the menu *File* > *Open File...*, load the file step7_production_rest.gro 
+* Then by using the menu *File* > *Open File...*, load the corresponding trajectory file ef.xtc
 
 Upon Loading, VIAMD has created several representations for the protein, ion, membrane and water. By default water is not shown.
 For Loading, it is also possible to drag and drop the gro and xtc file one after the other in the VIAMD window.
@@ -32,7 +32,7 @@ NA = coord_z(resname("SOD"));
 ```
 This variable NA is of dimension 138 because of the 138 atoms of Sodium present in the system.
 After evaluation, we can plot the positions of the Sodium atoms in the timeline and distribution windows. 
-In the timeline, let's plot the position for all the ions by drag and dropping the NA Property (first property) in the timeline. By right clicking on the NA property, change the Plot Type to Scatter and the Color Type to Colormap. Adjust the marker if needed.
+In the Timeline, let's plot the position for all the ions by adding the `NA` property (the first one) from the *Properties* menu, or by dragging it from the [Attributes](Attributes) window. By right clicking its legend entry, change the plot type to *Scatter* and the color to *Colormap*. Adjust the marker if needed.
 Do the same for the distribution, and try to locate the id of the ion(s) spending a lot of time inside the membrane.
 
 <details>
@@ -46,11 +46,11 @@ Do the same for the distribution, and try to locate the id of the ion(s) spendin
 Using the density function along the z-axis, we can evaluate the density of sodium, water, protein and the membrane as follow.
 ```
 dNA = density_z(resname("SOD"));
-dwat = density_z(water);
-dprot = density_z(protein);
+dwat = density_z(water());
+dprot = density_z(protein());
 dmem = density_z(resname("POPC"));
 ```
-Evaluate and plot those densities in a second panel of the Distribution window.
+Evaluate and plot those densities in a second subplot of the Distributions window.
 
 <details>
 <summary>Reveal to show how your system should look like.</summary>
@@ -96,7 +96,7 @@ We can now use the bn selection to calculate the number of sodium atom next to t
 c = count(resname("SOD") and within(7.0,bn));
 ```
 
-After evaluation, plot the variable c in the timeline in a new subplots.
+After evaluation, plot the variable c in the Timeline in a new subplot.
 
 <details>
 <summary>Reveal to show how your system should look like.</summary>
@@ -108,3 +108,5 @@ After evaluation, plot the variable c in the timeline in a new subplots.
 
 
 ## Workspace
+
+Save your workspace (**File > Save Workspace**) so that the script and the representations are kept. See [Load data and workspaces](Load-data-and-workspaces).

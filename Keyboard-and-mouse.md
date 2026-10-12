@@ -43,7 +43,9 @@
 | Action | Input |
 |---|---|
 | Open the [Attributes](Attributes) window | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> |
-| Open the debug window | <kbd>F11</kbd> |
+| Open a file | <kbd>Ctrl</kbd>+<kbd>L</kbd> |
+| Open a workspace | <kbd>Ctrl</kbd>+<kbd>O</kbd> |
+| Save the workspace | <kbd>Ctrl</kbd>+<kbd>S</kbd> | | <kbd>F11</kbd> |
 | Recompile the shaders (for developers) | <kbd>F5</kbd> |
 
 ## Movie maker

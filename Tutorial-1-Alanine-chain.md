@@ -23,7 +23,7 @@ In the animation windows, you can start and pause the animation of your trajecto
 * Take some time to experiment with the three interpolation modes provided: *nearest*, *linear*, and *cubic*. 
  
 ## Script editor
-* Take some time to read the lines in the script editor and understand the different properties that are being evaluated. 
+* Take some time to read the lines in the script editor and understand the different properties that are being evaluated. Press <kbd>F1</kbd> with the mouse over a name to open the reference for it.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226834924-ab2a138f-1cbd-4aff-b914-800509a8464f.png" width="600">
 </p>
@@ -33,7 +33,7 @@ In the animation windows, you can start and pause the animation of your trajecto
 <img src="https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png" width="600">
 </p>
 
-* Click on the evaluate button and open the timeline window. To display properties evaluated, you can click on Properties in the Timeline window and drag and drop the property or properties of your choice in the temporal window. Note that you can increase the number of subplots. To navigate on the timeline, you can zoom in and out with the scroll button of your mouse. Once zoomed in, you can drag and navigate your timeline by left clicking and dragging. While pressing the <kbd>Ctrl</kbd> key and left mouse button, you will jump to this specific point of the trajectory. Double click to reset the view. By hovering on the time line you get a visual feedback of the calculated property in the 3D view.
+* Click on the evaluate button and open the timeline window. To display the evaluated properties, click on *Properties* in the [Timeline](Timeline) window and choose the property or properties you want, or drag them from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) into the Timeline. Note that you can increase the number of subplots. To navigate on the timeline, you can zoom in and out with the scroll button of your mouse. Once zoomed in, you can drag and navigate your timeline by left clicking and dragging. While pressing the <kbd>Ctrl</kbd> key and left mouse button, you will jump to this specific point of the trajectory. Double click to reset the view. By hovering on the time line you get a visual feedback of the calculated property in the 3D view.
 
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/db8b01fd-35dc-4f8d-9461-1fd372c6eb9f" width="900">
@@ -60,7 +60,7 @@ end_to_end = distance(1,151);
 * Select two atoms at the extremity of the chain (atom 1 and 151) and use the context menu to add the distance expression to the script editor. Rename this new variable `end_to_end`. Then, evaluate it. 
 
 ## Filtering
-* Activate the filter in the timeline window and decide the extent of the temporal window. This will add another distribution (*filt*) for each evaluated parameter in the [Distribution](Distributions) window in addition to the distributions of the full trajectory (*full*). Play the movie and see how it affects the distribution.
+* Activate the filter in the timeline window and decide the extent of the temporal window. This will add a filtered series (*filt*) for each evaluated parameter in the [Distributions](Distributions) window in addition to the series of the full trajectory (*full*). Play the movie and see how it affects the distribution.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226839778-0e663049-4879-4feb-b977-865746b092cc.png" width="900">
@@ -86,19 +86,19 @@ resname("ALA")
 <img src="https://user-images.githubusercontent.com/38646069/226861292-1d8a70ef-631e-47cf-8f41-19082f9833ee.png" width="900">
 </p>
 
-* Let's now get back to a single VDW representation and choose property as a color. Choose `end_to_end` as a property, as well as your favorite color scale. Then click the *auto-update* button. Play back the trajectory. The full molecule is now colored in a function of the `end_to_end` distance.
+* Let's now get back to a single VDW representation and set *atom color* to *Attribute*. Choose `end_to_end` in the *attribute* list, as well as your favorite color scale. Then click the *auto-update* button. Play back the trajectory. The full molecule is now colored in a function of the `end_to_end` distance.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226854971-7c80cd14-db4b-4c85-80d3-c1bd35ff4f9e.png" width="900">
 </p>
 
-* Now change the property for `a1`, the individual atoms `1`, `2` and `3` of each alanine are now colored in a function of the angle between each atom 1, 2 and 3.
+* Now change the attribute for `a1`, the individual atoms `1`, `2` and `3` of each alanine are now colored in a function of the angle between each atom 1, 2 and 3.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226854686-1cfdcc5d-dbcd-4ad8-95e5-f4aec0387fde.png" width="900">
 </p>
 
-* Note that for the moment, only a single representation can be colored by a property.
+  
 
 #
 <p align="center">

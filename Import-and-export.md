@@ -16,7 +16,9 @@ The density evaluated in the density volume window can also be saved as cube fil
 
 ## Importing data from files
 
-Files holding properties computed elsewhere (GROMACS energies, xmgrace plots, tables) are loaded next to the trajectory: drop them on the window or use **File > Load Data**. They are not read by the script. What they hold becomes *attributes* of the trajectory, and the script reads an attribute with [`attr`](Language-reference#attr).
+See [File formats](File-formats) for what each file adds.
+
+Files holding properties computed elsewhere (GROMACS energies, xmgrace plots, tables) are loaded next to the trajectory: drop them on the window or use **File > Open File...**. They are not read by the script. What they hold becomes *attributes* of the trajectory, and the script reads an attribute with [`attr`](Language-reference#attr).
 
 | File | Read with |
 |---|---|

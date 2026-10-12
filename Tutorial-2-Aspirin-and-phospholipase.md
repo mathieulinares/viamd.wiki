@@ -8,8 +8,8 @@ This second tutorial is going to use the dataset #2. This dataset consists of an
 You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain) before starting this one.
    
 ## Loading and basic representations
-* By using the menu *File* -> *Load Data*, load the file aspirin-phospholipase.gro. 
-* Then by using the menu *File* -> *Load Data*, load the corresponding trajectory file aspirin-phospholipase.xtc.
+* By using the menu *File* > *Open File...*, load the file aspirin-phospholipase.gro. 
+* Then by using the menu *File* > *Open File...*, load the corresponding trajectory file aspirin-phospholipase.xtc.
 * Alternatively you can drag and drop the two files successively. 
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
@@ -145,7 +145,7 @@ d3 = distance_pair(pocket_1,com(resname("AIN")));
 d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
 ```
 
-* Let's know focus on dih1 and d1 only, we recommend to hide the other parameters in the timeline and distribution:
+* Let's know focus on dih1 and d1 only, we recommend to hide the other series in the Timeline and Distributions (click their legend entries):
   * You can turn on the filtering in the timeline to obtain filtered distribution.
   * By looking at both dih1 and d1 properties and playing the dynamic with filtering, we can clearly correlate the change in dih1 to the distance to the pocket. When bound to the protein, the aspirin is locked in a conformation and start to rotate freely after leaving the pocket.
 
@@ -157,7 +157,7 @@ d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
 </details>
 
 ## Import parameters
-Load the energy file `aspirin-phospholipase.edr` like the other files (**File > Load Data**, or drop it on the window). Then [read](Import-and-export#importing-data-from-files) the LJ and Coulombic interaction energies between the protein and the aspirin molecule with `attr`, and sum them as a new property `Tot`:
+Load the energy file `aspirin-phospholipase.edr` like the other files (**File > Open File...**, or drop it on the window). Then [read](Import-and-export#importing-data-from-files) the LJ and Coulombic interaction energies between the protein and the aspirin molecule with `attr`, and sum them as a new property `Tot`:
 
 ```
 Coul = attr("edr/coul_sr_protein_ain");
