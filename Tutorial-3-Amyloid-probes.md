@@ -1,5 +1,7 @@
 # Tutorial 3: probes binding amyloid fibrils
 
+> The steps for the Density volume and the Shape space need the VIAMD version with the unified series model, not yet released.
+
 This third tutorial is going to use the dataset #3. This non-biased molecular dynamic simulation illustrates the binding of a pentameric oligothiophene used for the detection of amyloid-β(1–42), responsible for Alzheimer’s disease. It is available to download from the provided [link](https://drive.google.com/drive/folders/10Jx_90a15QQfIE0AMzxE3mj_lUQtTp0z?usp=drive_link).
 ![Screenshot from 2023-09-08 12-53-25](https://github.com/scanberg/viamd/assets/38646069/d44d3204-3f5f-4dab-9ac2-278a6880f08c)
 
@@ -134,7 +136,10 @@ p = (abs(abs(dih1)-(PI/2)))/(PI/2)
 * By hovering on the distribution you can see that the peak for the planarity is higher for the adsorbed molecules. Together with the change observed for the dihedral angles, we can conclude that when adsorbed on the fibrils, the molecules are getting more linear and but also more planar than the one not adsorbing.
 
 ## Spatial distribution function
-* Calculate the spatial distribution function of the PFT molecules around the repeating unit of the fibrils in a box of 40 Å and evaluate. Open the Density Volume windows to look at the results. Take some time to explore the [tool:](Density-volume) density volume and isosurface, change representation, superimpose structure....
+* Calculate the spatial distribution function of the PFT molecules around the repeating unit of the fibrils in a box of 40 Å (the `sdf` line of the workspace below) and evaluate.
+* Open the [Density volume](Density-volume) window. Add the volume from its **Properties** menu, or drag it from the [Attributes](Attributes) window (the row with the cube icon). It appears as a chip under the menu bar, drawn as one isosurface.
+* Right click the chip to change the isovalue and the colour, switch to direct volume rendering, clip the volume, or superimpose the reference structures. **Duplicate** the layer to show the same volume with another style.
+
 <details>
 <summary>Reveal to show how your system should look like</summary>
 <p align="center">
@@ -143,7 +148,8 @@ p = (abs(abs(dih1)-(PI/2)))/(PI/2)
 </details>
 
 ## Shape space 
-* By using the Shape Space window, filter to display only the ads subgroup. You can see the shape space distribution for the 12 molecules in the group. By hovering on the caption, identify the five molecules that have the most narrow distribution with a cluster of point close to linear. You can activate and deactivate the plot for a specific residue by clicking on the caption. By hovering over the caption, the molecule gets highlighted in the 3D view. Using those tools and by hovering build a subgroup for those five molecules and call it super_ads.
+* Write a shape space property for the adsorbed group in the script, `s_ads = shapespace(ads);`, and evaluate. You can also select the molecules in the 3D view and use the **Create Property** row of the [Shape space](Shape-space) window.
+* Add `s_ads` to the window from its **Properties** menu. You can see the shape space distribution for the 12 molecules in the group. Hover a legend entry to highlight its molecule in the 3D view, and click it to hide or show that molecule. Identify the five molecules that have the narrowest distribution, with a cluster of points close to linear. Using those tools, build a subgroup for those five molecules and call it `super_ads`.
 <details>
 <summary>Reveal to show how your system should look like</summary>
 <p align="center">
