@@ -22,7 +22,7 @@ By hovering over expressions in the script editor window, you can get visual fee
 For more details about the semantic and functions available, please read the [language](Language-reference) page.
 
 ## Create properties from spatial view
-In the spatial view, you can [select atom(s)](Spatial-view#selection) by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, <kbd>Shift</kbd> + right click. By performing a right clicking on the selection and then Script :
+In the spatial view, you can [select atom(s)](Spatial-view#selecting) by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, <kbd>Shift</kbd> + right click. By performing a right clicking on the selection and then Script :
   * when two atoms are selected, VIAMD is going to propose you to calculate a distance or save a selection
   * when three atoms are selected, VIAMD is going to propose you to calculate an angle or save a selection
   * when four atoms are selected, VIAMD is going to propose you to calculate a dihedral angle or save a selection

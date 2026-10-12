@@ -1,16 +1,18 @@
+# VIAMD for VeloxChem
+
 VIAMD supports visualization of VeloxChem output. VeloxChem is a Python-based open source quantum chemistry software developed for the calculation of molecular properties and simulation of a variety of spectroscopies. VeloxChem features interactive program access through Jupyter notebooks as well as large-scale calculations in contemporary high-performance computing (HPC) environments. To know more about VeloxChem please visit the [website](https://veloxchem.org/) or the [github](https://github.com/VeloxChem/VeloxChem).
  
 ![image](https://github.com/user-attachments/assets/604e6389-9712-4d7b-a945-9e0c1b187e28)
 
 
-# Installation
-## Step 1: Get up to date with VIAMD
+## Installation
+### Step 1: Get up to date with VIAMD
 
 Pull the latest version:
 
 ```git pull --recurse-submodules```
 
-## Step 2: Install dependencies 
+### Step 2: Install dependencies 
 Apart from the other dependencies, VIAMD needs the libhdf5-serial-dev library for handling the VeloxChem's hdf5 files.
 
 For Ubuntu:
@@ -19,7 +21,7 @@ For Ubuntu:
 For Mac:
 ```brew install hdf5```
 
-## Step 3: Configure using CMAKE
+### Step 3: Configure using CMAKE
 ```
 cd viamd
 mkdir build
@@ -29,19 +31,19 @@ cmake -DVIAMD_ENABLE_VELOXCHEM=ON -DMD_ENABLE_VLX=ON ..
 At this stage, the path to the h5 libraries should be defined:
 ![image](https://github.com/user-attachments/assets/9592913e-4a21-455d-b188-16a41c8ac19a)
 
-## Step 4: Build
+### Step 4: Build
 ```
 cmake --build .
 ```
 
-## Step 5: Run
+### Step 5: Run
 ```
 cd bin
 ./viamd
 ```
 
-# Visualizing VeloxChem output
-## Loading and Representations
+## Visualizing VeloxChem output
+### Loading and Representations
 As output, VeloxChem is producing a file.out and a file.h5. Only the h5 file is used for visualization in VIAMD. For the following we are going to use the [output files provided](https://drive.google.com/drive/folders/1hO0n-yMODM_IZ30IdQAhA_T-VPNkj0on?usp=sharing) for a thiophene quinoxaline system.
 * By using the menu *File* > *Open File...*, load the file tq.h5
 * Alternatively you can drag and drop the file tq.h5 in VIAMD.
@@ -57,7 +59,7 @@ In addition to the orbital, one can also plot the Molecular Orbital Density (squ
 | -------- | ------- |
 |![Screenshot from 2025-05-07 09-23-38](https://github.com/user-attachments/assets/ed55150e-083d-4e8b-9eb8-ce058ebdd7d8)|![Screenshot from 2025-05-07 09-25-04](https://github.com/user-attachments/assets/10334ab8-0351-49ca-afcf-a8ac95fe990d)|
 
-## Orbital grid
+### Orbital grid
 By clicking on *Windows* > *VeloxChem* > *Orbital Grid*, you will display the Orbital Grid.
 
 <p align="center">
@@ -66,7 +68,7 @@ By clicking on *Windows* > *VeloxChem* > *Orbital Grid*, you will display the Or
 
 The grid is tunable in dimension up to 4 x 4, one can change the color for the positive and negative phase of the orbital as well as the transparency. The table on the left shows all the orbitals and their energy and occupancy, the orbital showed in the grid are highlighted in grey in the table.
 
-## Response and Transition 
+### Response and Transition 
 In the output file provided we have calculated the absorption and circular dichroism for the first 10 excited states and saved the NTO as requested in the input file.
 
 ```

@@ -51,7 +51,7 @@ In the animation windows, you can start and pause the animation of your trajecto
 ```
 end_to_end = distance(1,151);
 ```
-* Another way is by [selecting atom(s)](Spatial-view#selection) in the spatial view by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, hold <kbd>Shift</kbd> while right clicking. A right click on the selection opens the context menu. Open the context menu and select *Script*:
+* Another way is by [selecting atom(s)](Spatial-view#selecting) in the spatial view by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, hold <kbd>Shift</kbd> while right clicking. A right click on the selection opens the context menu. Open the context menu and select *Script*:
   * when two atoms are selected, VIAMD is going to propose you to calculate a distance or save a selection
   * when three atoms are selected, VIAMD is going to propose you to calculate an angle or save a selection
   * when four atoms are selected, VIAMD is going to propose you to calculate a dihedral angle or save a selection
@@ -85,20 +85,6 @@ resname("ALA")
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226861292-1d8a70ef-631e-47cf-8f41-19082f9833ee.png" width="900">
 </p>
-
-* Let's now get back to a single VDW representation and set *atom color* to *Attribute*. Choose `end_to_end` in the *attribute* list, as well as your favorite color scale. Then click the *auto-update* button. Play back the trajectory. The full molecule is now colored in a function of the `end_to_end` distance.
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226854971-7c80cd14-db4b-4c85-80d3-c1bd35ff4f9e.png" width="900">
-</p>
-
-* Now change the attribute for `a1`, the individual atoms `1`, `2` and `3` of each alanine are now colored in a function of the angle between each atom 1, 2 and 3.
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226854686-1cfdcc5d-dbcd-4ad8-95e5-f4aec0387fde.png" width="900">
-</p>
-
-  
 
 #
 <p align="center">

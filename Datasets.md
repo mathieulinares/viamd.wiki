@@ -1,19 +1,21 @@
-# Dataset #1 #
+# Datasets
+
+## Dataset #1
 This dataset is the default dataset which is supplied with the application and is automatically loaded upon start. It is a small dataset of 500 frames and consists of a single chain of 15 Alanine residues. 
 
-# Dataset #2 #
+## Dataset #2
 This dataset consists of an aspirin ligand being pulled out of its specific binding to Phospholipase A2. The dynamic was performed from the crystal structure (1OXR) of the complex.[1] In this dynamic a biased potential was applied to pull the molecule out of pocket. This trajectory has been obtain with GROMACS[2] using the Amber force-field[3]. This trajectory was produced for pedagogical purpose. It is available to download from the provided [link](https://drive.google.com/drive/folders/1UkJ0Aeu8Z91gFymqKp_cZ9j004n7lWgC?usp=sharing). A edr file is also provided.
 
-# Dataset #3 #
+## Dataset #3
 This non-biased molecular dynamic simulation illustrates the binding of a pentameric oligothiophene used for the detection of amyloid-β(1–42), responsible for Alzheimer’s disease.[4] It is available to download from the provided [link](https://drive.google.com/drive/folders/10Jx_90a15QQfIE0AMzxE3mj_lUQtTp0z?usp=sharing).
 
-# Dataset #4 #
+## Dataset #4
 This simulation shows sodium ions passing though a membrane under an electric field. The dataset is available following the [link](https://drive.google.com/drive/folders/16dKDKavxZLwZM5zOKuShInsriSrTvUxZ?usp=sharing). This dataset has been provided by Koushik Choudhury and Lucie Delemotte and is extracted from their work "Modulation of Pore Opening of Eukaryotic Sodium Channels by π‑Helices in S6".[5]
 
 
 
 
-# References #
+## References
 [1] Singh, R. K.; Ethayathulla, A.; Jabeen, T.; Sharma, S.; Kaur, P.; Singh, T. P. "Aspirin induces its anti-inflammatory effects through its specific binding to phospholipase A2: Crystal structure of the complex formed between phospholipase A2 and aspirin at 1.9 Å resolution." Journal of Drug Targeting 2005, 13, 113–119, PMID: 15823962.
 
 [2] M.J. Abraham, T. Murtola, R. Schulz, S. Páll, J.C. Smith, B. Hess, and E. Lindahl, “GROMACS: High performance molecular simulations through multi-level parallelism from laptops to supercomputers,” SoftwareX, 1–2 19–25 (2015

@@ -1,28 +1,47 @@
 # Rendering
 
-## Visual
-In the Visual window, you can tune several parameters to improve your visualization.
+## The Visuals menu
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226549498-69c7555c-dbe0-404e-ae1e-d3a5590e3460.png" width="400">
-</p>
+The **Visuals** menu of the menu bar tunes how the 3D view is drawn.
 
-Vsync is short for Vertical Sync which is a boolean to control if it should wait to render next frame until the current one has been fully drawn to screen. It is activated by default and can be disable if you want to control the performance in FPS.
+<!-- TODO screenshot: the Visuals menu -->
 
-You can choose Camera mode between Orthographic and Perspective and change the field of view for the latter, you can also change the background color and saturation.
+### Camera and background
 
-Temporal effects is a package feature which includes temporal anti-aliasing and optional motion blur. 
+- **Mode** under **Camera**: *Perspective* or *Orthographic*. For perspective you can change the **Field of View**.
+- **Background**: the color and its intensity.
+- **VSync**: wait for the screen to refresh before drawing the next frame. It is on by default, switch it off to see the true frame rate.
 
-You can tune the following Screen Space Ambient Occlusion (SSAO) parameters: Intensity, Radius, Bias. These parameters are important to play with to properly describe shadow in cavity for example.
+### Anti-aliasing
 
-You can also change the Depth of Field to create some blur effect. Note that the focus of your camera can be changed by double clicking on a specific atom.
+- **Anti-Aliasing (FXAA)** smooths the edges.
+- **Temporal Anti-Aliasing** reuses the previous frames to smooth the edges and details, with **History Min** and **History Max**. Under it you find **Motion Blur** with its strength, and **Sharpen** with its strength.
+- **Isosurfaces**: *Fast* samples the volume once per voxel along each ray, and can miss parts of a surface that are thinner than a voxel. *Exact* intersects every cell a ray passes through and misses nothing. See [Density volume](Density-volume).
 
-Tonemapping: VIAMD internally uses an ad-hoc physically based lighting model with photometric units as floating point numbers that needs to be mapped to the display range (0-255). The tonemapper controls performs this operations and can be configured using parameters such as exposure and gamma to control the curve.
+### Ambient occlusion
 
-Ticking the box will display the simulation box in the spatial view. You can adjust the width and line color.
+**Ambient Occlusion** darkens creases and cavities, where less light reaches. **Mode** is *Performance* (point samples) or *Quality* (screen-space slices, which finds creases and cavities better). **Intensity** sets the strength. **Temporal Filter** accumulates the occlusion over frames: it removes the flicker in crevasses and allows a sharper result.
+
+### Depth of field
+
+**Depth of Field** blurs what is not at the distance of the focus. **Blur Strength** is the blur of distant objects as a percentage of the height of the view. The focus is set by double clicking an atom in the [spatial view](Spatial-view): the camera then looks at it.
+
+### Tone mapping
+
+VIAMD uses an ad-hoc physically based lighting model, with photometric units as floating point numbers. The tone mapper maps them to the display range (0-255). **Exposure** and **Gamma** control the curve.
+
+### Simulation box
+
+**Simulation Box** shows the box in the spatial view. You can set its line color.
 
 ## Screenshot
-The screenshot button will allow you to take a jpg, png or bmp of your 3d view.
+
+The **Screenshot** menu takes a picture of the 3D view as `.jpg`, `.png` or `.bmp`. **Hide GUI** saves the view alone at a **Resolution** you choose: *Window*, *Full HD*, *Quad HD*, *4K*, *8K* or *Custom*.
 
 ## Settings
-Settings allow you to adjust the font size.
+
+The **Settings** menu sets the **Font Size**. **Keep Representations** keeps your representations when you load a new topology (a workspace is not affected).
+
+## In a movie
+
+Most of these settings can change during a [movie](Movie-looks-and-representations).

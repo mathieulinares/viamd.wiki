@@ -1,52 +1,68 @@
 # Spatial view
 
-The spatial view shows graphical representation(s) of the molecular structure that can be defined in the [Representations](Representations) window using filtering enabled by VIAMD [language](Language-reference). With left click button of your mouse, you can rotate your 3D model while a right click will allow translation. A double click on a atom, will recenter the view and the focus of the camera (see [Depth of Field](Rendering#visual)) on this specific atom while a double click on empty space will reinitialize the view. 
-By hovering your mouse over an atom, you will find information regarding its number, type, residue, coordinate and so on...
+The spatial view shows the graphical representation(s) of the molecular structure. What is drawn is defined in the [Representations](Representations) window, with filters written in the VIAMD [language](Language-reference).
 
-Press <kbd>F2</kbd> to recenter the view on the atoms that are highlighted, for example by hovering a property in a plot. When nothing is highlighted, the view recenters on the selection. The key does nothing while the script editor has the focus.
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226299440-de3d0427-3713-4bf8-ab4f-f20d1352275a.png"  width="600" alt="">
-</p>
+<!-- TODO screenshot: the spatial view with a hovered atom and its information -->
 
-## Coordinate System Widget
-The coordinate system widget is in the Spatial View and indicate the orientation of the box along X, Y and Z axis represented in red, green and blue. The widget present three small clickable area for each XY, XZ, and YZ; when clicked, the view will align with the coordinate-system.
+## Moving around
+
+| Action | Input |
+|---|---|
+| Rotate | left mouse button, drag |
+| Translate | right mouse button, drag |
+| Zoom | mouse wheel |
+| Recenter the view and set the focus of the camera (see [Depth of field](Rendering#depth-of-field)) on an atom | double click the atom |
+| Reset the view | double click empty space |
+| Recenter on the highlighted atoms, or on the selection | <kbd>F2</kbd> |
+| Play and pause the trajectory | <kbd>Space</kbd> |
+
+By hovering your mouse over an atom, you find information about it: its number, type, residue, coordinates and so on. The first line gives the global atom number, the residue atom number, the atom type, the element and the xyz coordinates, the second line the residue name and number, the last line the chain.
+
+## Coordinate system widget
+
+The coordinate system widget indicates the orientation of the box along the X, Y and Z axes, in red, green and blue. It has three small clickable areas, for XY, XZ and YZ: click one and the view aligns with that plane.
+
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/d9da2b74-a94d-49e0-9b88-4d72717eab12"  width="300" alt="">
 </p>
 
-You can right click on the widget to unlock it and change its size and position in the spatial view before locking it again in position.
+Right click the widget to unlock it, change its size and position, and lock it again.
 
+## Selecting
 
-## Selection and interaction
-By right clicking on an atom or selection of atoms, you will activate a menu allowing you to do the following:
+| Action | Input |
+|---|---|
+| Select | <kbd>Shift</kbd> + left click, or <kbd>Shift</kbd> + left drag for a region |
+| Unselect | <kbd>Shift</kbd> + right click |
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/225879178-dd503e9d-daea-42b8-a044-ea8345a29782.png" width="600">
-</p>
+What a click selects is set in the **Selection** menu of the menu bar, with **Select by**: *Atom*, *Component* (for example a residue) or *Instance* (for example a chain). The same menu has:
 
-### Remapping
-By right clicking on a atom, you can remap a wrongly assign type to a new atom type, this will be propagated to all the atom with the same atom type.
+- **Invert** the selection;
+- **Query**: select the atoms that an expression in the VIAMD language gives, for example `resname("ALA") and within(5, resname("AIN"))`. The window shows a preview while you type;
+- **Grow**: add atoms around the selection, following the covalent bonds or radially (*Covalent Bond* or *Radial*, with a distance);
+- **Clear** the selection;
+- **Stored Selections**: a selection can be stored with a name and used later in the [script](Script-editor) or in a representation filter.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/225879505-a9e0b1d3-985e-497c-9007-c25c84ba6c5a.png" width="300">
-</p>
+The selection is applied to the representations that are active.
 
-### Selection
-VIAMD supports different ways of selecting and interacting with the data through the different views, but all share some commonalities. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, <kbd>Shift</kbd> + right click. With a right click on the selected region and choosing the Selection menu, you can invert, query or grow your selection.
+## The context menu
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/225879783-8cac2e16-d84a-42cc-b819-abd46856af2b.png" width="200">
-</p>
+Right click an atom, or the selection, for a menu with:
 
-In the selection menu, you can choose your level of granularity (Atom, residue or chain) and grow following covalent bond or radially. The selection is going to be applied only to active representations. Finally your selection can be stored and used later in the script editor or in the representation window. Alternatively a right click on your selection in the spatial view, followed by a click on script, will allow you to save your selection in the script editor.
+<!-- TODO screenshot: the context menu on a selection of four atoms -->
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226302917-8121a6cf-f48d-478a-b47a-96916526bd4e.png" width="400">
-</p>
+- **Script**: VIAMD proposes expressions for the atoms you selected. With two atoms it proposes a distance, with three an angle, with four a dihedral angle, and any selection can be saved as a named selection. Choosing one adds the line to the script. See the [script editor](Script-editor#create-properties-from-spatial-view).
+- **Remap Element for 'type'**: when an atom has the wrong element, give it the right one. This applies to all the atoms of the same atom type.
+- **Selection**: the same entries as the **Selection** menu.
+- **Set as Centering Target**: use the atom or selection as the target for centering. See below.
 
-### Recentering
-VIAMD support dynamic re-centering of the trajectory, by selecting an atom, residue, chain or arbitrary set of atoms, the center of mass of that structure is used to recenter the full trajectory. This functionality is accessible by right clicking on any  atom of your system and choosing the Recenter Trajectory menu.
+## Centering the trajectory
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/225907787-aec98a94-c3e3-4c5b-b5d0-24274cfa3e38.png" width="300">
-</p>
+VIAMD can recenter the trajectory on a target: the center of mass of an atom, a residue, a chain or any set of atoms is moved to the middle of the box (or to the origin when there is no box), in every frame, so that a molecule that moves around stays still on screen.
+
+1. Select the target and choose **Set as Centering Target** in the context menu.
+2. Open the **Operations** menu. **Center Target** centers once. Tick the box next to it to keep the target centered in every frame.
+3. The lock icon, **Keep orientation**, also turns everything so that the target keeps the orientation it has in the first frame.
+4. The speech bubble icon, **Target by query**, centers on the atoms of a query instead of a selection. The query is evaluated at every frame when it depends on it.
+
+Other buttons of the **Operations** menu are described on the [Animation](Animation#operations) page.

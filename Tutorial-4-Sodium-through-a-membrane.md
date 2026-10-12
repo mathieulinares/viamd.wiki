@@ -13,7 +13,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain), [secon
 
 Upon Loading, VIAMD has created several representations for the protein, ion, membrane and water. By default water is not shown.
 For Loading, it is also possible to drag and drop the gro and xtc file one after the other in the VIAMD window.
-Let's clean the script editor, and check the PBC and Unwrap in Operations for a better visualization.
+Let's clean the script editor, and tick the boxes next to *Wrap into Box* and *Make Whole* in the *Operations* menu for a better visualization.
 
 <details>
 <summary>Reveal to show how your system should look like</summary>
@@ -70,7 +70,7 @@ When looking at the coordinate of the sodium atoms, we have identified an atom t
 </p>
 </details>
 
-In the selection menu on top, change the granularity to residue. Then <kbd>Shift</kbd> + click to select the sodium atom and then right click on it, and the Selection > Grow. This will open the Selection Grow window. Change the grow mode to radial and then grow by 5 Å and Apply to get an active selection. Remove then the sodium from the selection with a <kbd>Shift</kbd> + right click. Finally you can right click on the amino acid highlighted to save your selection in the script.
+In the selection menu on top, set *Select by* to *Component*. Then <kbd>Shift</kbd> + click to select the sodium atom and then right click on it, and the Selection > Grow. This will open the Selection Grow window. Change the grow mode to radial and then grow by 5 Å and Apply to get an active selection. Remove then the sodium from the selection with a <kbd>Shift</kbd> + right click. Finally you can right click on the amino acid highlighted to save your selection in the script.
 
 <details>
 <summary>Reveal to show how your system should look like.</summary>

@@ -11,7 +11,7 @@
 ## Pages and links
 
 - Page names are short and written with dashes: `Density-volume`. No numeric prefixes.
-- Link to other pages relatively: `[Timeline](Timeline)`, `[Selection](Spatial-view#selection)`.
+- Link to other pages relatively: `[Timeline](Timeline)`, `[Selection](Spatial-view#selecting)`.
 - A page starts with one `#` title and has no other `#` heading.
 
 ## Images

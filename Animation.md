@@ -8,8 +8,13 @@ In the animation windows, you can start and pause the animation of your trajecto
 
 
 ## Operations
-In the operation, you can tick the boxes "PBC" to apply Periodic Boundary Condition and "Unwrap" to avoid residues being cut across the box.
+The **Operations** menu changes the coordinates VIAMD shows, without touching your files. Each operation has a button that applies it to the current frame, and a box next to it that applies it to every frame:
 
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/0dc8d037-ea39-40f8-820a-365aeed28e3e" width="300" alt="">
-</p>
+| Operation | What it does |
+|---|---|
+| **Center Target** | moves the target to the middle of the box. See [Centering the trajectory](Spatial-view#centering-the-trajectory) |
+| **Wrap into Box** | moves every atom that is outside the periodic box back in through the opposite side (periodic boundary conditions). Molecules across the boundary are split |
+| **Make Whole** | joins molecules that are split across the boundary, so that each one is drawn in one piece (unwrap) |
+| **Recompute Bonds** | guesses the covalent bonds again from the distances between the atoms, for when bonds form or break, or when the bonds of the file are wrong. For every frame it is slower |
+
+<!-- TODO screenshot: the Operations menu -->

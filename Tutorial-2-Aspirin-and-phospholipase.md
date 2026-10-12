@@ -23,9 +23,9 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 
 
 ## Recentering
-* With a right click of the mouse on the aspirin molecule, you can open the menu and select *Recenter Trajectory* and then *on Residue*.
+* In the *Selection* menu, set *Select by* to *Component*. Select the aspirin molecule with <kbd>Shift</kbd> + left click, right click it and choose *Set as Centering Target*. Then open the *Operations* menu and tick the box next to *Center Target*. See [Centering the trajectory](Spatial-view#centering-the-trajectory).
 * Play the trajectory.
-* Recenter the trajectory on the protein by right click, select *Recenter Trajectory* and then *on Chain*. 
+* Recenter the trajectory on the protein: set *Select by* to *Instance*, select the protein, and choose *Set as Centering Target* again. 
 
 ## Dynamic representations
 * In the Animation window, go at the beginning of the trajectory.
@@ -79,7 +79,7 @@ In this part of the tutorial we will use the selection tools to define the bindi
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225879783-8cac2e16-d84a-42cc-b819-abd46856af2b.png" width="200">
 </p>
-In the selection menu, you can choose your level of granularity (Atom, residue or chain) and grow following covalent bond or radially. The selection is going to be applied only to active representations. Finally your selection can be stored and used later in the script editor or in the representation window. Alternatively a right click on your selection in the spatial view, followed by a click on script, will allow you to save your selection in the script editor.
+In the selection menu, you can choose your level of granularity (Atom, Component or Instance) and grow following covalent bond or radially. The selection is going to be applied only to active representations. Finally your selection can be stored and used later in the script editor or in the representation window. Alternatively a right click on your selection in the spatial view, followed by a click on script, will allow you to save your selection in the script editor.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226302917-8121a6cf-f48d-478a-b47a-96916526bd4e.png" width="400">
 </p>
@@ -87,7 +87,7 @@ In the selection menu, you can choose your level of granularity (Atom, residue o
 We are now going the selection tool to select the pocket and save the selection. We are going to do that in two ways
 * The first way is going to take profit of the filtering done in the representations:
   * Used a VDW representation for the residue of protein within 5.0 Å of the aspirin molecule.
-  * Set the granularity level to residue in the selection menu.
+  * Set *Select by* to *Component* in the *Selection* menu.
   * In combination with the <kbd>Shift</kbd> key, left click on all the residue making the pocket. You can rotate and zoom, as well as move backward and forward to move the aspirin molecule away.
   * Do a right click on your selection and select script, save your selection at the residue level in the script editor. 
   * Rename your selection as pocket_1 in the script editor
@@ -124,7 +124,7 @@ sel1 = residue(protein and within(5.0, resname("AIN")));
 ## Property calculation
 In this part of the tutorial, we will define some key geometrical parameters to analyze this trajectory.
 * Let's start by evaluating the dihedral `dih1`, dihedral angle by the individual atoms `8`, `17`, `18`, and `20`of the aspirin molecule: 
-  * This can be done directly in the script editor. Note, that if you want to do that by selecting the four atoms in the spatial view, you need first to change the granularity level to atom in the selection menu.
+  * This can be done directly in the script editor. Note, that if you want to do that by selecting the four atoms in the spatial view, you need first to set *Select by* to *Atom* in the *Selection* menu.
   * Evaluate and display the timeline.
 <details>
 <summary>Reveal to show how your system should look like</summary>
