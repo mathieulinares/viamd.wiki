@@ -8,3 +8,7 @@ The Shape Space window allow to determine the dimensionality (linear, planar, is
 
 Hovering over points will give you information about the frame number and highlight the specific residue in the spatial view. Clicking on a point will jump to the specific frame.
 The export menu allow to export the percentage of linear, planar and isotropic contribution in function of time for your selection.
+
+## Try it
+
+Open the [showcase workspace](Example-workspaces) and look at the Shape space window and the `shapespace(...)` lines of the script.

@@ -43,3 +43,7 @@ The following expression will evaluate the angle for each of the 15 alanine resi
 ```
 ang1 = angle(1, 3, 5) in resname("ALA");
 ```
+
+## See what exists
+
+The [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) lists every attribute VIAMD holds: the results of the script as `script/<name>`, the columns of the system and the files you loaded. Drag a property from it into the Timeline or the Distributions.

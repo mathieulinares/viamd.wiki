@@ -21,6 +21,7 @@
 
 **Analyze**
 - [Script editor](Script-editor)
+- [Attributes](Attributes)
 - [Working with series](Working-with-series)
 - [Timeline](Timeline)
 - [Distributions](Distributions)
@@ -32,6 +33,7 @@
 
 **Learn**
 - [Tutorials](Tutorials)
+- [Example workspaces](Example-workspaces)
 - [Datasets](Datasets)
 - [Videos](Videos)
 

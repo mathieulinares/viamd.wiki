@@ -7,3 +7,14 @@ Once a temporal parameter is evaluated, you can display it in the Timeline windo
 </p>
 
 In the Filter menu of the Timeline window, you can enabled filtering and decide the extent of your temporal. This will create in the   [Distribution](Distributions) window and for each parameters evaluated, a second distribution (filt) in addition to the distribution for the full trajectory. 
+
+## Adding a series
+
+- Click or drag it from **Properties** in the Timeline window.
+- Drag it from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>), which also lists loaded files such as energies.
+
+Both give a [series](Working-with-series) with the same style editor.
+
+## Try it
+
+Open the [showcase workspace](Example-workspaces) and look at the Timeline.

@@ -31,3 +31,7 @@
 ## Features that are not released yet
 
 Put a note at the top of the page: "Requires VIAMD version X or newer".
+
+## Example workspaces
+
+Workspaces live in `examples/` and are linked from [Example workspaces](Example-workspaces) with raw links of the form `https://raw.githubusercontent.com/wiki/<owner>/viamd/examples/<file>`. When the wiki moves to another owner, replace the owner in that page.

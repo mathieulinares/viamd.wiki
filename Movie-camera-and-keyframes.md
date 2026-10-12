@@ -88,7 +88,7 @@ The target and mode are saved in the workspace. Tracking uses the displayed coor
 
 ## A small FOV and focus tutorial
 
-Open [fov_and_focus.via](https://github.com/scanberg/viamd/blob/master/docs/examples/fov_and_focus.via) and press the green **Preview** button. Its companion [fov_and_focus.xyz](https://github.com/scanberg/viamd/blob/master/docs/examples/fov_and_focus.xyz) is a tiny synthetic trajectory, included in the repository: no aspirin files are needed. Keep the two files together.
+Open [fov_and_focus.via](Example-workspaces) and press the green **Preview** button. Its companion [fov_and_focus.xyz](Example-workspaces) is a tiny synthetic trajectory, included in the repository: no aspirin files are needed. Keep the two files together.
 
 - **0-18 s, field of view:** all atoms and the camera stay fixed; blur is off. FOV changes from **45 to 20 degrees** (objects grow), then to **70 degrees** (objects shrink), then back to 45. This is lens zoom, not camera travel. The Camera table shows the changing FOV while distance stays at 32 A.
 - **18-32 s, depth of field:** FOV, camera position and aim stay fixed. A movie-local focus key turns blur on over two seconds and tracks the centre carbon. The red foreground oxygens become sharp when it reaches their depth (22.5 s), then the blue background nitrogens become sharp at their depth (31.5 s).

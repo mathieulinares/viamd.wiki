@@ -10,6 +10,7 @@ This page names the parts of the VIAMD window so that the other pages can refer 
 - **Spatial view**: the 3D view of your system. See [Spatial view](Spatial-view).
 - **Animation**: playback of the trajectory. See [Animation](Animation).
 - **Representations**: what is drawn and how. See [Representations](Representations).
+- **Attributes**: every property and loaded value in one table, to drag into plots. See [Attributes](Attributes).
 - **Script editor**: where properties and selections are defined. See [Script editor](Script-editor).
 - **Plot windows**: [Timeline](Timeline), [Distributions](Distributions), [Ramachandran](Ramachandran), [Shape space](Shape-space), [Density volume](Density-volume). They share the model described in [Working with series](Working-with-series).
 

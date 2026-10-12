@@ -22,3 +22,7 @@ You can interactively select between the spatial view and the Ramachandran plot 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226609083-53684415-29fe-40e4-a200-c11b501fae1d.png" width="700">
 </p>
+
+## Try it
+
+Open the [showcase workspace](Example-workspaces) and look at the Ramachandran window and the `ramachandran(...)` lines of the script.

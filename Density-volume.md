@@ -24,3 +24,11 @@ and have several options for the colormap (opaque, transparent, and split) with 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226597270-4048d3ac-0c12-4d94-bb02-be59a27fd8b9.png" width="400">
 </p>
+
+## Adding a volume
+
+Click it in **Properties**, or drag a scalar volume from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) into the window (rows with the cube icon).
+
+## Try it
+
+Open the [showcase workspace](Example-workspaces) and look at the Density volume with several layers.
