@@ -13,7 +13,7 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 * Alternatively you can drag and drop the two files successively. 
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
-  * One for the aspirin (residue name: AIN) with VdW type and CPK coloring.
+  * One for the aspirin (residue name: AIN) with Spacefill type and Type coloring.
 <details>
  <summary>Reveal to show how your system should look like</summary>
 <p align="center">
@@ -31,7 +31,7 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 * In the Animation window, go at the beginning of the trajectory.
 * By using the keyword within, add two new representations:
   * One for the atom in the protein within a radius of 5 Å of the residue AIN. Aka, the pocket. This representation should have Licorice type and Res Idx coloring.
-  * One for the atom of water within in a radius of 4 Å of the residue AIN. This representation should have Licorice type and CPK coloring.
+  * One for the atom of water within in a radius of 4 Å of the residue AIN. This representation should have Licorice type and Type coloring.
 
 <details>
  <summary>Reveal to show how your system should look like</summary>
@@ -54,18 +54,18 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 
 
 ## Visual
-Take some time to look at the *Visual* menu, where one can tune several parameters to improve the look of the visualization.
+Take some time to look at the *Visuals* menu, where one can tune several parameters to improve the look of the visualization. See [Rendering](Rendering).
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226549498-69c7555c-dbe0-404e-ae1e-d3a5590e3460.png" width="400">
 </p>
 
-* You can choose Camera mode between Orthographic and Perspective and change the field of view for the latter, you can also change the background color and saturation.
-* Temporal effects is a package feature which includes temporal anti-aliasing and optional motion blur. 
-* You can tune the following Screen Space Ambient Occlusion (SSAO) parameters: Intensity, Radius, Bias. These parameters are important to play with to properly describe shadow in cavity for example.
-* Change the Depth of Field to create some blur effect. For that double click on the aspirin molecule to focus the camera on it and adjust the depth of field.
+* You can choose the camera *Mode* between Orthographic and Perspective and change the field of view for the latter, you can also change the background color and its intensity.
+* *Temporal Anti-Aliasing* reuses the previous frames to smooth the image. It comes with an optional *Motion Blur* and *Sharpen*.
+* *Ambient Occlusion* darkens the creases and cavities. You can choose its *Mode* (*Performance* or *Quality*), its *Intensity*, and a *Temporal Filter* that removes the flicker. These are important to play with to properly describe shadow in cavity for example.
+* Change the *Depth of Field* to create some blur effect. For that double click on the aspirin molecule to focus the camera on it and adjust the *Blur Strength*.
 * Tonemapping: VIAMD internally uses an ad-hoc physically based lighting model with photometric units as floating point numbers that needs to be mapped to the display range (0-255). The tonemapper controls performs this operations and can be configured using parameters such as exposure and gamma to control the curve.
-* Ticking the box will display the simulation box in the spatial view. You can adjust the width and line color.
+* *Simulation Box* displays the simulation box in the spatial view. You can adjust the line color.
 
 <details>
 <summary>Reveal to see if you did a better job than the author of this tutorial to create a beautiful visualization</summary>
@@ -86,7 +86,7 @@ In the selection menu, you can choose your level of granularity (Atom, Component
 
 We are now going the selection tool to select the pocket and save the selection. We are going to do that in two ways
 * The first way is going to take profit of the filtering done in the representations:
-  * Used a VDW representation for the residue of protein within 5.0 Å of the aspirin molecule.
+  * Use a Spacefill representation for the residue of protein within 5.0 Å of the aspirin molecule.
   * Set *Select by* to *Component* in the *Selection* menu.
   * In combination with the <kbd>Shift</kbd> key, left click on all the residue making the pocket. You can rotate and zoom, as well as move backward and forward to move the aspirin molecule away.
   * Do a right click on your selection and select script, save your selection at the residue level in the script editor. 
@@ -157,7 +157,7 @@ d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
 </details>
 
 ## Import parameters
-Load the energy file `aspirin-phospholipase.edr` like the other files (**File > Open File...**, or drop it on the window). Then [read](Import-and-export#importing-data-from-files) the LJ and Coulombic interaction energies between the protein and the aspirin molecule with `attr`, and sum them as a new property `Tot`:
+Load the energy file `aspirin-phospholipase.edr` like the other files (**File > Open File...**, or drop it on the window). Then [read](Import-and-export#importing-data-from-files) the LJ and Coulombic interaction energies between the protein and the aspirin molecule with `attr`, and sum them as a new property `Tot`. You can also find the energy terms in the [System](File-formats#the-system-window) window, under *Series*, and drag them into the Timeline:
 
 ```
 Coul = attr("edr/coul_sr_protein_ain");
@@ -273,9 +273,7 @@ Mask=###JwMAAAABAAIAgAAC8P8fIAgBwH8gBIAAB/j//wAA4P//YBcgDCAAAAeAGYAAAP5AM+AFEkAA
 </pre>
 </details>
 
-#
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/227518757-590d3bfa-ee6b-42eb-b371-25743da1b208.png"  width="150" alt="This is the VIAMD logo" >
 </p>
 
-#

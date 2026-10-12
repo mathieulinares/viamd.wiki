@@ -86,9 +86,11 @@ resname("ALA")
 <img src="https://user-images.githubusercontent.com/38646069/226861292-1d8a70ef-631e-47cf-8f41-19082f9833ee.png" width="900">
 </p>
 
-#
+## Coloring by an attribute
+
+> **To come.** This section will use a `.tpr` file, which carries the charge of every atom, to color a representation by an attribute. See [File formats](File-formats#gromacs-run-input-tpr) and [Representations](Representations#coloring-by-an-attribute) for how it works.
+
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/227518757-590d3bfa-ee6b-42eb-b371-25743da1b208.png"  width="150" alt="This is the VIAMD logo" >
 </p>
 
-#

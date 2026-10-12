@@ -99,6 +99,16 @@ Everything VIAMD holds besides the atoms is an **attribute** with a path, and th
 
 In a script, [`attr`](Language-reference#attr) reads an attribute. The path can be absolute (`run/a/edr/potential`) or relative to a run (`edr/potential`) when it exists in exactly one run.
 
+## The System window
+
+**Windows > System** shows what VIAMD has loaded. Its **Overview** tab has four sections:
+
+- **Files**: the files the system was built from, in the order they compose it: the structure, the trajectory, and what was loaded along it. Each row has a role (structure, trajectory, energies, series), the file and what it holds.
+- **Composition** and **Trajectory**: what the system is made of, and the frames and times of the trajectory.
+- **Series**: the quantities loaded along the trajectory, such as an energy file or the columns of an `.xvg` or `.csv` file, one node per file. Each row can be plotted: drag it into a subplot of the [Timeline](Timeline) or the [Distributions](Distributions), double click it to toggle it in the first Timeline subplot, or use its context menu (**New subplot**, **Show distribution**, **Copy script expression**). **Filter by name** narrows the list.
+
+The **Atom Types** tab lists the atom types and the element each one maps to; you can change the defaults there.
+
 ## Writing files
 
 | What | Format | Where |

@@ -14,7 +14,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 * Then by using the menu *File* > *Open File...*, load the corresponding trajectory file amyloid-pftaa.xtc
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
-  * One for the PFTAA molecules, aks probes (residue name: PFT) with VdW type and CPK coloring.
+  * One for the PFTAA molecules, aks probes (residue name: PFT) with Spacefill type and Type coloring.
 <details>
 <summary>Reveal to show how your system should look like</summary>
 <p align="center">
@@ -44,7 +44,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 </p>
 </details>
 
-* To check that all the molecules in the ads subset stay adsorbed during the full trajectory. You can define new representation using the "ads" filter and coloring the molecules in red for instance, You need to increase slightly the vdw radius of the representation. By playing the trajectory, you can make sure than all the red molecules stay adsorbed. 
+* To check that all the molecules in the ads subset stay adsorbed during the full trajectory. You can define new representation using the "ads" filter and coloring the molecules in red for instance (*Uniform Color*), You need to increase slightly the vdw radius of the representation. By playing the trajectory, you can make sure than all the red molecules stay adsorbed. 
 <details>
 <summary>Reveal to show how your system should look like</summary>
 <p align="center">
@@ -55,7 +55,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 * To define a subset of molecules not adsorbed to the protein, we are going to place ourselves at the end of the trajectory and using the same Selection Query as before, select all the molecules adsorbed and save them as "ads_end". You can then create a "not_ads" group by excluding the "ads_end group and the protein. You can then evaluate.   
 
 * To define a subset of molecules not adsorbed to the protein, we are going to place ourselves at the end of the trajectory and using the same Selection Query as before, select all the molecules adsorbed and save them as "ads_end". You can then create a "not_ads" group by excluding the "ads_end" group and the protein. You can then evaluate.
-* To check that all the molecules in the not_ads subset are not adsorbed during the full trajectory. You can define a new representation using the "not_ads" filter and coloring the molecules in green for instance, You need to increase slightly the vdw radius of the representation. By playing the trajectory, you can make sure than all the green molecules are never adsorbed during the trajectory. 
+* To check that all the molecules in the not_ads subset are not adsorbed during the full trajectory. You can define a new representation using the "not_ads" filter and coloring the molecules in green for instance (*Uniform Color*), You need to increase slightly the vdw radius of the representation. By playing the trajectory, you can make sure than all the green molecules are never adsorbed during the trajectory. 
 <details>
 <summary>Reveal to show how your system should look like</summary>
 <p align="center">
