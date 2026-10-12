@@ -1,5 +1,7 @@
 # Working with series
 
+> Requires a VIAMD version with the unified series model, not yet released.
+
 The Timeline, Distributions, Ramachandran, Shape space and Density volume windows all show **series**: a property from the [script](Script-editor) with a style. They work the same way in every window.
 
 ## The model

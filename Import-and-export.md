@@ -14,35 +14,24 @@ The density evaluated in the density volume window can also be saved as cube fil
 </p> 
 
 
-## Property import
-In the script editor, you can import properties using the import function. One can import single or multiple column xvg or csv file as well as gromacs energy file (edr).
-```
-b = import(prop.xvg);
-c = inport(prop.csv);
-edr = import(energies.edr);
-```
-Once evaluated, the parameters are going to appear in the time line and distribution. In the case of the edr file, by hovering on the import keyword in the script editor, you can see all the terms contained in the edr file.
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/cff24b34-b3fc-4330-803a-276a12298597" width="600" >
-</p> 
-You can then make your selection to extract individual terms using the following syntax.
+## Importing data from files
+
+Files holding properties computed elsewhere (GROMACS energies, xmgrace plots, tables) are loaded next to the trajectory: drop them on the window or use **File > Load Data**. They are not read by the script. What they hold becomes *attributes* of the trajectory, and the script reads an attribute with [`attr`](Language-reference#attr).
+
+| File | Read with |
+|---|---|
+| Energy file (`.edr`) | `attr("edr/potential")` |
+| xmgrace columns (`.xvg`) | `attr("xvg/energy/coul_sr_prot_sol")` |
+| Comma separated (`.csv`) | `attr("csv/distances/d1_nm")` |
+
+The name after the file kind is the term or column name written in lower case letters, digits and `_`. For an energy file, `Coul-SR:Protein-AIN` becomes `coul_sr_protein_ain`. A file with a time axis must cover every frame of the trajectory.
 
 ```
-Coul = import('aspirin-phospholipase.edr', 67);
-LJ = import('aspirin-phospholipase.edr', 68);
+Coul = attr("edr/coul_sr_protein_ain");
+LJ = attr("edr/lj_sr_protein_ain");
 Tot = Coul + LJ;
-``` 
-
-Alternatively, you can use the name of the property you want to extract as a string.
 ```
-Coul = import('aspirin-phospholipase.edr', "Coul-SR:Protein-AIN");
-LJ = import('aspirin-phospholipase.edr', "LJ-SR:Protein-AIN");
-Tot = Coul + LJ;
-``` 
 
+Once evaluated, the properties appear in the Timeline and Distributions windows like any other. Hover `attr` in the script editor to see what it can read.
 
-
-<p align="center">
-<img src="
-https://github.com/scanberg/viamd/assets/38646069/ee6ecc5c-a7f9-4422-800d-f584e6b98c75" width="600" >
-</p> 
+> `import()` no longer exists. A script that uses it must be changed to load the file and read it with `attr`.

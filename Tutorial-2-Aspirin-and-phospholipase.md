@@ -23,9 +23,9 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 
 
 ## Recentering
-* With a right-click of the mouse on the aspirin molecule, you can open the menu and select *Recenter Trajectory* and then *on Residue*.
+* With a right click of the mouse on the aspirin molecule, you can open the menu and select *Recenter Trajectory* and then *on Residue*.
 * Play the trajectory.
-* Recenter the trajectory on the protein by right-click, select *Recenter Trajectory* and then *on Chain*. 
+* Recenter the trajectory on the protein by right click, select *Recenter Trajectory* and then *on Chain*. 
 
 ## Dynamic representations
 * In the Animation window, go at the beginning of the trajectory.
@@ -75,11 +75,11 @@ Take some time to look at the *Visual* menu, where one can tune several paramete
 </details>
 
 ## Selection 
-In this part of the tutorial we will use the selection tools to define the binding pocket of the aspirin molecule. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left-click of the mouse in combination with the SHIFT key. To unselect, SHIFT + right-click. With a right-click on the selected region and choosing the Selection menu, you can invert, query or grow your selection.
+In this part of the tutorial we will use the selection tools to define the binding pocket of the aspirin molecule. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, <kbd>Shift</kbd> + right click. With a right click on the selected region and choosing the Selection menu, you can invert, query or grow your selection.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225879783-8cac2e16-d84a-42cc-b819-abd46856af2b.png" width="200">
 </p>
-In the selection menu, you can choose your level of granularity (Atom, residue or chain) and grow following covalent bond or radially. The selection is going to be applied only to active representations. Finally your selection can be stored and used later in the script editor or in the representation window. Alternatively a right-click on your selection in the spatial view, follow by a click on script, will allow you to save your selection in the script editor.
+In the selection menu, you can choose your level of granularity (Atom, residue or chain) and grow following covalent bond or radially. The selection is going to be applied only to active representations. Finally your selection can be stored and used later in the script editor or in the representation window. Alternatively a right click on your selection in the spatial view, followed by a click on script, will allow you to save your selection in the script editor.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226302917-8121a6cf-f48d-478a-b47a-96916526bd4e.png" width="400">
 </p>
@@ -88,8 +88,8 @@ We are now going the selection tool to select the pocket and save the selection.
 * The first way is going to take profit of the filtering done in the representations:
   * Used a VDW representation for the residue of protein within 5.0 Å of the aspirin molecule.
   * Set the granularity level to residue in the selection menu.
-  * In combination with the SHIFT key, left-click on all the residue making the pocket. You can rotate and zoom, as well as move backward and forward to move the aspirin molecule away.
-  * Do a right-click on your selection and select script, save your selection at the residue level in the script editor. 
+  * In combination with the <kbd>Shift</kbd> key, left click on all the residue making the pocket. You can rotate and zoom, as well as move backward and forward to move the aspirin molecule away.
+  * Do a right click on your selection and select script, save your selection at the residue level in the script editor. 
   * Rename your selection as pocket_1 in the script editor
 <details>
 <summary>Reveal to see how your system should look like.</summary>
@@ -99,7 +99,7 @@ We are now going the selection tool to select the pocket and save the selection.
 </details> 
 <details>
 <summary>Another option</summary>
-Instead of manually left-clicking on all the residue making the pocket, one could make use of the previous representation to target all the atoms making the pocket:
+Instead of manually left clicking on all the residue making the pocket, one could make use of the previous representation to target all the atoms making the pocket:
 
 ```
 sel1 = residue(protein and within(5.0, resname("AIN")));
@@ -110,7 +110,7 @@ sel1 = residue(protein and within(5.0, resname("AIN")));
   * Let's start by hiding the water molecule in our representations and go at the beginning of the trajectory.
   * Select the aspirin molecule and then right click on it to open the selection menu and choose Grow.
   * Choose radial and grow by 5Å and then Apply.
-  * Remove the aspirin molecule from your selection: SHIFT + right-click on the aspirin.
+  * Remove the aspirin molecule from your selection: <kbd>Shift</kbd> + right click on the aspirin.
   * In the Selection menu, you can Create a new stored selection.
   * Call it pocket_2 and store it.
   * Now pocket_2 could be used as a filter for representations or property calculation.
@@ -157,7 +157,13 @@ d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
 </details>
 
 ## Import parameters
-[Import](Import-and-export#property-import) the LJ and Coulombic interaction energies between the protein and the aspirin molecule and sum them as a new property tot.
+Load the energy file `aspirin-phospholipase.edr` like the other files (**File > Load Data**, or drop it on the window). Then [read](Import-and-export#importing-data-from-files) the LJ and Coulombic interaction energies between the protein and the aspirin molecule with `attr`, and sum them as a new property `Tot`:
+
+```
+Coul = attr("edr/coul_sr_protein_ain");
+LJ = attr("edr/lj_sr_protein_ain");
+Tot = Coul + LJ;
+```
 <details>
 <summary>Reveal to show how your system should look like</summary>
 <p align="center">
@@ -256,9 +262,8 @@ d1 = distance(pocket_1,resname("AIN"));
 d2 = distance_pair(pocket_1,resname("AIN"));
 d3 = distance_pair(pocket_1,com(resname("AIN")));
 d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
-edr = import ('aspirin-phospholipase.edr');
-Coul = import('aspirin-phospholipase.edr', 67);
-LJ = import('aspirin-phospholipase.edr', 68);
+Coul = attr("edr/coul_sr_protein_ain");
+LJ = attr("edr/lj_sr_protein_ain");
 Tot = Coul + LJ;
 """
 

@@ -98,7 +98,7 @@ In the transition analysis window, the attachment and detachment density are bui
 </p>
 
 The point of the transition analysis window is to study the transition in more details and to decompose it in terms of subgroups of your system to determine local excitation versus charge transfer character. By default, the system understudy is divided in two based on the atom number but the user can redefine the groups. By clicking on edit mode, one can delete the existing group 
-(red cross) to start with a blank canvas. To select, one can use the shift + left-click on specific atom or click and drag. To unselect use shift + right-click. Shift + left-click on background will unselect everything. Try to select all the atoms of the thiophene ring and then right click on one of the atom and click on *Assign to new goup*. Repeat the operation for the quinoxaline moiety.
+(red cross) to start with a blank canvas. To select, one can use the <kbd>Shift</kbd> + left click on specific atom or click and drag. To unselect use <kbd>Shift</kbd> + right click. <kbd>Shift</kbd> + left click on background will unselect everything. Try to select all the atoms of the thiophene ring and then right click on one of the atom and click on *Assign to new goup*. Repeat the operation for the quinoxaline moiety.
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/be8e68b6-0938-4367-b3c4-873398040513" alt="drawing" width="400">

@@ -13,7 +13,7 @@ There is no prerequisite knowledge for this tutorial except a curiosity about mo
 </p>
 
 ## Animation window
-In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the space bar to start and stop the animation. 
+In the animation windows, you can start and pause the animation of your trajectory and use the time slider to navigate through it. Alternatively, in the spatial view, you can use the <kbd>Space</kbd> key to start and stop the animation. 
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226300140-1d08ac9e-840e-4c62-a658-e2712cca1d56.png" width="600" alt="">
@@ -33,7 +33,7 @@ In the animation windows, you can start and pause the animation of your trajecto
 <img src="https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png" width="600">
 </p>
 
-* Click on the evaluate button and open the timeline window. To display properties evaluated, you can click on Properties in the Temporal window and drag and drop the propertie(s) of your choice in the temporal window. Note that you can increase the number of subplots. To navigate on the timeline, you can zoom in and out with the scroll button of your mouse. Once zoomed in, you can drag and navigate your timeline by left clicking and dragging. While pressing the CTRL key and left mouse button, you will jump to this specific point of the trajectory. Double click to reset the view. By hovering on the time line you get a visual feedback of the calculated property in the 3D view.
+* Click on the evaluate button and open the timeline window. To display properties evaluated, you can click on Properties in the Timeline window and drag and drop the property or properties of your choice in the temporal window. Note that you can increase the number of subplots. To navigate on the timeline, you can zoom in and out with the scroll button of your mouse. Once zoomed in, you can drag and navigate your timeline by left clicking and dragging. While pressing the <kbd>Ctrl</kbd> key and left mouse button, you will jump to this specific point of the trajectory. Double click to reset the view. By hovering on the time line you get a visual feedback of the calculated property in the 3D view.
 
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/db8b01fd-35dc-4f8d-9461-1fd372c6eb9f" width="900">
@@ -51,7 +51,7 @@ In the animation windows, you can start and pause the animation of your trajecto
 ```
 end_to_end = distance(1,151);
 ```
-* Another way is by [selecting atom(s)](Spatial-view#selection) in the spatial view by using a left-click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, hold <kbd>Shift</kbd> while right-clicking. A right click on the selection opens the context menu. Open the context menu and select *Script*:
+* Another way is by [selecting atom(s)](Spatial-view#selection) in the spatial view by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, hold <kbd>Shift</kbd> while right clicking. A right click on the selection opens the context menu. Open the context menu and select *Script*:
   * when two atoms are selected, VIAMD is going to propose you to calculate a distance or save a selection
   * when three atoms are selected, VIAMD is going to propose you to calculate an angle or save a selection
   * when four atoms are selected, VIAMD is going to propose you to calculate a dihedral angle or save a selection

@@ -1,6 +1,6 @@
 # Ramachandran
 
-The Ramachadran window present by default a side-by-side view of the general, glycine, proline and prepoline Ramachandra plot. You can change for of the specific plot in the view menu. You can navigate in the Ramachadran plot by left-click and drag and zoom in and out with the scroll wheel.
+The Ramachandran window present by default a side-by-side view of the general, glycine, proline and pre-proline Ramachandran plot. You can change for of the specific plot in the View menu. You can navigate in the Ramachandran plot by left click and drag and zoom in and out with the scroll wheel.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/225915352-1683d264-863b-45f4-93a7-ef2e38d1ee28.png" width="400">
@@ -18,7 +18,7 @@ For the first three layers, one can choose three different representations: Isol
 <img src="https://user-images.githubusercontent.com/38646069/226607169-118c189a-0238-4115-9922-acf01c71d286.png" width="400">
 </p>
 
-You can interactively select between the spatial view and the Ramachandran plot by selecting a residue in the space view to highlight in the Ramachadran plot, and vice versa. You can also right-click and drag to select a set of points in the Ramachadran plot to highlight them in the spatial view.
+You can interactively select between the spatial view and the Ramachandran plot by selecting a residue in the space view to highlight in the Ramachandran plot, and vice versa. You can also right click and drag to select a set of points in the Ramachandran plot to highlight them in the spatial view.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/226609083-53684415-29fe-40e4-a200-c11b501fae1d.png" width="700">
 </p>

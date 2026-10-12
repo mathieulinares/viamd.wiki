@@ -70,7 +70,7 @@ When looking at the coordinate of the sodium atoms, we have identified an atom t
 </p>
 </details>
 
-In the selection menu on top, change the granularity to residue. Then shift + click to select the sodium atom and then right-click on it, and the Selection > Grow. This will open the Selection Grow window. Change the grow mode to radial and then grow by 5 Å and Apply to get an active selection. Remove then the sodium from the selection with a shift + right-click. Finally you can right-click on the amino acid highlighted to save your selection in the script.
+In the selection menu on top, change the granularity to residue. Then <kbd>Shift</kbd> + click to select the sodium atom and then right click on it, and the Selection > Grow. This will open the Selection Grow window. Change the grow mode to radial and then grow by 5 Å and Apply to get an active selection. Remove then the sodium from the selection with a <kbd>Shift</kbd> + right click. Finally you can right click on the amino acid highlighted to save your selection in the script.
 
 <details>
 <summary>Reveal to show how your system should look like.</summary>

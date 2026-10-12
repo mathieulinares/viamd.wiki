@@ -63,7 +63,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 
 ### Calculating dihedral angles 
 * For the full trajectory 
-Zoom in on a PFT molecules and select (SHIFT + left-click) the fours atoms 22, 20, 1, 2. Then right click on the selection and then click on Script. Choose then to calculate the dihedral angle for resname("PFT"). dih1 will appear in your script editor.
+Zoom in on a PFT molecules and select (<kbd>Shift</kbd> + left click) the fours atoms 22, 20, 1, 2. Then right click on the selection and then click on Script. Choose then to calculate the dihedral angle for resname("PFT"). dih1 will appear in your script editor.
 
 <details>
 <summary>Reveal to show how your system should look like</summary>

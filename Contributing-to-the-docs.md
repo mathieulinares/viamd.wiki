@@ -20,6 +20,14 @@
 - Name them `<page>-<what>.png`.
 - Take screenshots with the same dataset, window size and theme. The example workspaces in the VIAMD repository (`docs/examples/`) are the reference.
 
+## Language reference
+
+[Language reference](Language-reference) is a copy of `docs/script_reference.md` of mdlib, which is also the in-application help. Do not edit it in the wiki. To update it, copy the file and keep the header lines of the page:
+
+```
+{ head -n 4 Language-reference.md; tail -n +2 /path/to/mdlib/docs/script_reference.md; } > new.md && mv new.md Language-reference.md
+```
+
 ## Features that are not released yet
 
 Put a note at the top of the page: "Requires VIAMD version X or newer".
