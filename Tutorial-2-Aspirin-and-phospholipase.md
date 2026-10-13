@@ -61,7 +61,7 @@ Take some time to look at the *Visuals* menu, where one can tune several paramet
 
 <details>
 <summary>Reveal to see if you did a better job than the author of this tutorial to create a beautiful visualization</summary>
-<!-- TODO screenshot: the polished look (ambient occlusion, depth of field, tonemapping) -->
+![Ambient occlusion, depth of field focused on the aspirin and tonemapping](img/Tutorial-2-Aspirin-and-phospholipase/polished.png)
 </details>
 
 ## Selection 
