@@ -50,8 +50,10 @@ The quantities loaded along the trajectory: an energy file, or the columns of an
 |---|---|
 | Plot it | drag the row into a subplot of the Timeline or the Distributions |
 | Toggle it in the first Timeline subplot | double click the row |
-| More | right click: **New subplot**, **Show distribution**, **Copy script expression** |
+| More | right click: **Show in timeline** (**Subplot 1**, **Subplot 2**, **New subplot**), **Show distribution**, **Copy script expression** |
 | Find a term | type in **Filter by name** |
+
+![The right click menu of a series row](img/System-window/system-series-menu.png)
 
 **Copy script expression** copies the `attr("...")` line that reads the series, ready to paste in the [script editor](Script-editor). For the same data as a flat list of paths, together with the results of your script, see the [Attributes](Attributes) window.
 
