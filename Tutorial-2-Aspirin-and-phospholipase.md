@@ -2,7 +2,7 @@
 
 This second tutorial is going to use the dataset #2. This dataset consists of an aspirin ligand being pulled out of its specific binding to Phospholipase A2. The dynamic was performed from the crystal structure (1OXR) of the complex. In this dynamic a biased potential was applied to pull the molecule out of pocket. This trajectory has been obtain with GROMACS using the Amber force-field. This trajectory was produce for pedagogical purpose for this tutorial. It is available to download from the provided [link](https://drive.google.com/drive/folders/1UkJ0Aeu8Z91gFymqKp_cZ9j004n7lWgC?usp=drive_link). An edr file of the trajectory is also provided.
 
-![Screenshot from 2023-09-08 13-37-15](https://github.com/scanberg/viamd/assets/38646069/d4d16504-d279-492e-8303-867db54f0f2b)
+![The aspirin in the binding pocket of phospholipase A2](img/Tutorial-2-Aspirin-and-phospholipase/overview.png)
 
 ## Prerequisite knowledge
 You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain) before starting this one.
@@ -144,10 +144,7 @@ Tot = Coul + LJ;
 ```
 <details>
 <summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="
-https://github.com/scanberg/viamd/assets/38646069/d5f94870-1a53-48ac-92d5-01fb72299ba6" width="900">
-</p>
+![The energy between the protein and the aspirin: Coulomb, Lennard-Jones and their sum](img/Tutorial-2-Aspirin-and-phospholipase/energy.png)
 </details>
 
 Take some time to explore the trajectory with all the properties plotted and filtering to understand how they are connected.
