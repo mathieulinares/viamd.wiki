@@ -99,14 +99,9 @@ and the same with `_free`. Evaluate and add the two to the Distributions.
 ## Spatial distribution function
 * Calculate the spatial distribution function of the PFT molecules around the repeating unit of the fibrils with an extent of 50 Å (the `sdf` line of the [workspace](examples/tutorial-3.via)) and evaluate.
 * Open the [Density volume](Density-volume) window. Add the volume from its **Properties** menu, or drag it from the [Attributes](Attributes) window (the row with the cube icon). It appears as a chip under the menu bar, drawn as one isosurface.
-* Right click the chip to change the isovalue and the colour, switch to direct volume rendering, clip the volume, or superimpose the reference structures. **Duplicate** the layer to show the same volume with another style.
+* Right click the chip to change the isovalue and the colour, switch to direct volume rendering, clip the volume, or superimpose the reference structures. **Duplicate** the layer to show the same volume with another style. The right isovalue depends on the density: in the image the surfaces are at 0.05 to 0.1 (green), 0.2 to 0.8 (red) and 1 to 3 (blue).
 
-<details>
-<summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/e2e3f696-b1a1-459b-b6ae-661a8f020ef2" width="900">
-</p>
-</details>
+![The spatial distribution function of the probes around the fibril, at three isovalues](img/Tutorial-3-Amyloid-probes/sdf.png)
 
 ## Shape space 
 * Write a shape space property for the adsorbed group in the script, `s_ads = shapespace(ads);`, and evaluate. You can also select the molecules in the 3D view and use the **Create Property** row of the [Shape space](Shape-space) window.
