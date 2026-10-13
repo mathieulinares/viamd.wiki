@@ -20,7 +20,7 @@ In Movie preview, previewing and recording always follow the keys; in Scene view
 
 ## The keyframe table
 
-<!-- TODO screenshot: the keyframe table with a key waiting for an atom to be picked -->
+<!-- TODO screenshot: capture the Camera tab with a key's Look at picker open, waiting for an atom to be picked in the viewport; show the keyframe table. -->
 
 Columns resize by dragging their borders; the table scrolls sideways when wider than the window.
 

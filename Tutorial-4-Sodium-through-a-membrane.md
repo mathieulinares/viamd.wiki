@@ -1,112 +1,67 @@
-# Tutorial 4: sodium through a membrane
+# Tutorial 4: Sodium Through a Membrane
 
-This simulation shows sodium ions passing though a membrane under an electric field. The dataset is available following the [link](https://drive.google.com/drive/folders/16dKDKavxZLwZM5zOKuShInsriSrTvUxZ?usp=drive_link). This dataset has been provided by Koushik Choudhury and Lucie Delemotte and is extracted from their work "Modulation of Pore Opening of Eukaryotic Sodium Channels by π‑Helices in S6". [J. Phys. Chem. Lett. 2023, 14, 25, 5876–5881](https://doi.org/10.1021/acs.jpclett.3c00803)
+In this tutorial, we follow sodium ions as they cross a membrane under an electric field. The dataset is available [here](https://drive.google.com/drive/folders/16dKDKavxZLwZM5zOKuShInsriSrTvUxZ?usp=drive_link). It was provided by Koushik Choudhury and Lucie Delemotte and comes from their study, [“Modulation of Pore Opening of Eukaryotic Sodium Channels by π-Helices in S6”](https://doi.org/10.1021/acs.jpclett.3c00803), *Journal of Physical Chemistry Letters* 14 (2023), 5876–5881.
 
-![Screenshot from 2024-05-14 13-42-43](https://github.com/scanberg/viamd/assets/38646069/87fe57c6-57c8-4c7d-98a3-01d54a2678dd)
+## Prerequisites
+This tutorial builds on the [first](Tutorial-1-Alanine-chain), [second](Tutorial-2-Aspirin-and-phospholipase) and [third](Tutorial-3-Amyloid-probes) tutorials.
 
-## Prerequisite knowledge
-You are expected to have performed the [first](Tutorial-1-Alanine-chain), [second](Tutorial-2-Aspirin-and-phospholipase), and [third](Tutorial-3-Amyloid-probes) tutorial before starting this one.
+## Load the System
+Load `step7_production_rest.gro` with **File > Open File...**, then load its trajectory, `ef.xtc`, the same way. You can also drag and drop the two files into VIAMD, one at a time.
 
-## Loading data and representations
-* By using the menu *File* > *Open File...*, load the file step7_production_rest.gro 
-* Then by using the menu *File* > *Open File...*, load the corresponding trajectory file ef.xtc
+VIAMD creates representations for the protein, ions, membrane and water. Water is hidden by default. Clear the Script Editor, then enable **Wrap into Box** and **Make Whole** in the **Operations** menu to keep the system inside the periodic box and draw each molecule as a whole.
 
-Upon Loading, VIAMD has created several representations for the protein, ion, membrane and water. By default water is not shown.
-For Loading, it is also possible to drag and drop the gro and xtc file one after the other in the VIAMD window.
-Let's clean the script editor, and tick the boxes next to *Wrap into Box* and *Make Whole* in the *Operations* menu for a better visualization.
+![The loaded sodium-channel system with the protein, membrane and ions visible](img/Tutorial-4-Sodium-through-a-membrane/loaded.png)
 
-<details>
-<summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://github.com/user-attachments/assets/cecd2088-6f7c-409e-b271-92aa53a8fa82" width="900">
-</p>
-</details>
+## Follow Sodium Through the Membrane
 
-## Properties calculations
+### Plot Sodium Positions
+The membrane lies across the XY plane, so track the sodium ions along the Z axis:
 
-### Positions of Sodium across the membrane
-Given the orientation of the membrane in the box, the Sodium ions are passing through following the z-axis of the box. We can collect the z-coordinate of each sodium atom by defining a variable NA using the coord_z function.
-
-```
+```text
 NA = coord_z(resname("SOD"));
 ```
-This variable NA is of dimension 138 because of the 138 atoms of Sodium present in the system.
-After evaluation, we can plot the positions of the Sodium atoms in the timeline and distribution windows. 
-In the Timeline, let's plot the position for all the ions by adding the `NA` property (the first one) from the *Properties* menu, or by dragging it from the [Attributes](Attributes) window. By right clicking its legend entry, change the plot type to *Scatter* and the color to *Colormap*. Adjust the marker if needed.
-Do the same for the distribution, and try to locate the id of the ion(s) spending a lot of time inside the membrane.
 
-<details>
-<summary>Reveal to show how your system should look.</summary>
-<p align="center">
-<img src="https://github.com/user-attachments/assets/cbcbd99b-f59f-4adc-af22-24f37676072b" width="900">
-</p>
-</details>
- 
-### Densities across the box.
-Using the density function along the z-axis, we can evaluate the density of sodium, water, protein and the membrane as follow.
-```
+`NA` contains one position series for each of the 138 sodium ions. Evaluate the script. Add `NA` to the Timeline and Distributions from each window's **Properties** menu, or drag it from the [Attributes](Attributes) window. In the Timeline, use the series context menu to choose **Scatter** and **Colormap**. Add `NA` to the Distributions as well, then compare the ion distributions to find ions that spend time within the membrane.
+
+![Timeline and distribution of sodium positions along Z](img/Tutorial-4-Sodium-through-a-membrane/sodium-positions.png)
+
+### Compare Component Densities
+Use `density_z` to compare the distributions of sodium, water, protein and membrane along Z:
+
+```text
 dNA = density_z(resname("SOD"));
 dwat = density_z(water());
 dprot = density_z(protein());
 dmem = density_z(resname("POPC"));
 ```
-Evaluate and plot those densities in a second subplot of the Distributions window.
 
-<details>
-<summary>Reveal to show how your system should look.</summary>
-<p align="center">
-<img src="https://github.com/user-attachments/assets/6b0a22f8-b1b1-4305-91ed-ab9ebc8da284" width="900">
-</p>
-</details>
- 
-### Finding the bottleneck
+Evaluate the script and add the four series to a second subplot in the Distributions window.
 
-When looking at the coordinate of the sodium atoms, we have identified an atom that had a significant distribution at the center of the membrane (Id 103). Let's create a representation for this atom and hide all representations but the protein. Place yourself around the middle of the trajectory, when this sodium atom stay in the middle of the membrane.
+![Sodium, water, protein and membrane densities along Z](img/Tutorial-4-Sodium-through-a-membrane/densities.png)
 
-<details>
-<summary>Reveal to show how your system should look.</summary>
-<p align="center">
-<img src="https://github.com/user-attachments/assets/85aa5c1d-d4b7-4c65-9cef-60af4e3c1304" width="900">
-</p>
-</details>
+## Find the Bottleneck
+Use the sodium position plots to identify an ion as it enters the channel. Move the animation to a frame where the ion is in the pore, then create a representation for that ion. Hide the other representations so the protein and selected ion remain visible.
 
-In the selection menu on top, set *Select by* to *Component*. Then <kbd>Shift</kbd> + click to select the sodium atom and then right click on it, and the Selection > Grow. This will open the Selection Grow window. Change the grow mode to radial and then grow by 5 Å and Apply to get an active selection. Remove then the sodium from the selection with a <kbd>Shift</kbd> + right click. Finally you can right click on the amino acid highlighted to save your selection in the script.
+<!-- TODO screenshot: show the selected sodium ion inside the pore, with the protein visible and other representations hidden; capture while the ion is in the channel. -->
 
-<details>
-<summary>Reveal to show how your system should look.</summary>
-<p align="center">
-<img src="https://github.com/user-attachments/assets/e60c65a8-b2c5-4241-bae6-0b5fa7b949e8" width="900">
-</p>
-</details>
+Set **Select by** to **Component** in the Selection menu. Shift-click the ion, right-click the selection and choose **Selection > Grow**. In the **Selection Grow** window, choose **Radial**, set the radius to **5 Å**, and select **Apply**. Keep the protein visible while growing the selection; radial growth is limited to visible atoms. Shift-right-click the ion to remove it from the selection, then right-click one of the highlighted residues and send the selection to the Script Editor.
 
-Let's rename this selection as bn for bottleneck and create a new representation for it using bn as a filter.
+<!-- TODO screenshot: show Selection Grow in Radial mode at 5 Å and the reached protein residues highlighted; capture after setting Select by to Component and applying the grow. -->
 
-<details>
-<summary>Reveal to show how your system should look.</summary>
-<p align="center">
-<img src="https://github.com/user-attachments/assets/7cb38879-11ec-46a8-8709-3cc5b6980e55" width="900">
-</p>
-</details>
- 
-### Counting Sodium atom next to the bottleneck
+Rename the saved residue selection `bn` (for bottleneck). Create a representation filtered by `bn` so the bottleneck residues remain visible independently of the full protein representation.
 
-We can now use the bn selection to calculate the number of sodium atom next to the bottleneck using the count function.
+<!-- TODO screenshot: show the bottleneck residues as their own representation alongside the sodium ion; capture with the `bn` filter visible in Representations. -->
 
-```
-c = count(resname("SOD") and within(7.0,bn));
+## Count Nearby Sodium Ions
+Count the sodium ions within 7 Å of the bottleneck:
+
+```text
+c = count(resname("SOD") and within(7.0, bn));
 ```
 
-After evaluation, plot the variable c in the Timeline in a new subplot.
+Evaluate the script and add `c` to a new Timeline subplot.
 
-<details>
-<summary>Reveal to show how your system should look.</summary>
-<p align="center">
-<img src="https://github.com/user-attachments/assets/625f56a0-0e29-4aa1-a57a-e2624c125bbf" width="900">
-</p>
-</details>
-
-
+<!-- TODO screenshot: show the `c` count series in its own Timeline subplot and the `bn` selection in the Script Editor. -->
 
 ## Workspace
-
-Save your workspace (**File > Save Workspace**) so that the script and the representations are kept. See [Load data and workspaces](Load-data-and-workspaces).
+Save the workspace with **File > Save Workspace** to keep the script, representations and plot setup. For details, see [Load data and workspaces](Load-data-and-workspaces). A ready-to-open Tutorial 4 workspace will be added after the current series-model merge.

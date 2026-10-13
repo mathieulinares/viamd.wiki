@@ -40,7 +40,8 @@ Workspaces live in `examples/` and are linked from [Example workspaces](Example-
 
 Screenshots are taken with `showcase_gui.via` (aspirin and phospholipase A2) from a build of the `uinification` branch, in a 1600x900 window, one folder per page in `img/<page>/`.
 
-Still to take, because they need a build with the movie maker or the tutorials' own data:
+Still to take, because they need the Movie maker build or the tutorial datasets:
 
-- the [Movie maker](Movie-maker) pages (`TODO screenshot` comments in their source);
-- the screenshots of the four tutorials (about 50 images of the 2023 GUI), of Install and of VeloxChem.
+- the five screenshots marked by `TODO screenshot` comments across the [Movie maker](Movie-maker) pages;
+- four screenshots in [Tutorial 4](Tutorial-4-Sodium-through-a-membrane), marked at their intended locations;
+- refreshed images in [VIAMD for VeloxChem](VeloxChem) and the [Videos](Videos) page.

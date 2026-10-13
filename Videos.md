@@ -1,6 +1,7 @@
 # Videos
 
 Videos presenting the different functionalities of VIAMD are available in a playlist on [youtube.](https://youtube.com/playlist?list=PLNx9MpJY8ffr9CeK7WefdOnuGRw_E5rSj&si=Ryuj858nGPrh2XOj)
+<!-- TODO screenshot: replace the legacy image with a current playlist cover or VIAMD video overview image after the tutorial-video work resumes. -->
 ![image](https://github.com/scanberg/viamd/assets/38646069/315130ef-60fd-4529-9460-5b8cf3c72690)
 
 ## The videos

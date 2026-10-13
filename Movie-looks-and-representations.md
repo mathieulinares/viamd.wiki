@@ -4,7 +4,7 @@
 
 ## Looks
 
-<!-- TODO screenshot: the Looks tab with a look-parameter lane -->
+<!-- TODO screenshot: capture the Movie Editor Looks tab with the look-parameter list, a Depth of field blur key, and the corresponding look lane visible. -->
 
 Background color and intensity, ambient occlusion, exposure, depth-of-field blur, near and far clipping planes and focus distance can change during the movie.
 

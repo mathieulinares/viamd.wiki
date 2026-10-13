@@ -4,7 +4,7 @@
 
 ## Output
 
-<!-- TODO screenshot: the Output tab -->
+<!-- TODO screenshot: capture the Movie Editor Output tab with format, resolution, FPS, quality and output-folder controls visible. -->
 
 | Setting | What it does |
 |---|---|
@@ -25,7 +25,7 @@ While recording, **Pause** and **Resume** stop and carry on. The progress bar sh
 
 ## Timing
 
-<!-- TODO screenshot: the Timing tab and the keyframe table -->
+<!-- TODO screenshot: capture the Movie Editor Timing tab with trajectory start/end and playback range, plus the camera keyframe table. -->
 
 - **Trajectory Frames:** the first and last frame used. Start after end plays backwards.
 - **Movie length (s):** applied on Enter. **Everything on the timeline scales with it** (camera keys, look and representation keys, overlays and fades, the trajectory start and end), so the movie keeps its shape and only gets faster or slower. Frame numbers and spin counts are unchanged.
