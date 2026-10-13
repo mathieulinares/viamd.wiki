@@ -1,5 +1,7 @@
 # Structure export
 
+![The Structure Export window](img/Structure-export/structure-export.png)
+
 **Windows > Structure Export** writes atoms of the system, and optionally frames of the trajectory, to a structure file. To write computed data, see [Import and export](Import-and-export).
 
 | Setting | Choices |

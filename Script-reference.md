@@ -1,5 +1,7 @@
 # Script reference window
 
+![The Script Reference window at the Geometry page](img/Script-reference/script-reference.png)
+
 **Windows > Script Reference** is the [Language reference](Language-reference) inside the application, so that you can look a procedure up while you write the script.
 
 ## Opening it

@@ -1,5 +1,7 @@
 # Contacts
 
+![The Contacts window for the aspirin system, grouped by residue](img/Contacts/contacts.png)
+
 The **Contacts** window (**Windows > Contacts**) tells which parts of the system touch each other in the current frame, and, for a system that carries its force field, how strongly they interact.
 
 The system is divided into groups, and every pair of particles that belong to two different groups is looked at once. Pairs inside a group are not contacts.
