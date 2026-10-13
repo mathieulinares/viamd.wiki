@@ -15,35 +15,25 @@ The buttons **create new** and **remove all** at the top add and remove represen
 ## Visualization types
 
 • **Spacefill** - Atoms are visualized as spheres with a radius defined by the VDW-radius of the atomic element. The radius of the atoms can be scaled with *radius scale*.
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/4d57eb83-e6ad-4807-b11e-5429448d0ef9" width="300">
-</p>
+![Spacefill](img/Representations/type-spacefill.png)
 
 • **Licorice** - Covalent bonds are visualized as capsules connecting atoms. The radius of the capsule can be scaled with *radius scale*.
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/4e5deaa2-0ab7-410f-9c5d-2b1e71f67653" width="300">
-</p>
+![Licorice](img/Representations/type-licorice.png)
 
 • **Ball And Stick** - Combine Spacefill and Licorice. *Ball scale* and *bond scale* are independent.
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/3ed489c5-3fde-4022-ac45-83ecc2678ab1" width="300">
-</p>
+![Ball and stick](img/Representations/type-ball-and-stick.png)
 
 • **Ribbons** - The protein backbone splines are visualized using a rectangular profile producing flat ribbons. *Width* and *thickness* can be scaled independently.
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/75829a4e-0fdf-41d7-a053-1fa2b515df40" width="300">
-</p>
+![Ribbons](img/Representations/type-ribbons.png)
 
 • **Cartoon** - The protein backbone splines are visualized using a profile based on its secondary structure: small circular (coil), elliptical (helix) and rectangular (sheet). *Coil*, *sheet* and *helix* can be scaled independently.
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/acc99947-1f3c-44d4-8d45-f2fd8a51cd89" width="300">
-</p>
+![Cartoon](img/Representations/type-cartoon.png)
 
 • **Electronic Structure** and **Dipole Moment** - for quantum chemistry data, such as orbitals and densities from a VeloxChem or Molden file. See [VIAMD for VeloxChem](VeloxChem).
 
 ### Bonds
 
-For the types that draw bonds, **bond orders** shows double and triple bonds. **Bond color** is *Nearest Atom* (each half takes the color of the closest atom), *Smooth Atom* (the color blends along the bond) or *Uniform Color*, and **sharpness** sets how sharp that transition is.
+For the types that draw bonds (Licorice and Ball And Stick), **bond orders** shows double and triple bonds, and aromatic and delocalized bonds. The orders are the ones the system knows, for example from a DFT calculation (see [VIAMD for VeloxChem](VeloxChem)). **Bond color** is *Nearest Atom* (each half takes the color of the closest atom), *Smooth Atom* (the color blends along the bond) or *Uniform Color*, and **sharpness** sets how sharp that transition is.
 
 ## Color mapping
 
