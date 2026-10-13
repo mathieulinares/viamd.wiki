@@ -3,7 +3,7 @@
 > The steps for the Density volume and the Shape space need the VIAMD version with the unified series model, not yet released.
 
 This third tutorial is going to use the dataset #3. This non-biased molecular dynamic simulation illustrates the binding of a pentameric oligothiophene used for the detection of amyloid-β(1–42), responsible for Alzheimer’s disease. It is available to download from the provided [link](https://drive.google.com/drive/folders/10Jx_90a15QQfIE0AMzxE3mj_lUQtTp0z?usp=drive_link).
-![Screenshot from 2023-09-08 12-53-25](https://github.com/scanberg/viamd/assets/38646069/d44d3204-3f5f-4dab-9ac2-278a6880f08c)
+![The amyloid fibril in cartoon and the probes in spacefill](img/Tutorial-3-Amyloid-probes/overview.png)
 
 
 ## Prerequisite knowledge
@@ -15,12 +15,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
   * One for the PFTAA molecules, aka probes (residue name: PFT) with Spacefill type and Type coloring.
-<details>
-<summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/8fd41a01-9136-487d-b3d0-2917bbb69adf" width="900">
-</p>
-</details>
+
 
 
 ## Which probes are adsorbed?
@@ -108,12 +103,7 @@ and the same with `_free`. Evaluate and add the two to the Distributions.
 * Add `s_ads` to the window from its **Properties** menu. You can see the shape space distribution for the 12 molecules in the group. Hover a legend entry to highlight its molecule in the 3D view, and click it to hide or show that molecule. Identify the five molecules that have the narrowest distribution, with a cluster of points close to linear. Using those tools, build a subgroup for those five molecules and call it `super_ads`.
 ![The shape space of the adsorbed probes](img/Tutorial-3-Amyloid-probes/shape-space.png) 
 * Calculate the dihedral angle and group the central dihedral angles for this super_ads subgroup. Calculate also the planarity parameter for this subgroup. Evaluate and look at the distribution in comparison with the ads group on free group. See how those molecules are only in trans conformation and are more planar than the one in the two other groups.
-<details>
-<summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/57e083af-1542-42bb-85a1-1f6eeedee9fa" width="900">
-</p>
-</details> 
+ 
 
 ## Workspace
 You can save your workspace so you do not have to type all those formulas again. The workspace of this tutorial, with the whole script, is [tutorial-3.via](examples/tutorial-3.via). Put it next to `amyloid-pftaa.gro` and `amyloid-pftaa.xtc` and open it. See [Example workspaces](Example-workspaces).
