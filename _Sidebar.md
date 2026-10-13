@@ -7,6 +7,7 @@
 - [File formats](File-formats)
 - [System window](System-window)
 - [Keyboard and mouse](Keyboard-and-mouse)
+- [Settings](Settings)
 
 **Visualize**
 - [Spatial view](Spatial-view)

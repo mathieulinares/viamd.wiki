@@ -40,9 +40,11 @@ VIAMD uses an ad-hoc physically based lighting model, with photometric units as 
 
 The **Screenshot** menu takes a picture of the 3D view as `.jpg`, `.png` or `.bmp`. **Hide GUI** saves the view alone at a **Resolution** you choose: *Window*, *Full HD*, *Quad HD*, *4K*, *8K* or *Custom*.
 
+![The Screenshot menu](img/Rendering/screenshot-menu.png)
+
 ## Settings
 
-The **Settings** menu sets the **Font Size**. **Keep Representations** keeps your representations when you load a new topology (a workspace is not affected).
+The **Settings** menu sets the font size, the units quantities are shown in and whether representations are kept when you load a new topology. See [Settings](Settings).
 
 ## In a movie
 
