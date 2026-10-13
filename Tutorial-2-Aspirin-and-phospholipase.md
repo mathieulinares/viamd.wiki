@@ -100,7 +100,7 @@ sel1 = residue(protein and within(5.0, resname("AIN")));
   * Now pocket_2 could be used as a filter for representations or property calculation.
 <details>
 <summary>Reveal to show how your system should look</summary>
-<!-- TODO screenshot: the pocket selected with the radial grow tool, stored as pocket_2 -->
+![The Selection Grow window in radial mode, the aspirin selected](img/Spatial-view/selection-grow.png)
 </details>
 
 ## Property calculation

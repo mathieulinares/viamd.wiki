@@ -43,6 +43,10 @@ What a click selects is set in the **Selection** menu of the menu bar, with **Se
 - **Clear** the selection;
 - **Stored Selections**: a selection can be stored with a name and used later in the [script](Script-editor) or in a representation filter.
 
+![The Selection Query window: the atoms the query gives are highlighted in the 3D view](img/Spatial-view/selection-query.png)
+
+![The Selection Grow window in radial mode: the atoms that would be added are highlighted](img/Spatial-view/selection-grow.png)
+
 The selection is applied to the representations that are active.
 
 ## The context menu
