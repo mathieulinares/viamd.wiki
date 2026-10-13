@@ -1,0 +1,226 @@
+[Files]
+MoleculeFile=amyloid-pftaa.gro
+TrajectoryFile=amyloid-pftaa.xtc
+CoarseGrained=0
+
+[Animation]
+Frame=0
+Fps=10
+Tension=0
+Interpolation=2
+
+[Script]
+Text="""# Tutorial 3: probes (PFT) binding an amyloid fibril.
+
+# Distance of every probe to the protein (one value per probe)
+d = distance_min(resname("PFT"), protein);
+
+# Number of adsorbed probes. Slow: comment it out when you do not need it.
+#nb = count(residue(resname("PFT") and within(2.0, protein)));
+
+# Probes adsorbed at the first frame, and at the last frame
+# (Selection > Query: resname("PFT") and within(2.0, protein), then right click > Script)
+ads = residue({10629,10633,10635,10637,10653,10659,10661,10665,10678:10679,10684,10686});
+ads_end = residue({10628:10629,10633,10635:10638,10643,10647,10650,10653:10654,10656,10659,10661,10663:10665,10669:10671,10678:10679,10682,10684,10686});
+
+# Probes that are never adsorbed
+free = residue(resname("PFT") and not ads_end);
+
+# Check the groups
+d_ads = distance_min(ads, protein);
+d_free = distance_min(free, protein);
+
+# Dihedral angles between the thiophenes, for all the probes
+dih1 = dihedral(22, 20, 1, 2) in resname("PFT");
+dih2 = dihedral(2, 3, 6, 10) in resname("PFT");
+dih3 = dihedral(29, 27, 9, 10) in resname("PFT");
+dih4 = dihedral(35, 33, 31, 29) in resname("PFT");
+
+# ... for the adsorbed probes
+dih1_ads = dihedral(22, 20, 1, 2) in ads;
+dih2_ads = dihedral(2, 3, 6, 10) in ads;
+dih3_ads = dihedral(29, 27, 9, 10) in ads;
+dih4_ads = dihedral(35, 33, 31, 29) in ads;
+dih_center_ads = {dih2_ads, dih3_ads};
+
+# ... and for the free probes
+dih1_free = dihedral(22, 20, 1, 2) in free;
+dih2_free = dihedral(2, 3, 6, 10) in free;
+dih3_free = dihedral(29, 27, 9, 10) in free;
+dih4_free = dihedral(35, 33, 31, 29) in free;
+dih_center_free = {dih2_free, dih3_free};
+
+# Planarity (J. Phys. Chem. A 118 (2014), 9820)
+p_ads = ( abs(abs(dih1_ads) - PI/2) + abs(abs(dih2_ads) - PI/2)
+        + abs(abs(dih3_ads) - PI/2) + abs(abs(dih4_ads) - PI/2) ) / (PI/2);
+p_free = ( abs(abs(dih1_free) - PI/2) + abs(abs(dih2_free) - PI/2)
+         + abs(abs(dih3_free) - PI/2) + abs(abs(dih4_free) - PI/2) ) / (PI/2);
+
+# Spatial distribution function of the probes around the fibril
+amyloid = chain(:);
+pft = resname("PFT");
+v = sdf(amyloid, pft, 50.0);
+
+# Shape space of the adsorbed probes. Hover the legend to find the five most
+# linear ones and keep them in super_ads.
+s_ads = shapespace(ads);
+super_ads = {residue(10633), residue(10637), residue(10665), residue(10678), residue(10679)};
+
+dih1_super_ads = dihedral(22, 20, 1, 2) in super_ads;
+dih2_super_ads = dihedral(2, 3, 6, 10) in super_ads;
+dih3_super_ads = dihedral(29, 27, 9, 10) in super_ads;
+dih4_super_ads = dihedral(35, 33, 31, 29) in super_ads;
+dih_center_super_ads = {dih2_super_ads, dih3_super_ads};
+p_super_ads = ( abs(abs(dih1_super_ads) - PI/2) + abs(abs(dih2_super_ads) - PI/2)
+              + abs(abs(dih3_super_ads) - PI/2) + abs(abs(dih4_super_ads) - PI/2) ) / (PI/2);
+"""
+
+[Windows]
+Timelines=1
+Distributions=1
+Representations=0
+ScriptEditor=1
+Animation=0
+Attributes=0
+Contacts=0
+System=0
+DensityVolume=0
+Ramachandran=0
+ShapeSpace=0
+
+[Timeline]
+NumSubplots=2
+
+[TimelineSeries]
+Subplot=0
+Source=script
+Variant=values
+Path=script/d
+Color=0.258823544,0.807843208,0.890196145,1
+PlotType=line
+Marker=0
+MarkerSize=1
+BarWidth=1
+NumBins=128
+UseColormap=0
+Colormap=5
+ColormapAlpha=1
+
+[TimelineSeries]
+Subplot=1
+Source=script
+Variant=values
+Path=script/d_ads
+Color=0.698039234,0.874509871,0.541176498,1
+PlotType=line
+Marker=0
+MarkerSize=1
+BarWidth=1
+NumBins=128
+UseColormap=0
+Colormap=5
+ColormapAlpha=1
+
+[TimelineSeries]
+Subplot=1
+Source=script
+Variant=values
+Path=script/d_free
+Color=1,0.6,0.2,1
+PlotType=line
+Marker=0
+MarkerSize=1
+BarWidth=1
+NumBins=128
+UseColormap=0
+Colormap=5
+ColormapAlpha=1
+
+[Distributions]
+NumSubplots=2
+
+[DistributionSeries]
+Subplot=0
+Source=script
+Variant=values
+Path=script/d
+Color=0.258823544,0.807843208,0.890196145,1
+PlotType=area
+Marker=0
+MarkerSize=1
+BarWidth=1
+NumBins=128
+UseColormap=0
+Colormap=5
+ColormapAlpha=1
+
+[DistributionSeries]
+Subplot=1
+Source=script
+Variant=values
+Path=script/d_ads
+Color=0.698039234,0.874509871,0.541176498,1
+PlotType=area
+Marker=0
+MarkerSize=1
+BarWidth=1
+NumBins=128
+UseColormap=0
+Colormap=5
+ColormapAlpha=1
+
+[DistributionSeries]
+Subplot=1
+Source=script
+Variant=values
+Path=script/d_free
+Color=1,0.6,0.2,1
+PlotType=area
+Marker=0
+MarkerSize=1
+BarWidth=1
+NumBins=128
+UseColormap=0
+Colormap=5
+ColormapAlpha=1
+
+[Representation]
+Name=protein
+Filter=protein
+Enabled=1
+Type=4
+ColorMapping=8
+BaseColor=1,1,1,1
+Saturation=1
+TintColor=1,0,0,1
+TintScale=0
+SecondaryStructureColorUnknown=0.5,0.5,0.5,1
+SecondaryStructureColorCoil=0.860000014,0.860000014,0.860000014,1
+SecondaryStructureColorHelix=0.119999997,0.860000014,0.119999997,1
+SecondaryStructureColorSheet=0.119999997,0.119999997,0.860000014,1
+BondColor=0
+BondSharpness=0.5
+BondBaseColor=1,1,1,1
+Param=1,1,1,1
+DynamicEval=0
+
+[Representation]
+Name=probes
+Filter=resname("PFT")
+Enabled=1
+Type=1
+ColorMapping=1
+BaseColor=1,1,1,1
+Saturation=1
+TintColor=1,0,0,1
+TintScale=0
+SecondaryStructureColorUnknown=0.5,0.5,0.5,1
+SecondaryStructureColorCoil=0.860000014,0.860000014,0.860000014,1
+SecondaryStructureColorHelix=0.119999997,0.860000014,0.119999997,1
+SecondaryStructureColorSheet=0.119999997,0.119999997,0.860000014,1
+BondColor=0
+BondSharpness=0.5
+BondBaseColor=1,1,1,1
+Param=1,1,1,1
+DynamicEval=0
+
