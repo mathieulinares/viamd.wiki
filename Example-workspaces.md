@@ -12,3 +12,18 @@ The aspirin workspaces refer to `aspirin-phospholipase.gro`, `.xtc` and `.edr` i
 | [fov_and_focus.via](https://raw.githubusercontent.com/wiki/mathieulinares/viamd/examples/fov_and_focus.via) with [fov_and_focus.xyz](https://raw.githubusercontent.com/wiki/mathieulinares/viamd/examples/fov_and_focus.xyz) | field of view and depth of field on a tiny synthetic system | nothing else; keep the two files together | [Camera and keyframes](Movie-camera-and-keyframes) |
 
 The workspaces of the tutorials are on the tutorial pages.
+
+## Structure files with a force field (.tpr)
+
+Two GROMACS run input files to try what a `.tpr` brings: the bonds, the masses, the charges as the attribute `atom/charge`, and the force field for the [Contacts](Contacts) energies. Download one and drop it on the window. They are the data of other people, shared under the licence **CC-BY 4.0**: keep the credit when you reuse them.
+
+| File | System | Used in |
+|---|---|---|
+| [hMff_60SDS_monomer_CHARMM36m_OPC_37C_replica0.tpr](https://raw.githubusercontent.com/wiki/mathieulinares/viamd/examples/hMff_60SDS_monomer_CHARMM36m_OPC_37C_replica0.tpr) | atomistic: the hMff tail anchor peptide in a micelle of 60 SDS, with sodium ions and OPC water (CHARMM36m) | [Coloring by an attribute](Tutorial-1-Alanine-chain#coloring-by-an-attribute), [Contacts](Contacts), [System window](System-window) |
+| [M-4-900-300.tpr](https://raw.githubusercontent.com/wiki/mathieulinares/viamd/examples/M-4-900-300.tpr) | coarse grained (Martini): a membrane of 900 lipids crowded with 9 proteins, at 300 K | [Coarse grained systems](Representations#coarse-grained-systems) |
+
+**Credits**
+
+* `hMff_60SDS_monomer_CHARMM36m_OPC_37C_replica0.tpr`: Morgan Regnier, *Micelle size screening - hMff tail anchor simulation - 60 SDS - Na neutralized - CHARMM36m - 310K - OPC water model*, Zenodo, 2023, [10.5281/zenodo.7733867](https://doi.org/10.5281/zenodo.7733867). The record also holds the trajectories.
+* `M-4-900-300.tpr`: Matti Javanainen, *Medium membranes crowded with proteins at different temperatures*, Zenodo, 2020, [10.5281/zenodo.3604289](https://doi.org/10.5281/zenodo.3604289). The record holds the other temperatures (300, 315, 330 and 345 K) and the trajectories (2.7 GB each). The simulation parameters follow [10.5281/zenodo.846428](https://doi.org/10.5281/zenodo.846428).
+

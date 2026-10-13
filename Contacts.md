@@ -22,7 +22,13 @@ The line under the settings says whether an energy can be reported.
 * A system loaded from a `.tpr` carries its non-bonded force field (see [File formats](File-formats#gromacs-run-input-tpr)). The energy between groups is then computed from the force field, with the Lennard-Jones and Coulomb terms listed separately, in kJ/mol. The line names the number of particle types, the Lennard-Jones and Coulomb treatment, and the cut-off, so you can check that it is the one of the simulation.
 * Without a force field the window says so and only reports contacts.
 
-![The Contacts window for a peptide with SDS in water, read from a .tpr file: the energy columns and the energy histogram appear](img/Contacts/contacts-energy.png)
+![The Contacts window for a peptide (hMff tail anchor) in a micelle of SDS in water, read from a .tpr file: the energy columns and the energy histogram appear](img/Contacts/contacts-energy.png)
+
+The same for the coarse grained system of [Coarse grained systems](Representations#coarse-grained-systems): 21,867 groups, computed in a fraction of a second. The line under the settings names the force field treatment, a potential-shift for the Lennard-Jones term and a reaction field for the Coulomb term.
+
+![The Contacts window for the Martini membrane](img/Contacts/contacts-cg.png)
+
+The files are on the [Example workspaces](Example-workspaces#structure-files-with-a-force-field-tpr) page.
 
 ## Result
 

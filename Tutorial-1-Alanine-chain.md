@@ -67,7 +67,7 @@ resname("ALA")
 
 ## Coloring by an attribute
 
-A `.tpr` file (a GROMACS run input) carries the charge of every atom, and VIAMD publishes it as the attribute `atom/charge`. You can use it to color a representation, for any structure that comes from a `.tpr` file, here a peptide in a micelle of SDS.
+A `.tpr` file (a GROMACS run input) carries the charge of every atom, and VIAMD publishes it as the attribute `atom/charge`. You can use it to color a representation, for any structure that comes from a `.tpr` file. The example is a peptide (the hMff tail anchor) in a micelle of SDS, [Example workspaces](Example-workspaces#structure-files-with-a-force-field-tpr) has the file and its credit.
 
 * Open the `.tpr` file (**File > Open File...**). The charge is in the [Attributes](Attributes) window, as `atom/charge`.
 * In the [Representations](Representations) window, set **atom color** to *Attribute*. The **attribute** is `charge`. The color scale is *RdBu*: negative charges are red, positive ones blue.

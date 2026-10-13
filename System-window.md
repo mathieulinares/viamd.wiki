@@ -32,7 +32,11 @@ Below the table: the totals (atoms, residues and molecules), the mass and densit
 
 When the structure is a `.tpr` file, a last line describes its **force field**: the number of non-bonded types, the Lennard-Jones cut-off, and the electrostatics with its cut-off. The [Contacts](Contacts) window uses it to compute energies.
 
-![The Overview tab for a system loaded from a .tpr file: a peptide with SDS and water](img/System-window/tpr-overview.png)
+![The Overview tab for a system loaded from a .tpr file: a peptide (hMff tail anchor) with SDS and water](img/System-window/tpr-overview.png)
+
+A coarse grained system lists its kinds as *Protein (CG)*, *Coarse grained* and *Water*, and the force field line gives its own cut-offs and treatments, here a reaction field. See [Coarse grained systems](Representations#coarse-grained-systems).
+
+![The Overview tab of a Martini system: 9 proteins, 900 DPPC lipids, water and ions](img/System-window/cg-overview.png)
 
 ### Trajectory
 

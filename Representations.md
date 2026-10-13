@@ -66,3 +66,18 @@ Choose **Attribute**, then pick one in the **attribute** list. The list holds th
 ![A representation colored by the charge of a .tpr file: the attribute, the RdBu color scale with its legend, the automatic symmetric range and the range of the atoms shown](img/Representations/color-by-charge.png)
 
 The scale has a **legend** option, **auto range** takes the range from the atoms shown, **symmetric** makes it symmetric around zero, and **range** sets it by hand. The line *shown atoms* gives the values of the atoms that are visible, here -0.8 to 1.33 e. In the example the sodium ions are blue (positive charge).
+
+## Coarse grained systems
+
+In a coarse grained system, such as a Martini one, a particle is a bead that stands for several atoms. A bead has no element, and the names of the beads are not the names of atoms. VIAMD handles this as follows.
+
+* **Detection.** A system is taken as coarse grained when more than half of its particles are beads. It then gets one representation, *default*, a Spacefill of all the particles colored by *Type*, instead of the representations for the protein, the nucleic acids, the ions, the ligands and the water. When you open a file, the **Coarse Grained** option of the dialog tells VIAMD to read the data as coarse grained particles, which also stops it from inferring bonds, backbones and chemistry from atom names and distances.
+* **Kinds.** The [System window](System-window) names what it knows: *Protein (CG)* for the beads of proteins and *Coarse grained* for the others. A bead that is water is a *Water*.
+* **Filters.** The usual [filters](Filtering#atom-filter) work: `protein` selects the proteins, and `resname("DPPC")` the lipids of the example below.
+* **Types.** Use Spacefill, Licorice or Ball And Stick. **Cartoon** draws nothing for a coarse grained protein: VIAMD cannot map the backbone from the bead names, so there is no backbone to draw.
+* **Colors.** *Type*, *Serial*, the names and indices of the residues and of the instances work. In the example the proteins are colored by *Instance Index*, one color for each of the 9 proteins.
+* **Charge and energy.** A `.tpr` file brings the charge of each bead (the attribute `atom/charge`, see [Coloring by an attribute](#coloring-by-an-attribute)) and its force field. The [Contacts](Contacts) window then reports the energies between groups, and the radii of the beads come from the force field.
+
+![A Martini membrane of 900 DPPC lipids (grey) with 9 proteins, each of a color](img/Representations/coarse-grained.png)
+
+The example is `M-4-900-300.tpr`, by Matti Javanainen, a membrane crowded with proteins at 300 K. The file and its credit are on the [Example workspaces](Example-workspaces#structure-files-with-a-force-field-tpr) page.
