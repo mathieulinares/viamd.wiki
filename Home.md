@@ -6,7 +6,7 @@ VIAMD is an interactive analysis tool for molecular dynamics (MD) written in C/C
 
 After [loading a trajectory](Load-data-and-workspaces#loading-structures), you can navigate through it using the [animation window](Animation). Using the [script editor](Script-editor) and VIAMD [language](Language-reference), one can derive a series of geometrical parameters for a molecule or an ensemble of molecules. These parameters can then be followed in the [Timeline](Timeline) and [Distributions](Distributions) windows.
 
-By using the [filtering in the Timeline](Timeline), you can compare the distribution for the full trajectory with the distribution for the filtered part of it.
+By using the [time filter](Filtering), you can compare the distribution for the full trajectory with the distribution for the filtered part of it.
 
 ## Where to start
 

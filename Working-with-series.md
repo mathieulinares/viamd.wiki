@@ -21,7 +21,7 @@ The Timeline, Distributions, Ramachandran, Shape space and Density volume window
 | Show or hide | click its chip or its legend entry |
 | Edit the style | right click the chip or the legend entry |
 | Show the same property twice with different styles | **Duplicate** in the style editor |
-| Show a filtered part of a trajectory | enable the filter, the filtered evaluation appears as a separate series |
+| Show a filtered part of a trajectory | enable the [time filter](Filtering), then add the *(filtered)* entry from **Properties** |
 | Play and pause | <kbd>Space</kbd> in any plot window |
 | Export the data | **Export** menu, which opens [Import and export](Import-and-export) on that kind of data |
 

@@ -38,7 +38,7 @@ The editor has **Remove**, **Duplicate**, the *Plot Type* and the *Color*, and f
 
 ## Filtering
 
-The **Filter** menu enables filtering and sets the temporal window. A filtered evaluation is shown as a series of its own next to the full one, and the [Distributions](Distributions) get a filtered series too. Play the movie and watch how the filtered distribution changes.
+The **Filter** menu enables the time filter and sets the range or the temporal window. The filtered evaluation of a property is offered as a **(filtered)** entry in the **Properties** menu, next to the one for the full trajectory. See [Filtering](Filtering).
 
 ## Export
 

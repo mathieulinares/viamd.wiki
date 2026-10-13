@@ -17,7 +17,7 @@ The window is linked to the Timeline and the 3D view: hovering a distribution sh
 
 ## Filtering
 
-When filtering is enabled in the Timeline, each property gets a second, filtered series next to the one for the full trajectory. You can also filter in the Distributions: drag the filter at the edge of a plot to keep, for example, only short distances. The matching stretches are highlighted in the Timeline.
+Enable the time filter in the [Timeline](Timeline), then add the **(filtered)** entry of a property from the **Properties** menu to compare it with the full trajectory. You can also drag the range at the edge of a plot to keep only some values, and the matching frames are shaded in the Timeline. See [Filtering](Filtering).
 
 ## Bins
 

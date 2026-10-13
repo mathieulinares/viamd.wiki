@@ -126,12 +126,12 @@ d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
 ```
 
 * Let's now focus on `dih1` and `d1` only, we recommend to hide the other series in the Timeline and Distributions (click their legend entries):
-  * You can turn on the filtering in the timeline to obtain filtered distribution.
+  * Turn on the filter in the timeline (**Filter** > **Enabled**), drag its range over the part of the run where the aspirin is bound, and add the **(filtered)** entries of `dih1` and `d1` from the **Properties** menu of the Distributions (see [Filtering](Filtering)).
   * By looking at both dih1 and d1 properties and playing the dynamic with filtering, we can clearly correlate the change in dih1 to the distance to the pocket. When bound to the protein, the aspirin is locked in a conformation and starts to rotate freely after leaving the pocket.
 
 <details>
 <summary>Reveal to show how your system should look</summary>
-![The dihedral dih1 and the distance d1 to the pocket](img/Tutorial-2-Aspirin-and-phospholipase/dihedral-and-distance.png)
+![The dihedral dih1 and the distance d1 to the pocket, over the whole run and over the filtered frames](img/Tutorial-2-Aspirin-and-phospholipase/dihedral-and-distance-filtered.png)
 </details>
 
 ## Import parameters

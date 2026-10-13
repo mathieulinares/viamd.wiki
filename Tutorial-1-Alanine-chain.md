@@ -48,7 +48,7 @@ end_to_end = distance(1,151);
 * Select two atoms at the extremity of the chain (atom 1 and 151) and use the context menu to add the distance expression to the script editor. Rename this new variable `end_to_end`. Then, evaluate it. 
 
 ## Filtering
-* Activate the filter in the timeline window and decide the extent of the temporal window. This will add a filtered series (*filt*) for each evaluated parameter in the [Distributions](Distributions) window in addition to the series of the full trajectory (*full*). Play the movie and see how it affects the distribution.
+* Activate the filter in the timeline window (**Filter** > **Enabled**) and tick **Temporal Window** to decide its extent. In the **Properties** menu of the [Distributions](Distributions) window, add the **(filtered)** entry of each parameter, under *Script, over the timeline filter*, next to the series of the full trajectory. Play the movie and see how it affects the distribution. See [Filtering](Filtering).
 
 ![The Timeline with the filter enabled over frames 150 to 300](img/Tutorial-1-Alanine-chain/filter-timeline.png)
 

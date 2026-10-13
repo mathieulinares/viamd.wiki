@@ -27,7 +27,7 @@ Right click a chip: the editor has **Remove**, **Duplicate** and **Visible**, th
 - **Points**: *Points* on or off, the *Marker* shape, its size (*Marker Size*) and its *Color*. The points are the residues of the displayed frame.
 - **Density**: *Isolines*, *Filled levels* and *Colormap* on or off, the number of *Levels*, the *Opacity* and the *Smoothing*.
 
-The same property can be shown twice with different styles (**Duplicate**). A filtered evaluation appears as a series of its own. The densities are computed in the background, so the window stays responsive while you move the filter.
+The same property can be shown twice with different styles (**Duplicate**). A filtered evaluation ([Filtering](Filtering)) is a series of its own. The densities are computed in the background, so the window stays responsive while you move the filter.
 
 ## Menus
 

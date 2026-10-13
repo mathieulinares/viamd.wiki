@@ -26,6 +26,7 @@
 - [Script editor](Script-editor)
 - [Attributes](Attributes)
 - [Working with series](Working-with-series)
+- [Filtering](Filtering)
 - [Timeline](Timeline)
 - [Distributions](Distributions)
 - [Ramachandran](Ramachandran)
