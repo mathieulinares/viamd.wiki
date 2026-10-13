@@ -14,9 +14,9 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 * Then by using the menu *File* > *Open File...*, load the corresponding trajectory file amyloid-pftaa.xtc
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
-  * One for the PFTAA molecules, aks probes (residue name: PFT) with Spacefill type and Type coloring.
+  * One for the PFTAA molecules, aka probes (residue name: PFT) with Spacefill type and Type coloring.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/8fd41a01-9136-487d-b3d0-2917bbb69adf" width="900">
 </p>
@@ -28,7 +28,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 ### Defining groups for adsorbed and non-adsorbed molecules
 * We can start by counting the number of residue PFT attached to the amyloid fibrils during the trajectory. You can use the count and within function to select all the probes within 2.0 Å of the protein and then evaluate.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/787ddcf6-5575-4e4b-a96b-3e9aa62a967f" width="900">
 </p>
@@ -38,7 +38,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 
 * We are then going to select a subset of probes that are adsorbed during the full trajectory. For that place yourself at the first step of the simulation and use the Selection Query to select all the PFT residues within 2.0 Å of the protein. Apply and save your selection by right clicking one of the highlighted molecules. Name your selection "ads" in the script and evaluate it.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/22041c2d-5213-4818-81ca-9eb529d70fe3" width="900">
 </p>
@@ -46,7 +46,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 
 * To check that all the molecules in the ads subset stay adsorbed during the full trajectory. You can define new representation using the "ads" filter and coloring the molecules in red for instance (*Uniform Color*), You need to increase slightly the vdw radius of the representation. By playing the trajectory, you can make sure than all the red molecules stay adsorbed. 
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/860fc31c-0a08-469c-90c6-9971ece409c1" width="900">
 </p>
@@ -57,7 +57,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 * To define a subset of molecules not adsorbed to the protein, we are going to place ourselves at the end of the trajectory and using the same Selection Query as before, select all the molecules adsorbed and save them as "ads_end". You can then create a "not_ads" group by excluding the "ads_end" group and the protein. You can then evaluate.
 * To check that all the molecules in the not_ads subset are not adsorbed during the full trajectory. You can define a new representation using the "not_ads" filter and coloring the molecules in green for instance (*Uniform Color*), You need to increase slightly the vdw radius of the representation. By playing the trajectory, you can make sure than all the green molecules are never adsorbed during the trajectory. 
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/87d970c1-9bcf-4fe7-a5f2-1252597e6a58" width="900">
 </p>
@@ -65,10 +65,10 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 
 ### Calculating dihedral angles 
 * For the full trajectory 
-Zoom in on a PFT molecules and select (<kbd>Shift</kbd> + left click) the fours atoms 22, 20, 1, 2. Then right click on the selection and then click on Script. Choose then to calculate the dihedral angle for resname("PFT"). dih1 will appear in your script editor.
+Zoom in on a PFT molecules and select (<kbd>Shift</kbd> + left click) the four atoms 22, 20, 1, 2. Then right click on the selection and then click on Script. Choose then to calculate the dihedral angle for resname("PFT"). dih1 will appear in your script editor.
 
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/20a69124-7293-4ab2-b11e-410854ea638a" width="900">
 </p>
@@ -77,7 +77,7 @@ Repeat for the three remaining dihedral angles between the thiophenes of the mol
 Take some time to look at the distributions of dihedral angles.
 
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/867fa6dd-f297-4038-b77e-9a4934dc399a" width="900">
 </p>
@@ -86,7 +86,7 @@ Take some time to look at the distributions of dihedral angles.
 * We can then repeat the operation but instead calculating the distributions only for the molecule adsorbed during the trajectory.
 For that we can just define a new parameters dih(i)-ads by applying the calculation of the dihedral only to the "ads" subset. Once done, you can then evaluate.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/376ab939-23e8-41e1-8476-73d752716390" width="900">
 </p>
@@ -94,7 +94,7 @@ For that we can just define a new parameters dih(i)-ads by applying the calculat
 
 * We can repeat the same operation for the non adsorbed molecules.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/26bb0ecf-5e32-4949-ab63-0d7180b9aede" width="900">
 </p>
@@ -102,7 +102,7 @@ For that we can just define a new parameters dih(i)-ads by applying the calculat
 
 * To get a better insight of the conformational change happening upon adsorption, we can group the dihedral angles based on the symmetry of the molecules and focus only on the two dihedral angles at the center of the molecules. We can then define a new parameters for the center dihedral as the union of dih2 and dih3. We can do that for the adsorbed and not adsorbed subset. Then evaluate.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/59ff784b-6846-4dbc-83e6-3bb1edbba987" width="900">
 </p>
@@ -127,7 +127,7 @@ p = (abs(abs(dih1)-(PI/2)))/(PI/2)
 ```
 * Calculate the planarity parameter for the two subset of molecules (adsorbed and not adsorbed). 
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/8bdb7268-71ea-4aca-8d2a-87295277e34d" width="900">
 </p>
@@ -141,7 +141,7 @@ p = (abs(abs(dih1)-(PI/2)))/(PI/2)
 * Right click the chip to change the isovalue and the colour, switch to direct volume rendering, clip the volume, or superimpose the reference structures. **Duplicate** the layer to show the same volume with another style.
 
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/e2e3f696-b1a1-459b-b6ae-661a8f020ef2" width="900">
 </p>
@@ -151,14 +151,14 @@ p = (abs(abs(dih1)-(PI/2)))/(PI/2)
 * Write a shape space property for the adsorbed group in the script, `s_ads = shapespace(ads);`, and evaluate. You can also select the molecules in the 3D view and use the **Create Property** row of the [Shape space](Shape-space) window.
 * Add `s_ads` to the window from its **Properties** menu. You can see the shape space distribution for the 12 molecules in the group. Hover a legend entry to highlight its molecule in the 3D view, and click it to hide or show that molecule. Identify the five molecules that have the narrowest distribution, with a cluster of points close to linear. Using those tools, build a subgroup for those five molecules and call it `super_ads`.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/6369c34d-9c30-4a8e-8d69-0173cd2192c2" width="900">
 </p>
 </details> 
 * Calculate the dihedral angle and group the central dihedral angles for this super_ads subgroup. Calculate also the planarity parameter for this subgroup. Evaluate and look at the distribution in comparison with the ads group on not ads group. See how those molecules are only in trans conformation and are more planar than the one in the two other groups.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/scanberg/viamd/assets/38646069/57e083af-1542-42bb-85a1-1f6eeedee9fa" width="900">
 </p>

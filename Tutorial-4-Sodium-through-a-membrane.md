@@ -16,7 +16,7 @@ For Loading, it is also possible to drag and drop the gro and xtc file one after
 Let's clean the script editor, and tick the boxes next to *Wrap into Box* and *Make Whole* in the *Operations* menu for a better visualization.
 
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://github.com/user-attachments/assets/cecd2088-6f7c-409e-b271-92aa53a8fa82" width="900">
 </p>
@@ -36,7 +36,7 @@ In the Timeline, let's plot the position for all the ions by adding the `NA` pro
 Do the same for the distribution, and try to locate the id of the ion(s) spending a lot of time inside the membrane.
 
 <details>
-<summary>Reveal to show how your system should look like.</summary>
+<summary>Reveal to show how your system should look.</summary>
 <p align="center">
 <img src="https://github.com/user-attachments/assets/cbcbd99b-f59f-4adc-af22-24f37676072b" width="900">
 </p>
@@ -53,7 +53,7 @@ dmem = density_z(resname("POPC"));
 Evaluate and plot those densities in a second subplot of the Distributions window.
 
 <details>
-<summary>Reveal to show how your system should look like.</summary>
+<summary>Reveal to show how your system should look.</summary>
 <p align="center">
 <img src="https://github.com/user-attachments/assets/6b0a22f8-b1b1-4305-91ed-ab9ebc8da284" width="900">
 </p>
@@ -61,10 +61,10 @@ Evaluate and plot those densities in a second subplot of the Distributions windo
  
 ### Finding the bottleneck
 
-When looking at the coordinate of the sodium atoms, we have identified an atom that had a significant distribution at the center of the membrane (Id 103). Let's create a representation for this atom an hide all representations but the protein. Place yourself around the middle of the trajectory, when this sodium atom stay in the middle of the membrane.
+When looking at the coordinate of the sodium atoms, we have identified an atom that had a significant distribution at the center of the membrane (Id 103). Let's create a representation for this atom and hide all representations but the protein. Place yourself around the middle of the trajectory, when this sodium atom stay in the middle of the membrane.
 
 <details>
-<summary>Reveal to show how your system should look like.</summary>
+<summary>Reveal to show how your system should look.</summary>
 <p align="center">
 <img src="https://github.com/user-attachments/assets/85aa5c1d-d4b7-4c65-9cef-60af4e3c1304" width="900">
 </p>
@@ -73,7 +73,7 @@ When looking at the coordinate of the sodium atoms, we have identified an atom t
 In the selection menu on top, set *Select by* to *Component*. Then <kbd>Shift</kbd> + click to select the sodium atom and then right click on it, and the Selection > Grow. This will open the Selection Grow window. Change the grow mode to radial and then grow by 5 Å and Apply to get an active selection. Remove then the sodium from the selection with a <kbd>Shift</kbd> + right click. Finally you can right click on the amino acid highlighted to save your selection in the script.
 
 <details>
-<summary>Reveal to show how your system should look like.</summary>
+<summary>Reveal to show how your system should look.</summary>
 <p align="center">
 <img src="https://github.com/user-attachments/assets/e60c65a8-b2c5-4241-bae6-0b5fa7b949e8" width="900">
 </p>
@@ -82,7 +82,7 @@ In the selection menu on top, set *Select by* to *Component*. Then <kbd>Shift</k
 Let's rename this selection as bn for bottleneck and create a new representation for it using bn as a filter.
 
 <details>
-<summary>Reveal to show how your system should look like.</summary>
+<summary>Reveal to show how your system should look.</summary>
 <p align="center">
 <img src="https://github.com/user-attachments/assets/7cb38879-11ec-46a8-8709-3cc5b6980e55" width="900">
 </p>
@@ -99,7 +99,7 @@ c = count(resname("SOD") and within(7.0,bn));
 After evaluation, plot the variable c in the Timeline in a new subplot.
 
 <details>
-<summary>Reveal to show how your system should look like.</summary>
+<summary>Reveal to show how your system should look.</summary>
 <p align="center">
 <img src="https://github.com/user-attachments/assets/625f56a0-0e29-4aa1-a57a-e2624c125bbf" width="900">
 </p>

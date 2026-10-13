@@ -15,7 +15,7 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
   * One for the Protein with Cartoon type and Secondary Structure coloring.
   * One for the aspirin (residue name: AIN) with Spacefill type and Type coloring.
 <details>
- <summary>Reveal to show how your system should look like</summary>
+ <summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/228208460-456d2af3-9590-4cc8-b120-4b9f72594328.png" width="900">
 </p>
@@ -30,11 +30,11 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 ## Dynamic representations
 * In the Animation window, go at the beginning of the trajectory.
 * By using the keyword within, add two new representations:
-  * One for the atom in the protein within a radius of 5 Å of the residue AIN. Aka, the pocket. This representation should have Licorice type and Res Idx coloring.
-  * One for the atom of water within in a radius of 4 Å of the residue AIN. This representation should have Licorice type and Type coloring.
+  * One for the atoms of the protein within a radius of 5 Å of the residue AIN. Aka, the pocket. This representation should have Licorice type and Res Idx coloring.
+  * One for the atoms of water within a radius of 4 Å of the residue AIN. This representation should have Licorice type and Type coloring.
 
 <details>
- <summary>Reveal to show how your system should look like</summary>
+ <summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/228209304-ae862438-8f00-45ec-a16b-2cf071581530.png" width="900">
 </p>
@@ -46,7 +46,7 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 * You can observe that the dynamic selection used so far incorporate the atoms within 5 Å of residue AIN. Try to modify the two expressions used for filtering by using the function 'residue()' to incorporate all the atom of a residue if any atom of this residue is included.
 
 <details>
- <summary>Reveal to show how your system should look like</summary>
+ <summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/228209764-d32cbc22-f07c-41c5-938e-1db0eb1a1157.png" width="900">
 </p>
@@ -84,22 +84,22 @@ In the selection menu, you can choose your level of granularity (Atom, Component
 <img src="https://user-images.githubusercontent.com/38646069/226302917-8121a6cf-f48d-478a-b47a-96916526bd4e.png" width="400">
 </p>
 
-We are now going the selection tool to select the pocket and save the selection. We are going to do that in two ways
-* The first way is going to take profit of the filtering done in the representations:
-  * Use a Spacefill representation for the residue of protein within 5.0 Å of the aspirin molecule.
+We are now going to use the selection tool to select the pocket and save the selection. We are going to do that in two ways:
+* The first way takes advantage of the filtering done in the representations:
+  * Use a Spacefill representation for the protein residues within 5.0 Å of the aspirin molecule.
   * Set *Select by* to *Component* in the *Selection* menu.
-  * In combination with the <kbd>Shift</kbd> key, left click on all the residue making the pocket. You can rotate and zoom, as well as move backward and forward to move the aspirin molecule away.
-  * Do a right click on your selection and select script, save your selection at the residue level in the script editor. 
+  * In combination with the <kbd>Shift</kbd> key, left click on all the residues making the pocket. You can rotate and zoom, as well as move backward and forward to move the aspirin molecule away.
+  * Right click your selection, choose *Script* and save your selection at the residue level in the script editor. 
   * Rename your selection as pocket_1 in the script editor
 <details>
-<summary>Reveal to see how your system should look like.</summary>
+<summary>Reveal to see how your system should look.</summary>
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/228213807-fdb8e58b-735a-470d-bd1d-9ebdae7365d6.png" width="900">
 </p>
 </details> 
 <details>
 <summary>Another option</summary>
-Instead of manually left clicking on all the residue making the pocket, one could make use of the previous representation to target all the atoms making the pocket:
+Instead of manually left clicking on all the residues making the pocket, one could make use of the previous representation to target all the atoms making the pocket:
 
 ```
 sel1 = residue(protein and within(5.0, resname("AIN")));
@@ -107,7 +107,7 @@ sel1 = residue(protein and within(5.0, resname("AIN")));
 </details>
 
 * Another way to select the pocket is to use the radial grow tool of the selection:
-  * Let's start by hiding the water molecule in our representations and go at the beginning of the trajectory.
+  * Let's start by hiding the water molecules in our representations and go at the beginning of the trajectory.
   * Select the aspirin molecule and then right click on it to open the selection menu and choose Grow.
   * Choose radial and grow by 5Å and then Apply.
   * Remove the aspirin molecule from your selection: <kbd>Shift</kbd> + right click on the aspirin.
@@ -115,7 +115,7 @@ sel1 = residue(protein and within(5.0, resname("AIN")));
   * Call it pocket_2 and store it.
   * Now pocket_2 could be used as a filter for representations or property calculation.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/228216228-f565724a-1554-46e9-9d27-e460da1f9eb8.png" width="900">
 </p>
@@ -123,11 +123,11 @@ sel1 = residue(protein and within(5.0, resname("AIN")));
 
 ## Property calculation
 In this part of the tutorial, we will define some key geometrical parameters to analyze this trajectory.
-* Let's start by evaluating the dihedral `dih1`, dihedral angle by the individual atoms `8`, `17`, `18`, and `20`of the aspirin molecule: 
+* Let's start by evaluating the dihedral `dih1`, dihedral angle between the atoms `8`, `17`, `18`, and `20` of the aspirin molecule: 
   * This can be done directly in the script editor. Note, that if you want to do that by selecting the four atoms in the spatial view, you need first to set *Select by* to *Atom* in the *Selection* menu.
   * Evaluate and display the timeline.
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/228221058-bbd3c58f-3da5-4bfd-90a7-303b09aa8f76.png" width="900">
 </p>
@@ -138,19 +138,19 @@ In this part of the tutorial, we will define some key geometrical parameters to 
 d1 = distance(pocket_1,resname("AIN"));
 ```
 
-* Play with the language with trying the different expressions and use visual feedback to understand the difference between the different expression: 
+* Play with the language by trying different expressions, and use the visual feedback to understand the difference between them: 
 ```
 d2 = distance_pair(pocket_1,resname("AIN"));
 d3 = distance_pair(pocket_1,com(resname("AIN")));
 d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
 ```
 
-* Let's know focus on dih1 and d1 only, we recommend to hide the other series in the Timeline and Distributions (click their legend entries):
+* Let's now focus on `dih1` and `d1` only, we recommend to hide the other series in the Timeline and Distributions (click their legend entries):
   * You can turn on the filtering in the timeline to obtain filtered distribution.
-  * By looking at both dih1 and d1 properties and playing the dynamic with filtering, we can clearly correlate the change in dih1 to the distance to the pocket. When bound to the protein, the aspirin is locked in a conformation and start to rotate freely after leaving the pocket.
+  * By looking at both dih1 and d1 properties and playing the dynamic with filtering, we can clearly correlate the change in dih1 to the distance to the pocket. When bound to the protein, the aspirin is locked in a conformation and starts to rotate freely after leaving the pocket.
 
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/228239018-a6d7853e-ccdc-429c-8c75-9935364dbb46.png" width="900">
 </p>
@@ -165,7 +165,7 @@ LJ = attr("edr/lj_sr_protein_ain");
 Tot = Coul + LJ;
 ```
 <details>
-<summary>Reveal to show how your system should look like</summary>
+<summary>Reveal to show how your system should look</summary>
 <p align="center">
 <img src="
 https://github.com/scanberg/viamd/assets/38646069/d5f94870-1a53-48ac-92d5-01fb72299ba6" width="900">
@@ -175,13 +175,13 @@ https://github.com/scanberg/viamd/assets/38646069/d5f94870-1a53-48ac-92d5-01fb72
 Take some time to explore the trajectory with all the properties plotted and filtering to understand how they are connected.
 
 ## Save your workspace (.via)
-A workspace file (.via) can be saved and will include information regarding your trajectory input file(s) (relative path with respect to via file), the camera position and focus, the different representations used, the content of your VIAMD script editor as well as some rendering information (SSAO,...). This .via file can then be loaded directly in VIAMD (Open Workspace). Alternatively, you can drag and drop a via file in VIAMD for automatic loading. 
+A workspace file (.via) can be saved and will include information regarding your trajectory input file(s) (relative path with respect to via file), the camera position and focus, the different representations used, the content of your VIAMD script editor as well as some rendering information (ambient occlusion, ...). This .via file can then be loaded directly in VIAMD (Open Workspace). Alternatively, you can drag and drop a via file in VIAMD for automatic loading. 
 * Save your workspace.
-* Open it with a text editor and text some time to understand the different part.
+* Open it with a text editor and take some time to understand the different parts.
 * You can modify the .via file in a text editor prior to opening in with VIAMD.  
 
 <details>
-<summary>This is more or less how your workspace file should look like</summary>
+<summary>This is more or less how your workspace file should look</summary>
 <pre>
 [Files]
 MoleculeFile=aspirin-phospholipase.gro
