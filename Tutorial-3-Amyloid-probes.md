@@ -92,6 +92,8 @@ p_ads = ( abs(abs(dih1_ads) - PI/2) + abs(abs(dih2_ads) - PI/2)
 ```
 
 and the same with `_free`. Evaluate and add the two to the Distributions.
+![Top: the four dihedral angles of all the probes. Middle: the central dihedral angles of the adsorbed and of the free probes. Bottom: the planarity of the two groups](img/Tutorial-3-Amyloid-probes/dihedrals-and-planarity.png)
+
 * The peak of the planarity is higher for the adsorbed probes. With the change of the dihedral angles, we conclude that on the fibril the molecules are more linear and also more planar than the free ones.
 
 ## Spatial distribution function
