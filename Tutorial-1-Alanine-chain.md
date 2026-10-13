@@ -52,9 +52,6 @@ end_to_end = distance(1,151);
 
 ![The Timeline with the filter enabled over frames 150 to 300](img/Tutorial-1-Alanine-chain/filter-timeline.png)
 
-* Activate the filter in the distribution and let's focus on the distribution of the `end_to_end` distance. By dragging the filter at the left of the window you can filter for short `end_to_end` distances. In the timeline, matching areas are highlighted in gray the moment they fall within the filtered distribution.
-
-<!-- TODO screenshot: filter dragged in the Distributions window -->
 
 ## Representations 
 By using the menu *Windows* -> *Representations*, you open the representation window where you can create, remove, show, hide, clone and edit different representations for your system: A representation is comprised of a text-based filter using VIAMD [language](Language-reference), which evaluates into an atom visibility mask, a visualization type, and a color scheme.
@@ -70,7 +67,15 @@ resname("ALA")
 
 ## Coloring by an attribute
 
-> **To come.** This section will use a `.tpr` file, which carries the charge of every atom, to color a representation by an attribute. See [File formats](File-formats#gromacs-run-input-tpr) and [Representations](Representations#coloring-by-an-attribute) for how it works.
+A `.tpr` file (a GROMACS run input) carries the charge of every atom, and VIAMD publishes it as the attribute `atom/charge`. You can use it to color a representation, for any structure that comes from a `.tpr` file, here a peptide in a micelle of SDS.
+
+* Open the `.tpr` file (**File > Open File...**). The charge is in the [Attributes](Attributes) window, as `atom/charge`.
+* In the [Representations](Representations) window, set **atom color** to *Attribute*. The **attribute** is `charge`. The color scale is *RdBu*: negative charges are red, positive ones blue.
+* Tick **legend** to see the scale in the view, and untick **auto range** to set the range by hand.
+
+![A representation colored by the charge of the atoms](img/Tutorial-1-Alanine-chain/color-by-charge.png)
+
+See [File formats](File-formats#gromacs-run-input-tpr) and [Representations](Representations#coloring-by-an-attribute).
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/227518757-590d3bfa-ee6b-42eb-b371-25743da1b208.png"  width="150" alt="This is the VIAMD logo" >

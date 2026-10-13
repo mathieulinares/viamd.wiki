@@ -62,3 +62,7 @@ The **atom color** list decides how the atoms of a representation are colored:
 ### Coloring by an attribute
 
 Choose **Attribute**, then pick one in the **attribute** list. The list holds the attributes of the system that have one value per atom, which are stored under `atom/`: for example the charges of a `.tpr` file (`atom/charge`) or the data of a quantum chemistry file. See [File formats](File-formats) and the [Attributes](Attributes) window. The results of the script (`script/...`) are not per-atom values of the system and are not in the list. An attribute with several variants gets an **index** slider. Pick a color scale; its range follows the values of the atoms shown. **auto-update** recomputes the representation at every frame.
+
+![A representation colored by the charge of a .tpr file: the attribute, the RdBu color scale with its legend, the automatic symmetric range and the range of the atoms shown](img/Representations/color-by-charge.png)
+
+The scale has a **legend** option, **auto range** takes the range from the atoms shown, **symmetric** makes it symmetric around zero, and **range** sets it by hand. The line *shown atoms* gives the values of the atoms that are visible, here -0.8 to 1.33 e. In the example the sodium ions are blue (positive charge).

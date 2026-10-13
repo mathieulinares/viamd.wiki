@@ -48,10 +48,6 @@ Add the entry next to the one for the full trajectory to compare them. In the ex
 
 A filtered evaluation is a series of its own: it can be dragged, styled and exported like any other (see [Working with series](Working-with-series)).
 
-### Filtering from the Distributions
-
-You can also filter from the other side. Drag the range at the edge of a distribution plot to keep, for example, only short distances. The frames that match are shaded in the Timeline, so you see when the property was in that range.
-
 ### Other uses of the frame range
 
 * **Structure Export > Frames to Export > Active Frame Range** writes the frames of the filter.

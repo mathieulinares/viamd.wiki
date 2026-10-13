@@ -22,6 +22,8 @@ The line under the settings says whether an energy can be reported.
 * A system loaded from a `.tpr` carries its non-bonded force field (see [File formats](File-formats#gromacs-run-input-tpr)). The energy between groups is then computed from the force field, with the Lennard-Jones and Coulomb terms listed separately, in kJ/mol. The line names the number of particle types, the Lennard-Jones and Coulomb treatment, and the cut-off, so you can check that it is the one of the simulation.
 * Without a force field the window says so and only reports contacts.
 
+![The Contacts window for a peptide with SDS in water, read from a .tpr file: the energy columns and the energy histogram appear](img/Contacts/contacts-energy.png)
+
 ## Result
 
 * A summary line: the number of groups, the number of group pairs in contact, the number of particle pairs in contact, and the time it took. With an energy, a second line gives the total between groups.

@@ -32,7 +32,7 @@ d = distance_min(resname("PFT"), protein);
 
 ![The distance of every probe to the protein along the trajectory](img/Tutorial-3-Amyloid-probes/probe-distances.png)
 
-* In the Distributions, drag the range at the edge of the plot to keep only the distances below 2 Å. The frames where a probe is that close are shaded in the Timeline (see [Filtering](Filtering)).
+* Hover a curve in the Timeline to see which probe it is: the probe is highlighted in the 3D view.
 * To count the adsorbed probes along the trajectory, use `nb = count(residue(resname("PFT") and within(2.0, protein)));`. It is slow, comment it out once you have looked at it.
 
 ### Two groups: adsorbed and free
