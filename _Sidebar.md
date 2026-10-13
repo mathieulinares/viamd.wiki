@@ -31,7 +31,10 @@
 - [Shape space](Shape-space)
 - [Density volume](Density-volume)
 - [Import and export](Import-and-export)
+- [Structure export](Structure-export)
+- [Contacts](Contacts)
 - [Language reference](Language-reference)
+- [Script reference window](Script-reference)
 
 **Learn**
 - [Tutorials](Tutorials)

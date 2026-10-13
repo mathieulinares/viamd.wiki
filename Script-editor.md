@@ -6,16 +6,12 @@ The scripting editor, can be seen as a workspace where the user can write expres
 
 In the example above, d1 is evaluated as the distance between atom 10 and 30. a1 is evaluated as the dihedral angle between atom 1, 2 and 3 of every alanine residue in my system. r is the radial distribution function between C and H in a radius of 10 Å. and v is the spatial distribution function of the hydrogen with respect to the alanine 2 to 8. You can then compute properties by pressing the evaluate button, or <kbd>Shift</kbd> + <kbd>Enter</kbd>. You can comment a line in the script editor with #.
 
-Press <kbd>F1</kbd> with the mouse over a name in the script, or with the text cursor in it, to open the reference for that procedure. The same text is on the [Language reference](Language-reference) page.
+Press <kbd>F1</kbd> with the mouse over a name in the script, or with the text cursor in it, to open the reference for that procedure. The same text is on the [Language reference](Language-reference) page; see [Script reference window](Script-reference) for the window.
 
 ## Script Visualization
-By hovering over expressions in the script editor window, you can get visual feedback of the expression you are trying to evaluate, the following three examples are given:
+By hovering over expressions in the script editor window, you can get visual feedback of the expression you are trying to evaluate, for example:
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/225915255-6a288f51-fac3-4dc7-9fef-9ddfc924399e.png" width="600">
-<img src="https://user-images.githubusercontent.com/38646069/225916006-311f125a-73f3-42f8-b797-c6abebd5b78d.png" width="600">
-<img src="https://user-images.githubusercontent.com/38646069/225915225-aa791fe4-7ad1-433d-aff4-a7b8787ed7c3.png" width="600">
-</p>
+![Hovering over an expression highlights the atoms it uses and shows its value in the 3D view](img/Tutorial-1-Alanine-chain/hover-expression.png)
 
 For more details about the semantic and functions available, please read the [language](Language-reference) page.
 

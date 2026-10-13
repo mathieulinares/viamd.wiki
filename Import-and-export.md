@@ -14,6 +14,9 @@ The density evaluated in the density volume window can also be saved as cube fil
 </p> 
 
 
+## Structure export
+To write atoms and frames as `xyz` or `pdb`, see [Structure export](Structure-export).
+
 ## Importing data from files
 
 See [File formats](File-formats) for what each file adds.

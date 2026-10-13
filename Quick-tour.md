@@ -19,7 +19,7 @@ This page names the parts of the VIAMD window so that the other pages can refer 
 
 **File**, **Visuals** ([Rendering](Rendering)), **Windows**, **Selection** ([Spatial view](Spatial-view#selecting)), **Screenshot**, **Operations** ([Animation](Animation#operations)) and **Settings**.
 
-The **Windows** menu opens: Animation, Representations, Script Editor, Script Reference, Timelines, Distributions, Structure Export, Attributes, Contacts, System, Density Volume, Ramachandran and Shapespace.
+The **Windows** menu opens: Animation, Representations, Script Editor, [Script Reference](Script-reference), Timelines, Distributions, [Structure Export](Structure-export), Attributes, [Contacts](Contacts), System, Density Volume, Ramachandran and Shapespace.
 
 ## A first session in six steps
 
