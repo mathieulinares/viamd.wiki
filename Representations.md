@@ -75,7 +75,7 @@ In a coarse grained system, such as a Martini one, a particle is a bead that sta
 * **Kinds.** The [System window](System-window) names what it knows: *Protein (CG)* for the beads of proteins and *Coarse grained* for the others. A bead that is water is a *Water*.
 * **Filters.** The usual [filters](Filtering#atom-filter) work: `protein` selects the proteins, and `resname("DPPC")` the lipids of the example below.
 * **Types.** Use Spacefill, Licorice or Ball And Stick. **Cartoon** draws nothing for a coarse grained protein: VIAMD cannot map the backbone from the bead names, so there is no backbone to draw.
-* **Colors.** *Type*, *Serial*, the names and indices of the residues and of the instances work. In the example the proteins are colored by *Instance Index*, one color for each of the 9 proteins.
+* **Colors.** *Type* gives each kind of bead its own color. In the example the proteins are colored by *Instance Index*, one color for each of the 9 proteins.
 * **Charge and energy.** A `.tpr` file brings the charge of each bead (the attribute `atom/charge`, see [Coloring by an attribute](#coloring-by-an-attribute)) and its force field. The [Contacts](Contacts) window then reports the energies between groups, and the radii of the beads come from the force field.
 
 ![A Martini membrane of 900 DPPC lipids (grey) with 9 proteins, each of a color](img/Representations/coarse-grained.png)
