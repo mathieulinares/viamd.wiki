@@ -5,7 +5,7 @@ VIAMD does not have restrictions for atom type and can visualize any residue (pr
 To load a PDB, xyz, or xmol file, click on File > Open File... and choose your file.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226299099-edadd57d-3928-4fd5-b399-cab3baf7d795.png"  width="600" alt="" >
+<img src="img/Load-data-and-workspaces/file-menu.png" width="400" alt="The File menu">
 </p>
 
 To load a Gromacs geometry file click on File > Open File... and choose your .gro gromacs file.

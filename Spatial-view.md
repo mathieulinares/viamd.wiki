@@ -23,7 +23,7 @@ Hover the structure to see what is under the cursor. For a residue, the tooltip 
 The coordinate system widget indicates the orientation of the box along the X, Y and Z axes, in red, green and blue. It has three small clickable areas, for XY, XZ and YZ: click one and the view aligns with that plane.
 
 <p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/d9da2b74-a94d-49e0-9b88-4d72717eab12"  width="300" alt="">
+<img src="img/Spatial-view/coordinate-widget.png" width="200" alt="The coordinate system widget">
 </p>
 
 Right click the widget to unlock it, change its size and position, and lock it again.

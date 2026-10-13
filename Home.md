@@ -2,7 +2,9 @@
 
 VIAMD is an interactive analysis tool for molecular dynamics (MD) written in C/C++. VIAMD is developed at the PDC Center for High Performance Computing (KTH, Stockholm). It allows a visual exploration of large-scale spatio-temporal molecular dynamics simulation data. 
 
-![overview_2](https://github.com/scanberg/viamd/assets/38646069/eaafdacf-a67d-4193-9f81-a6ec3c37d6d3)
+<p align="center">
+<img src="img/Quick-tour/overview.png" width="800" alt="The VIAMD main window">
+</p>
 
 After [loading a trajectory](Load-data-and-workspaces#loading-structures), you can navigate through it using the [animation window](Animation). Using the [script editor](Script-editor) and VIAMD [language](Language-reference), one can derive a series of geometrical parameters for a molecule or an ensemble of molecules. These parameters can then be followed in the [Timeline](Timeline) and [Distributions](Distributions) windows.
 

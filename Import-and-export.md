@@ -1,18 +1,17 @@
 # Import and export
 
 ## Property Export
-In the Script Editor, File > Export, you have the possibility to export temporal, and distribution data that you have evaluated in the script editor as xvg or csv format.
+In the Script Editor, **File > Export** opens the Property Export window. It writes what the script has evaluated, or what was loaded from an energy file, to a file.
 
 <p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/4676ef3e-8bc3-44a5-a401-c10894b62b9f" width="600" >
+<img src="img/Import-and-export/property-export.png" width="400" alt="The Property Export window">
 </p>
 
-The density evaluated in the density volume window can also be saved as cube file:
+* **Data Type**: *Temporal* (one value per frame), *Distribution* (the histogram, with a **Num Bins** slider) or *Density Volume*.
+* **Property**: the series to write. It lists what the plots offer for that data type.
+* **File Format**: a table format (such as xvg or csv) for temporal and distribution data, and `.cube` for a density volume.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226318605-0f44ea8d-3206-424e-923a-49d654234bb4.png" width="600" >
-</p> 
-
+Press **Export** and choose the file. The columns are written in the units shown on the plot axes. The density volume is written as a Gaussian Cube file.
 
 ## Structure export
 To write atoms and frames as `xyz` or `pdb`, see [Structure export](Structure-export).

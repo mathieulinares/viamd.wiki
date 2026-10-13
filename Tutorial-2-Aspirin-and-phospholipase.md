@@ -79,7 +79,9 @@ We are now going to use the selection tool to select the pocket and save the sel
   * Rename your selection as pocket_1 in the script editor
 <details>
 <summary>Reveal to see how your system should look.</summary>
-<!-- TODO screenshot: the pocket selected by hand, stored as pocket_1 -->
+<p align="center">
+<img src="img/Tutorial-2-Aspirin-and-phospholipase/pocket-selection.png" width="500" alt="The residues of the pocket selected">
+</p>
 </details> 
 <details>
 <summary>Another option</summary>
@@ -155,98 +157,7 @@ A workspace file (.via) can be saved and will include information regarding your
 * Open it with a text editor and take some time to understand the different parts.
 * You can modify the .via file in a text editor prior to opening in with VIAMD.  
 
-<details>
-<summary>This is more or less how your workspace file should look</summary>
-<pre>
-[Files]
-MoleculeFile=aspirin-phospholipase.gro
-TrajectoryFile=aspirin-phospholipase.xtc
-CoarseGrained=0
-Deperiodize=1
-
-[Animation]
-Frame=91.126
-Fps=6.32
-Interpolation=2
-
-[RenderSettings]
-SsaoEnabled=1
-SsaoIntensity=10
-SsaoRadius=7.146
-SsaoBias=0.26
-DofEnabled=0
-DofFocusScale=1
-
-[Camera]
-Position=1.80133,21.8221,77.5342
-Rotation=0.0953498,-0.465246,0.140921,0.868675
-Distance=54.3429
-
-[Representation]
-Name=rep
-Filter=protein
-Enabled=1
-Type=3
-ColorMapping=8
-StaticColor=1,1,1,1
-Radius=1
-Tension=0.5
-Width=1
-Thickness=1
-
-[Representation]
-Name=rep
-Filter=resname("AIN")
-Enabled=1
-Type=0
-ColorMapping=1
-StaticColor=1,1,1,1
-Radius=0.667
-Tension=0.5
-Width=1
-Thickness=1
-
-[Representation]
-Name=rep
-Filter=protein and residue(within(5.0,resname("AIN")))
-Enabled=1
-Type=1
-ColorMapping=4
-StaticColor=1,1,1,1
-Radius=0.652
-Tension=0.5
-Width=1
-Thickness=1
-
-[Representation]
-Name=rep
-Filter=resname("SOL") and residue(within(4.0,resname("AIN")))
-Enabled=1
-Type=1
-ColorMapping=1
-StaticColor=1,1,1,1
-Radius=1
-Tension=0.5
-Width=1
-Thickness=1
-
-[Script]
-Text="""pocket_1 = residue({5,9,18,21:23,27:31,44,47:48,63,100});
-dih1 = dihedral(8, 17, 18, 20) in resname("AIN");
-d1 = distance(pocket_1,resname("AIN"));
-d2 = distance_pair(pocket_1,resname("AIN"));
-d3 = distance_pair(pocket_1,com(resname("AIN")));
-d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
-Coul = attr("edr/coul_sr_protein_ain");
-LJ = attr("edr/lj_sr_protein_ain");
-Tot = Coul + LJ;
-"""
-
-[Selection]
-Label=pocket_2
-Mask=###JwMAAAABAAIAgAAC8P8fIAgBwH8gBIAAB/j//wAA4P//YBcgDCAAAAeAGYAAAP5AM+AFEkAAAvD/P0AG4BwAAcD/4AFu4AUAAsD//0Ce4BcABAAAAAAA###
-</pre>
-</details>
+The workspace of this tutorial, with the whole script, is [tutorial-2.via](examples/tutorial-2.via). Put it next to `aspirin-phospholipase.gro`, `aspirin-phospholipase.xtc` and `aspirin-phospholipase.edr` and open it. See [Example workspaces](Example-workspaces).
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/227518757-590d3bfa-ee6b-42eb-b371-25743da1b208.png"  width="150" alt="This is the VIAMD logo" >

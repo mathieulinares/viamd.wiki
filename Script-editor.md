@@ -24,7 +24,7 @@ In the spatial view, you can [select atom(s)](Selection) by using a left click o
 
 VIAMD is going to propose you several ways to calculate your property or store your selection as can be seen in the example below.
 <p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226841979-7b7b1dad-2bc7-4de4-bcea-16901b84e8ee.png" width="600">
+<img src="img/Script-editor/script-suggestions.png" width="600" alt="Script suggestions in the context menu">
 </p>
 Note that if the three following lines will output the same results ([dynamic] float[1] rad)
 
