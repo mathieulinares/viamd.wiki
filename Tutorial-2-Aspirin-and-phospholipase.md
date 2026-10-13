@@ -16,9 +16,7 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
   * One for the aspirin (residue name: AIN) with Spacefill type and Type coloring.
 <details>
  <summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/228208460-456d2af3-9590-4cc8-b120-4b9f72594328.png" width="900">
-</p>
+![Cartoon protein and spacefill aspirin](img/Tutorial-2-Aspirin-and-phospholipase/representations-1.png)
 </details>
 
 
@@ -35,9 +33,7 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 
 <details>
  <summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/228209304-ae862438-8f00-45ec-a16b-2cf071581530.png" width="900">
-</p>
+![The pocket and the water around the aspirin](img/Tutorial-2-Aspirin-and-phospholipase/representations-2.png)
 </details>
 
 * Play the dynamic without ticking the two auto-update checkboxes and observe what is happening. 
@@ -47,18 +43,14 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 
 <details>
  <summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/228209764-d32cbc22-f07c-41c5-938e-1db0eb1a1157.png" width="900">
-</p>
+![Pocket and water selected by whole residues](img/Tutorial-2-Aspirin-and-phospholipase/representations-residue.png)
 </details>
 
 
 ## Visual
 Take some time to look at the *Visuals* menu, where one can tune several parameters to improve the look of the visualization. See [Rendering](Rendering).
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226549498-69c7555c-dbe0-404e-ae1e-d3a5590e3460.png" width="400">
-</p>
+![The Visuals menu](img/Rendering/visuals-menu.png)
 
 * You can choose the camera *Mode* between Orthographic and Perspective and change the field of view for the latter, you can also change the background color and its intensity.
 * *Temporal Anti-Aliasing* reuses the previous frames to smooth the image. It comes with an optional *Motion Blur* and *Sharpen*.
@@ -69,20 +61,14 @@ Take some time to look at the *Visuals* menu, where one can tune several paramet
 
 <details>
 <summary>Reveal to see if you did a better job than the author of this tutorial to create a beautiful visualization</summary>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/228210760-f4b21dc3-7bbf-45df-b6c1-945931dfba1e.png" width="900">
-</p>
+<!-- TODO screenshot: the polished look (ambient occlusion, depth of field, tonemapping) -->
 </details>
 
 ## Selection 
 In this part of the tutorial we will use the selection tools to define the binding pocket of the aspirin molecule. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, <kbd>Shift</kbd> + right click. With a right click on the selected region and choosing the Selection menu, you can invert, query or grow your selection.
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/225879783-8cac2e16-d84a-42cc-b819-abd46856af2b.png" width="200">
-</p>
+![The Selection menu](img/Spatial-view/selection-menu.png)
 In the selection menu, you can choose your level of granularity (Atom, Component or Instance) and grow following covalent bond or radially. The selection is going to be applied only to active representations. Finally your selection can be stored and used later in the script editor or in the representation window. Alternatively a right click on your selection in the spatial view, followed by a click on script, will allow you to save your selection in the script editor.
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/226302917-8121a6cf-f48d-478a-b47a-96916526bd4e.png" width="400">
-</p>
+![The context menu of a selection](img/Spatial-view/context-menu.png)
 
 We are now going to use the selection tool to select the pocket and save the selection. We are going to do that in two ways:
 * The first way takes advantage of the filtering done in the representations:
@@ -93,9 +79,7 @@ We are now going to use the selection tool to select the pocket and save the sel
   * Rename your selection as pocket_1 in the script editor
 <details>
 <summary>Reveal to see how your system should look.</summary>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/228213807-fdb8e58b-735a-470d-bd1d-9ebdae7365d6.png" width="900">
-</p>
+<!-- TODO screenshot: the pocket selected by hand, stored as pocket_1 -->
 </details> 
 <details>
 <summary>Another option</summary>
@@ -116,9 +100,7 @@ sel1 = residue(protein and within(5.0, resname("AIN")));
   * Now pocket_2 could be used as a filter for representations or property calculation.
 <details>
 <summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/228216228-f565724a-1554-46e9-9d27-e460da1f9eb8.png" width="900">
-</p>
+<!-- TODO screenshot: the pocket selected with the radial grow tool, stored as pocket_2 -->
 </details>
 
 ## Property calculation
@@ -128,9 +110,7 @@ In this part of the tutorial, we will define some key geometrical parameters to 
   * Evaluate and display the timeline.
 <details>
 <summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/228221058-bbd3c58f-3da5-4bfd-90a7-303b09aa8f76.png" width="900">
-</p>
+![The dihedral in the Timeline and the Distributions](img/Tutorial-2-Aspirin-and-phospholipase/dihedral.png)
 </details>
 
 * Let's now focus on calculating the distance between the pocket and the aspirin molecule. A simple way to do that is to use the distance function:
@@ -151,9 +131,7 @@ d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
 
 <details>
 <summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/38646069/228239018-a6d7853e-ccdc-429c-8c75-9935364dbb46.png" width="900">
-</p>
+![The dihedral dih1 and the distance d1 to the pocket](img/Tutorial-2-Aspirin-and-phospholipase/dihedral-and-distance.png)
 </details>
 
 ## Import parameters
