@@ -111,12 +111,7 @@ and the same with `_free`. Evaluate and add the two to the Distributions.
 ## Shape space 
 * Write a shape space property for the adsorbed group in the script, `s_ads = shapespace(ads);`, and evaluate. You can also select the molecules in the 3D view and use the **Create Property** row of the [Shape space](Shape-space) window.
 * Add `s_ads` to the window from its **Properties** menu. You can see the shape space distribution for the 12 molecules in the group. Hover a legend entry to highlight its molecule in the 3D view, and click it to hide or show that molecule. Identify the five molecules that have the narrowest distribution, with a cluster of points close to linear. Using those tools, build a subgroup for those five molecules and call it `super_ads`.
-<details>
-<summary>Reveal to show how your system should look</summary>
-<p align="center">
-<img src="https://github.com/scanberg/viamd/assets/38646069/6369c34d-9c30-4a8e-8d69-0173cd2192c2" width="900">
-</p>
-</details> 
+![The shape space of the adsorbed probes](img/Tutorial-3-Amyloid-probes/shape-space.png) 
 * Calculate the dihedral angle and group the central dihedral angles for this super_ads subgroup. Calculate also the planarity parameter for this subgroup. Evaluate and look at the distribution in comparison with the ads group on free group. See how those molecules are only in trans conformation and are more planar than the one in the two other groups.
 <details>
 <summary>Reveal to show how your system should look</summary>
