@@ -39,7 +39,7 @@ In the animation windows, you can start and pause the animation of your trajecto
 ```
 end_to_end = distance(1,151);
 ```
-* Another way is by [selecting atom(s)](Spatial-view#selecting) in the spatial view by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, hold <kbd>Shift</kbd> while right clicking. A right click on the selection opens the context menu. Open the context menu and select *Script*:
+* Another way is by [selecting atom(s)](Selection) in the spatial view by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, hold <kbd>Shift</kbd> while right clicking. A right click on the selection opens the context menu. Open the context menu and select *Script*:
   * when two atoms are selected, VIAMD is going to propose you to calculate a distance or save a selection
   * when three atoms are selected, VIAMD is going to propose you to calculate an angle or save a selection
   * when four atoms are selected, VIAMD is going to propose you to calculate a dihedral angle or save a selection

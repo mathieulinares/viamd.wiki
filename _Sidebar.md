@@ -11,6 +11,7 @@
 
 **Visualize**
 - [Spatial view](Spatial-view)
+- [Selection](Selection)
 - [Representations](Representations)
 - [Animation](Animation)
 - [Rendering](Rendering)

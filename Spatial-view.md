@@ -30,24 +30,7 @@ Right click the widget to unlock it, change its size and position, and lock it a
 
 ## Selecting
 
-| Action | Input |
-|---|---|
-| Select | <kbd>Shift</kbd> + left click, or <kbd>Shift</kbd> + left drag for a region |
-| Unselect | <kbd>Shift</kbd> + right click |
-
-What a click selects is set in the **Selection** menu of the menu bar, with **Select by**: *Atom*, *Component* (for example a residue) or *Instance* (for example a chain). The same menu has:
-
-- **Invert** the selection;
-- **Query**: select the atoms that an expression in the VIAMD language gives, for example `resname("ALA") and within(5, resname("AIN"))`. The window shows a preview while you type;
-- **Grow**: add atoms around the selection, following the covalent bonds or radially (*Covalent Bond* or *Radial*, with a distance);
-- **Clear** the selection;
-- **Stored Selections**: a selection can be stored with a name and used later in the [script](Script-editor) or in a representation filter.
-
-![The Selection Query window: the atoms the query gives are highlighted in the 3D view](img/Spatial-view/selection-query.png)
-
-![The Selection Grow window in radial mode: the atoms that would be added are highlighted](img/Spatial-view/selection-grow.png)
-
-The selection is applied to the representations that are active.
+<kbd>Shift</kbd> + left click selects, <kbd>Shift</kbd> + right click unselects. What a click selects (atom, component or instance), the query, grow and stored selections are described on the [Selection](Selection) page.
 
 ## The context menu
 

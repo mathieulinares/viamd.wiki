@@ -25,7 +25,7 @@ A filter that depends on the frame, such as `within`, gives a different set at e
 Where an atom filter is used:
 
 * a **representation** shows the atoms of its filter;
-* **Selection > Query** selects the atoms of the expression and previews them while you type (see [Spatial view](Spatial-view#selecting));
+* **Selection > Query** selects the atoms of the expression and previews them while you type (see [Spatial view](Selection));
 * **Structure Export > Query** writes them to a file;
 * a script identifier or a stored selection gives a name to a set, to reuse in any of the above.
 

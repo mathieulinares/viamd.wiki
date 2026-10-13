@@ -17,7 +17,7 @@ This page names the parts of the VIAMD window so that the other pages can refer 
 
 ## The menu bar
 
-**File**, **Visuals** ([Rendering](Rendering)), **Windows**, **Selection** ([Spatial view](Spatial-view#selecting)), **Screenshot**, **Operations** ([Animation](Animation#operations)) and **Settings**.
+**File**, **Visuals** ([Rendering](Rendering)), **Windows**, **Selection** ([Selection page](Selection)), **Screenshot**, **Operations** ([Animation](Animation#operations)) and **Settings**.
 
 The **Windows** menu opens: Animation, Representations, Script Editor, [Script Reference](Script-reference), Timelines, Distributions, [Structure Export](Structure-export), Attributes, [Contacts](Contacts), System, Density Volume, Ramachandran and Shapespace.
 
