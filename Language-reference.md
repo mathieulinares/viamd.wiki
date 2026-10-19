@@ -1,6 +1,6 @@
 # Language reference
 
-> This page is copied from the mdlib script reference (`docs/script_reference.md`), the same text as the in-application help. It follows the current mdlib `master`, so it can describe procedures that are newer than your VIAMD build.
+> This page is copied from the mdlib script reference (`docs/script_reference.md`), the same text as the in-application help. This copy matches the mdlib version used by VIAMD upstream `master` at `38a891d5` (19 October 2026); an older binary can have an older reference.
 
 
 The mdlib scripting language is a small, declarative language for describing **what to measure** in a molecular
@@ -197,7 +197,7 @@ n = count(sel=protein(), unit="residue");
 | `distribution` | A 1024-bin histogram (for example `rdf`, `density_x`), with a weight per bin; see [Distributions](#distributions). `distribution[n]` is *n* of them, e.g. `rdf(...) in residue(1:3)`. |
 | `volume` | `float[128][128][128]` grid (for example `sdf`). |
 | `contact` | The group pairs in contact in a frame, from [`contacts`](#contacts); read with [`count`](#count) and [`degree`](#degree). |
-| `plane` | The plane fitted to a group of atoms, from [`planes`](#planes): its centroid, oriented normal, radius and how far the atoms are from it; read with [`centroid`](#centroid), [`normal`](#normal), [`radius`](#radius), [`deviation`](#deviation) and [`angle`](#angle). `plane[n]` is *n* of them. |
+| `plane` | The plane fitted to a group of atoms or to positions, from [`plane`](#plane): its centroid, oriented normal, radius and how far the atoms are from it; read with [`centroid`](#centroid), [`normal`](#normal), [`radius`](#radius), [`deviation`](#deviation) and [`angle`](#angle). `plane[n]` is *n* of them. |
 | `pucker` | How a ring of 5 to 7 atoms is puckered, from [`pucker`](#pucker): its Cremer-Pople coordinates and the name of its conformation; read with [`amplitude`](#amplitude), [`phase`](#phase), [`theta`](#theta) and [`pseudorotation`](#pseudorotation). |
 
 Units propagate through arithmetic: `distance(1,2) - distance(1,3)` is in Å, `distance(1,2) * distance(1,3)` in Å²,
@@ -230,6 +230,10 @@ centre of mass of all three residues together and `distance(residue(1:3), vec3(0
 one value per residue, use a [context](#contexts-in-and-out): `distance(1, vec3(0,0,0)) in residue(1:3)`, or use a
 procedure that keeps the elements apart such as `distance_pair(residue(1:3), vec3(0,0,0))` (three values) or
 `coord_x(residue(1:3))` (three values: the x coordinate of each residue's centre of mass).
+
+Procedures that describe a structure rather than reduce it to a point, [`plane`](#plane), [`rmsd`](#rmsd) and
+[`pucker`](#pucker), keep the bitfields of an array apart and give one result per bitfield. Take their
+[`union`](#union) for one result over all of them: `plane(union(residue(1:3)))`.
 
 `distance_min` and `distance_max` follow a rule of their own: they measure atoms, not centres of mass, and give one
 value per element of their first argument (`distance_min(residue(1:3), residue(5))` is three values), while their
@@ -301,16 +305,16 @@ pools: `(a + b)` or `(a - b)` per frame, then summed over the frames, is not `a 
 
 | Category | Procedures |
 |---|---|
-| [Selectors: atoms](#selectors-atom-level) | [`all`](#all), [`atom`](#atom), [`element`](#element), [`name`](#name) (`label`, `type`), [`backbone`](#backbone), [`side`](#side) (`sidechain`), [`ion`](#ion), [`nucleoside`](#nucleoside), [`nucleobase`](#nucleobase), [`ring`](#ring) |
-| [Selectors: residues](#selectors-residue-level) | [`protein`](#protein), [`nucleic`](#nucleic) (`nucleotide`), [`water`](#water), [`qm`](#qm), [`environment`](#environment), [`resname`](#resname) (`residue`, `component`), [`resid`](#resid), [`residue`](#residue), [`component`](#component) |
+| [Selectors: atoms](#selectors-atom-level) | [`all`](#all), [`atom`](#atom), [`element`](#element), [`name`](#name) (`label`, `type`), [`backbone`](#backbone), [`side`](#side) (`sidechain`), [`ion`](#ion), [`nucleoside`](#nucleoside), [`nucleobase`](#nucleobase), [`head`](#head), [`tail`](#tail), [`ring`](#ring) |
+| [Selectors: residues](#selectors-residue-level) | [`protein`](#protein), [`nucleic`](#nucleic) (`nucleotide`), [`water`](#water), [`lipid`](#lipid), [`qm`](#qm), [`environment`](#environment), [`resname`](#resname) (`residue`, `component`), [`resid`](#resid), [`residue`](#residue), [`component`](#component) |
 | [Selectors: instances](#selectors-instance-level) | [`instance`](#instance), [`chain`](#chain), [`chain_id`](#chain_id), [`auth_id`](#auth_id) |
 | [Selectors: structure matching](#selectors-structure-matching) | [`smiles`](#smiles), [`match`](#match) |
 | [Selectors: spatial](#selectors-spatial) | [`within`](#within), [`within_x`](#within_x), [`within_y`](#within_y), [`within_z`](#within_z), [`within_xyz`](#within_xyz) |
 | [Properties](#properties) | [`distance`](#distance), [`distance_min`](#distance_min), [`distance_max`](#distance_max), [`distance_pair`](#distance_pair), [`angle`](#angle), [`dihedral`](#dihedral), [`rmsd`](#rmsd), [`rdf`](#rdf), [`density_x`](#density_x) / [`density_y`](#density_y) / [`density_z`](#density_z), [`density`](#density), [`pool`](#pool), [`sdf`](#sdf), [`count`](#count), [`contact_count`](#contact_count), [`contacts`](#contacts), [`degree`](#degree), [`porosity`](#porosity) |
-| [Geometry](#geometry) | [`com`](#com), [`plane`](#plane), [`planes`](#planes), [`centroid`](#centroid), [`normal`](#normal), [`radius`](#radius), [`deviation`](#deviation), [`pucker`](#pucker), [`amplitude`](#amplitude), [`phase`](#phase), [`theta`](#theta), [`pseudorotation`](#pseudorotation), [`shape_weights`](#shape_weights), [`coord`](#coord), [`coord_x`](#coord_x) / [`coord_y`](#coord_y) / [`coord_z`](#coord_z), [`coord_xy`](#coord_xy) / [`coord_xz`](#coord_xz) / [`coord_yz`](#coord_yz) |
+| [Geometry](#geometry) | [`com`](#com), [`plane`](#plane), [`centroid`](#centroid), [`normal`](#normal), [`radius`](#radius), [`deviation`](#deviation), [`pucker`](#pucker), [`amplitude`](#amplitude), [`phase`](#phase), [`theta`](#theta), [`pseudorotation`](#pseudorotation), [`shape_weights`](#shape_weights), [`coord`](#coord), [`coord_x`](#coord_x) / [`coord_y`](#coord_y) / [`coord_z`](#coord_z), [`coord_xy`](#coord_xy) / [`coord_xz`](#coord_xz) / [`coord_yz`](#coord_yz) |
 | [Math](#math) | [`sqrt`](#sqrt), [`cbrt`](#cbrt), [`abs`](#abs), [`floor`](#floor), [`ceil`](#ceil), [`sin`](#sin), [`cos`](#cos), [`asin`](#asin), [`acos`](#acos), [`atan`](#atan), [`atan2`](#atan2), [`log`](#log), [`log2`](#log2), [`log10`](#log10), [`exp`](#exp), [`exp2`](#exp2), [`pow`](#pow), [`min`](#min), [`max`](#max) |
 | [Linear algebra](#linear-algebra-and-constructors) | [`vec2`](#vec2), [`vec3`](#vec3), [`vec4`](#vec4), [`dot`](#dot), [`cross`](#cross), [`length`](#length), [`normalize`](#normalize), [`mul`](#mul) |
-| [Combining](#combining-and-reshaping) | [`join`](#join) (`flatten`), [`split`](#split), [`chunks`](#chunks), [`transpose`](#transpose), and the operators `and` `or` `xor` `not` on selections |
+| [Combining](#combining-and-reshaping) | [`union`](#union), [`flatten`](#flatten), [`split`](#split), [`chunks`](#chunks), [`transpose`](#transpose), and the operators `and` `or` `xor` `not` on selections |
 | [External data](#data-from-outside-the-structure) | [`attr`](#attr) |
 
 ---
@@ -486,15 +490,55 @@ Atoms flagged as part of the nucleobase of nucleic-acid residues.
 bases = nucleobase();
 ```
 
+### head
+
+<!-- proc name=head category=selector.atom -->
+
+```text
+head() -> bitfield
+```
+
+The atoms of the heads of the lipids: all of a lipid but its tails (see [`tail`](#tail)), hydrogens included. For a
+phospholipid the head group, the phosphate, the glycerol and the ester or ether linkages; for a sterol its hydroxyl;
+for a bolalipid both of its heads; for a Martini lipid the beads of its head and linker (NC3, PO4, GL1, GL2, ROH, ...).
+`head() or tail()` is every lipid whose heads and tails are known: a lipid by name in a system without bonds has none.
+
+```mdscript
+heads = head();
+p_z = coord_z(head() and element("P"));
+```
+
+### tail
+
+<!-- proc name=tail category=selector.atom -->
+
+```text
+tail() -> bitfield[]
+```
+
+One selection per tail of the lipids, with its branches and hydrogens: each acyl, alkyl or sphingoid chain, and the ring
+skeleton of a sterol with its side chain. A tail is a part of the lipid made of carbon bonded to carbon and hydrogen only
+which hangs off the rest of it (found from the bonds, whatever the atoms are named), or for a Martini lipid the beads of
+a tail (C1A, D2A, ..., R1, ...). The chains of a bolalipid span its two heads. The tails come in the order of the lipids
+and, within a lipid, of their atoms. Within a context only the tails fully within it count, as for [`ring`](#ring).
+Visualized as the line of each tail from its head to its tip.
+
+```mdscript
+tails = tail();
+tail_z = coord_z(tail());                   # the z of the centre of each tail
+n_tail_atoms = count(tail() and element("C"));
+```
+
 ### ring
 
 <!-- proc name=ring category=selector.atom -->
 
 ```text
 ring(pattern: string[], kind: string[], size: irange) -> bitfield[]
+ring(index: irange[], kind: string[], size: irange)   -> bitfield[]      # by position
 ```
 
-**Parameters:** `pattern` (optional), `kind` and `size` (optional, given by name).
+**Parameters:** `pattern` or `index` (optional), `kind` and `size` (optional, given by name).
 
 One selection per ring of the molecular graph (rings of 3 to 7 atoms, see below), useful to measure something per
 ring. Inside a context only rings that lie completely within the context are returned. Each parameter narrows the
@@ -509,6 +553,11 @@ rings down, and a ring has to pass all of those given; a list given to one of th
 - `kind`: `"aromatic"` (every bond of the ring aromatic), `"aliphatic"` (not aromatic), `"hetero"` (an atom other than
   C), `"heteroaromatic"` (both), `"sugar"` (the ring of a furanose or pyranose).
 - `size`: the number of atoms, an int or a range.
+- `index`: rings by their **1-based position** among the rings the other parameters let through, in the order of
+  the system, as [`residue(1:5)`](#residue) counts residues: `ring(3)` is the third ring of the system, which is the
+  index the circle of an aromatic ring shows when hovered. Inside a context the positions count the rings within
+  it: `ring(1) in residue(:)` is the first ring of every residue that has one. A position past the last ring is a
+  compile error without a context, and selects nothing within one; `ring(:)` is every ring.
 
 The rings are the smallest ones, without those made of smaller rings: naphthalene has two rings and not the ten
 membered one around both, norbornane two five membered rings and not the six membered one around them. Larger cycles
@@ -521,13 +570,15 @@ aromatic = ring(kind="aromatic");
 pyridines = ring("c1ccncc1");
 azoles = ring({"c[nH]c", "cnc"}, size=5);
 sugars = ring(kind="sugar") in residue(1:20);
+third = ring(3);                                        # the third ring of the system
+first_aromatic = ring(1, kind="aromatic") in residue(:); # the first aromatic ring of each residue that has one
 ```
 
 ### Selectors: residue level
 
 These return a `bitfield[]` with one selection per matching residue. Use them as the right-hand side of `in`, or
-pass them where a bitfield is accepted (an array of bitfields is then flattened into one selection; [`rmsd`](#rmsd)
-is the exception and gives one value per selection).
+pass them where a bitfield is accepted (an array of bitfields is then merged into one selection; [`rmsd`](#rmsd),
+[`plane`](#plane) and [`pucker`](#pucker) are the exceptions and give one value per selection).
 
 ### protein
 
@@ -541,7 +592,7 @@ Every amino acid residue: those whose backbone was found and verified by its bon
 like an amino acid (missing atoms, a coarse grained model).
 
 ```mdscript
-n_protein_atoms = count(protein());                 # the residues are flattened into one selection
+n_protein_atoms = count(protein());                 # the residues are merged into one selection
 d = distance(1, 2) in protein();                    # one value per protein residue
 ```
 
@@ -577,6 +628,27 @@ Every water molecule.
 ```mdscript
 solvent = water();
 n_waters = count(water(), "residue");
+```
+
+### lipid
+
+<!-- proc name=lipid category=selector.residue -->
+
+```text
+lipid() -> bitfield[]
+```
+
+Every lipid, sterols included: the lipids of the Martini lipidomes, coarse grained or atomistic by the same names
+(POPC, DPPC, CHOL, ...), the cholesterol of CHARMM (CHL1), and the molecules which are lipids by their structure
+whatever they are named: a polar head with a hydrocarbon chain of at least 8 carbons (a fatty acid, a phospholipid
+whose residue is named DPP in a PDB file), or a sterol. One selection per lipid MOLECULE, as for
+[`instance`](#instance): a lipid split into several residues (head and tails, as the AMBER lipids are) is one selection
+of all of them. Within a context, the lipids with an atom in it, whole. See [`head`](#head) and [`tail`](#tail) for its
+parts.
+
+```mdscript
+membrane = lipid();
+n_lipids = count(lipid(), "structure");               # lipid molecules
 ```
 
 ### qm
@@ -663,13 +735,18 @@ residue(sel: bitfield[])     -> bitfield[]      # grow to whole residues
 ```
 
 - `residue("ALA")` — select residues by name.
-- `residue(1:5)` — select residues by their **1-based position** in the system, `residue(:)` selects all.
+- `residue(1:5)` — select residues by their **1-based position** in the system, `residue(:)` selects all. Inside a
+  context the positions count the residues with an atom in the context, each cut to it: `residue(2) in chain(1)` is
+  the second residue of the chain. A position past the last is a compile error without a context, and selects nothing
+  within one (a chain need not have a tenth residue). [`instance`](#instance), [`chain`](#chain) and
+  [`ring`](#ring) count their positions the same way.
 - `residue(sel)` — every residue that the selection touches, expanded to its whole residue.
 
 ```mdscript
 first = residue(1);
 first_five = residue(1:5);
 all_res = residue(:);
+second_of_chain = residue(2) in chain(1);
 ca_residues = residue(name("CA"));           # whole residues that contain a CA atom
 near = residue(within(4.0, residue(1)));     # whole residues within 4 Å of residue 1
 ```
@@ -708,7 +785,8 @@ instance(id: string[])     -> bitfield[]
 instance(index: irange[])  -> bitfield[]
 ```
 
-Select instances by identifier or 1-based position.
+Select instances by identifier or 1-based position, counted as [`residue`](#residue) counts its positions (inside a
+context among the instances with an atom in it).
 
 ```mdscript
 first_instance = instance(1);
@@ -725,8 +803,8 @@ chain(index: irange[])  -> bitfield[]
 chain(sel: bitfield[])  -> bitfield[]      # grow to whole chains
 ```
 
-Select chains by identifier (`"A"`), by 1-based position (`chain(1:2)`), or expand a selection to every chain it
-touches.
+Select chains by identifier (`"A"`), by 1-based position (`chain(1:2)`, counted as [`residue`](#residue) counts its
+positions), or expand a selection to every chain it touches.
 
 ```mdscript
 chain_a = chain("A");
@@ -1052,7 +1130,7 @@ angle(a: position[], b: position[], c: position[]) -> float [rad]
 angle(a: plane[], b: plane[]) -> float[] [rad]
 ```
 
-**Parameters:** `a`, `b`, `c` (three positions), or `a`, `b` (two sets of [`planes`](#planes)).
+**Parameters:** `a`, `b`, `c` (three positions), or `a`, `b` (two sets of planes, from [`plane`](#plane)).
 
 The angle at `b` between the directions to `a` and `c`, in `[0, π]`. Of two planes, the angle between them, in
 `[0, π/2]`: one value per pair, a single plane against each of the other.
@@ -1091,11 +1169,11 @@ rmsd(sel: bitfield[]) -> float[] [Å]
 The mass-weighted root-mean-square deviation of the selected atoms from the system's reference structure (the first
 frame), after removing translation and finding the optimal rotation. Each bitfield of the argument is a structure of
 its own, fitted and reported separately: the result has one value per bitfield. Unlike most procedures, which merge
-an array of selections into one, `rmsd` keeps them apart; use [`flatten`](#flatten) to fit them together as one
+an array of selections into one, `rmsd` keeps them apart; use [`union`](#union) to fit them together as one
 structure. A single selection (`backbone()`, `within(...)`, a combination with `and`/`or`) gives a single value.
 
 The selection may change from frame to frame, and an empty one gives 0. If the *number* of selections changes from
-frame to frame (`residue(within(...))`) the result is not published as a property; `flatten` it. Inside a context
+frame to frame (`residue(within(...))`) the result is not published as a property; take its `union`. Inside a context
 only the atoms of the context are used. Periodic boundaries are handled as long as a structure spans less than half
 the cell.
 
@@ -1103,7 +1181,7 @@ the cell.
 backbone_rmsd = rmsd(backbone());               # one value
 chain_rmsd = rmsd(chain(:));                    # one value per chain, each fitted on its own
 residue_rmsd = rmsd(protein());                 # one value per protein residue
-protein_rmsd = rmsd(flatten(protein()));        # the whole protein as one structure
+protein_rmsd = rmsd(union(protein()));          # the whole protein as one structure
 ligand_rmsd = rmsd(resname("LIG"));             # one value per LIG residue
 ```
 
@@ -1357,8 +1435,8 @@ void_fraction = porosity(all());
 ## Geometry
 
 Procedures that turn atoms into points, vectors and planes. Their results are values you feed into other
-procedures (`com` into `distance`, `plane` into `dot`) rather than properties to plot; those that result in a plain
-`float`, `float[3]` or `float[4]` are published as properties when they change over the trajectory.
+procedures (`com` into `distance`, `plane` into `angle`) rather than properties to plot; those that result in a plain
+`float` or `float[3]` are published as properties when they change over the trajectory.
 
 ### com
 
@@ -1382,29 +1460,19 @@ centre_of_selection = com(within(4.0, atom(1)));
 <!-- proc name=plane category=geometry -->
 
 ```text
-plane(a: position[]) -> float[4]
+plane(groups: bitfield[]) -> plane[]
+plane(points: position[]) -> plane
 ```
 
-The best-fit plane through at least three positions, returned as `(nx, ny, nz, d)` where `n` is the unit normal (the
-direction of least variance) and `d = n · c` with `c` the centre of the points, so points on the plane satisfy
-`n · x = d`.
+The least squares plane of a group of atoms, not weighted by mass: one plane per bitfield of `groups`, or one through
+`points` (atom indices, or `float[3]` positions such as [`coord`](#coord) gives). Each needs at least three atoms
+or positions. A plane record holds what [`centroid`](#centroid), [`normal`](#normal),
+[`radius`](#radius), [`deviation`](#deviation) and [`angle`](#angle) read of it, and hovering it shows them.
 
-```mdscript
-p = plane(resname("PFT"));                          # one plane through all PFT atoms
-planes = plane(1:4) in resname("PFT");              # one plane per residue
-```
-
-### planes
-
-<!-- proc name=planes category=geometry -->
-
-```text
-planes(groups: bitfield[]) -> plane[]
-```
-
-One plane per group: the least squares plane of the group's atoms (at least three), not weighted by mass. A plane
-record holds what [`centroid`](#centroid), [`normal`](#normal), [`radius`](#radius), [`deviation`](#deviation) and
-[`angle`](#angle) read of it, and hovering it shows them. The groups cannot depend on the frame.
+Like [`rmsd`](#rmsd), `plane` keeps the groups apart: `plane(residue(1:10))` is ten planes. For one plane through all
+of their atoms take their [`union`](#union) first, `plane(union(residue(1:10)))`; for one through their centres pass
+the centres, `plane(coord(residue(1:10)))`. The groups cannot depend on the frame; positions can
+(`plane(coord(within(...)))`).
 
 The normal is oriented, so that it keeps to the atoms from frame to frame and a time series of it does not flip:
 
@@ -1412,14 +1480,16 @@ The normal is oriented, so that it keeps to the atoms from frame to frame and a 
   anticlockwise, in its order. A sugar ring goes from the ring O to the anomeric C.
 - Any other group: by two of its atoms chosen in the reference structure, the one farthest from the centroid and the
   one which spans the largest area with it.
-
-Not [`plane`](#plane), which fits one plane through all of the positions it is given (an array of selections being
-their centres).
+- Positions: on the side from which they go around anticlockwise in the order given, so give them in order around
+  the plane (`plane({1, 2, 5, 4})`).
 
 ```mdscript
-p = planes(ring(kind="aromatic"));             # one per aromatic ring
-tilt = angle(planes(ring("c1ccccc1") in resid(10)), planes(ring("c1ccccc1") in resid(20)));
-flat = deviation(planes(residue(1:10)));       # how far each residue is from flat, in Å
+p = plane(ring(kind="aromatic"));                  # one per aromatic ring
+tilt = angle(plane(ring("c1ccccc1") in resid(10)), plane(ring("c1ccccc1") in resid(20)));
+flat = deviation(plane(residue(1:10)));            # how far each residue is from flat, in Å
+whole = plane(union(resname("PFT")));              # one plane through all PFT atoms
+per_res = plane(1:4) in resname("PFT");            # atoms 1 to 4 of each PFT residue, in that order
+sheet = plane(coord(residue(1:10)));               # one plane through the centres of the residues
 ```
 
 ### centroid
@@ -1441,7 +1511,7 @@ measures from it.
 normal(p: plane[]) -> float[3][]
 ```
 
-The unit normal of each plane, oriented as [`planes`](#planes) describes.
+The unit normal of each plane, oriented as [`plane`](#plane) describes.
 
 ### radius
 
@@ -2081,23 +2151,37 @@ Matrix–matrix and matrix–vector product. There is no matrix constructor, so 
 
 ## Combining and reshaping
 
-### join
+### union
 
-<!-- proc name=join aliases=flatten category=combine -->
-<a id="flatten"></a>
+<!-- proc name=union aliases=join category=combine -->
+<a id="join"></a>
 
 ```text
-join(sel: bitfield[])    -> bitfield
-flatten(sel: bitfield[]) -> bitfield
-flatten(x: T[..])        -> T[]          # any array, one-dimensional result
+union(sel: bitfield[]) -> bitfield
 ```
 
-Merge an array of selections into one. `flatten` is an alias for selections and additionally flattens any
-multi-dimensional array of numbers into one dimension, for example the per-residue results of a context.
+The atoms of all of the selections, each once: one selection made of an array of them, `or` over all of its
+elements. Where a procedure keeps the selections of an array apart ([`rmsd`](#rmsd), [`plane`](#plane),
+[`pucker`](#pucker)), `union` makes them one structure. `join` is its old name, which still compiles with a warning.
 
 ```mdscript
-all_protein = join(protein());
-merged = flatten(residue(1:3));
+all_protein = union(protein());
+protein_rmsd = rmsd(union(protein()));          # the whole protein as one structure
+```
+
+### flatten
+
+<!-- proc name=flatten category=combine -->
+
+```text
+flatten(x: T[..]) -> T[]          # any array, one-dimensional result
+```
+
+The elements of a multi-dimensional array in one dimension: the per-residue results of a context, or a tensor read
+with [`attr`](#attr). Of selections it gives their [`union`](#union), with a warning: that is not a change of shape
+(an atom in two of them is in the result once), and `union` says what it is.
+
+```mdscript
 per_res = flatten(distance(1, 2) in residue(:));
 ```
 
@@ -2279,7 +2363,7 @@ planarity = abs(abs(d1) - PI / 2) / (PI / 2) +
 
 ```mdscript
 {linear, planar, isotropic} = shape_weights(all());
-axis = plane(all());
+axis = normal(plane(all()));
 ```
 
 ### Structure of the neighbourhood

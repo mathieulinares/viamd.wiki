@@ -39,6 +39,21 @@
 
 See [Working with series](Working-with-series).
 
+### Timeline periods
+
+| Action | Input |
+|---|---|
+| Create a period | <kbd>Shift</kbd> + left drag in a Timeline plot or period lane |
+| Create a marker | <kbd>Shift</kbd> + left click |
+| Move or resize | drag the period bar or an end handle |
+| Rename | double click the period |
+| Edit note, color, frames or following mode | right click the period |
+| Remove the hovered period | <kbd>Delete</kbd> |
+| Cancel creation, move or resize | <kbd>Esc</kbd> |
+| Add a period to a distribution comparison | pull it out of the lane and drop onto a distribution plot or script-series legend |
+
+See [Periods and markers](Periods-and-markers).
+
 ## Script editor
 
 | Action | Input |
@@ -47,6 +62,18 @@ See [Working with series](Working-with-series).
 | Comment a line | `#` at the start of the line |
 | See what an expression selects | hover it |
 | Open the reference at the name under the mouse, or at the text cursor | <kbd>F1</kbd> |
+| Plot a property | drag its mark beside the line numbers into a compatible window |
+
+### Atom-filter completion
+
+| Action | Input |
+|---|---|
+| Request suggestions | <kbd>Ctrl</kbd> + <kbd>Space</kbd> |
+| Choose a suggestion | <kbd>↑</kbd> or <kbd>↓</kbd> |
+| Accept a suggestion | <kbd>Enter</kbd> |
+| Dismiss suggestions | <kbd>Esc</kbd> |
+
+When a completion list is open, accepting a suggestion is separate from applying the query. See [Filtering](Filtering#completion-and-errors).
 
 ## Everywhere
 

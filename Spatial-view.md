@@ -18,6 +18,16 @@ The spatial view shows the graphical representation(s) of the molecular structur
 
 Hover the structure to see what is under the cursor. For a residue, the tooltip gives its name and number and the chain, its kind (amino acid, for example), the secondary structure, the angles φ and ψ, the number of atoms, the entity and the indices of the component and of the instance.
 
+### Focus in free space
+
+With **Settings > Focus in Free Space** enabled, double-click framing uses the largest part of the view not covered by interface windows. This keeps the focused structure from being centered behind a floating window. Disable it to frame in the middle of the full view.
+
+> **Image placeholder:** the same focus action with a large floating window present, showing the structure framed in the uncovered part of the view.
+
+### Periodic cells
+
+Use **Visuals > View > periodic images** to show neighboring cells and the **Simulation Box** representation to show cell edges. See [Periodic images](Periodic-images). This is separate from centering or wrapping coordinates.
+
 ## Coordinate system widget
 
 The coordinate system widget indicates the orientation of the box along the X, Y and Z axes, in red, green and blue. It has three small clickable areas, for XY, XZ and YZ: click one and the view aligns with that plane.

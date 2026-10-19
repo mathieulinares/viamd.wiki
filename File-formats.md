@@ -37,6 +37,10 @@ Load the system first, then the trajectory, then the supplemental files. Some fo
 
 Which formats are available depends on how your VIAMD was built; the HDF5 based ones (H5MD, TREXIO, VeloxChem) need HDF5.
 
+For a source build, `MD_ENABLE_HDF5=ON` enables those readers. `VIAMD_ENABLE_QM=ON` enables the quantum-chemistry module and also enables HDF5. See [Install](Install#step-3-configure-using-cmake).
+
+Coarse-grained particles are inferred from the data rather than selected with a load-dialog checkbox. Supported protein traces and recognized lipid anatomy can provide cartoons; see [Representations](Representations#coarse-grained-systems).
+
 ## Gromacs run input (`.tpr`)
 
 A `.tpr` is what `grompp` writes and `mdrun` reads. It describes the *system*, not just where the atoms are, so loading it gives a better structure than a `.gro` does. VIAMD reads from it:
@@ -114,3 +118,5 @@ In a script, [`attr`](Language-reference#attr) reads an attribute. The path can 
 | Workspace | `.via` | **File > Save Workspace** (<kbd>Ctrl</kbd>+<kbd>S</kbd>), see [Load data and workspaces](Load-data-and-workspaces) |
 
 A workspace stores the paths of the files relative to itself, including the energy file, so that opening it loads them all again.
+
+To export structures over part of a trajectory, choose a named period in [Structure Export](Structure-export). To export a script distribution or volume over a period, select its named result in [Property Export](Import-and-export#results-over-periods).

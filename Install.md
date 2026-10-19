@@ -1,127 +1,114 @@
 # Install
 
-VIAMD runs on Windows, macOS and Linux. Binaries are on the [release page](https://github.com/scanberg/viamd/releases/) for Windows and macOS. On Linux you build it yourself.
+VIAMD runs on Windows, macOS and Linux. Look for a binary matching your platform and architecture on the [release page](https://github.com/scanberg/viamd/releases/). If no suitable binary is available, build from source.
+
+The wiki's updated controls follow the current development code. A release built earlier may not contain them.
 
 ## Windows
-For windows, we recommend to use the latest binary available on the [release page](https://github.com/scanberg/viamd/releases/)
+
+Download and extract the appropriate release archive. Run VIAMD from the extracted folder so its accompanying resources remain available. Choose the correct architecture rather than assuming every Windows binary is interchangeable.
 
 ## Linux
-For Linux, we recommend you to build VIAMD on your machine following the procedure below.
- 
+
 ### Step 1: Clone the repository
 
-(Make sure the fetch the submodules as well)
+Fetch submodules too:
 
-```git clone --recurse-submodules https://github.com/scanberg/viamd.git```
-
-### Step 2: Install dependencies 
-#### Ubuntu or kbuntu
-- libx11-dev
-- libxrandr-dev
-- libxinerama-dev
-- libxcursor-dev
-- libgtk-3-dev (recommended for ubuntu, use Zenity for kubuntu)
-- pkgconf
-- libhdf5-serial-dev (handling of hdf5 file for VeloxChem)
-
-Example for Ubuntu:
-```sudo apt-get install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libgtk-3-dev pkgconf libhdf5-serial-dev```
-
-#### CentOS
-- mesa*
-- libXrandr*
-- libXext*
-- libX11*
-- libXi*
-- libstdc++-static
-- hdf5-devel (handling of hdf5 file for VeloxChem)
-
-Example for CentOS:
-```sudo yum libXrandr* libXext* libX11* libXi* mesa* libstdc++-static hdf5-devel```
-
-
-### Step 3: Configure using CMAKE
-
-https://cmake.org/
-(Example using terminal and default build configuration for system)
-```
+```sh
+git clone --recurse-submodules https://github.com/scanberg/viamd.git
 cd viamd
-mkdir build
-cd build
-cmake ..
 ```
-To configure and enable the handling of VeloxChem files:
+
+### Step 2: Install dependencies
+
+The current build requires **CMake 3.27 or newer**, a C/C++ toolchain supporting C++20, OpenGL development files and the X11 dependencies used by GLFW. The application requests an OpenGL 4.1 core context.
+
+On Ubuntu/Debian, install the development packages:
+
+```sh
+sudo apt-get install build-essential cmake pkg-config libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgtk-3-dev
 ```
-cd viamd
-mkdir build
-cd build
-cmake -DVIAMD_ENABLE_VELOXCHEM=ON -DMD_ENABLE_VLX=ON ..
+
+Check `cmake --version`: an older distribution's packaged CMake may not meet the minimum. For the optional HDF5 readers or quantum-chemistry module, also install:
+
+```sh
+sudo apt-get install libhdf5-dev
 ```
+
+The default Linux file-dialog backend is GTK3, including on KDE. It does not use the older Zenity backend. An alternative portal backend can be selected with `-DVIAMD_NFD_USE_PORTAL=ON`, but requires a working desktop portal service and its build dependencies; GTK3 is preferable in remote sessions without that service.
+
+Other Linux distributions need the equivalent compiler, CMake, OpenGL, X11 and GTK3 development packages.
+
+### Step 3: Configure using CMake
+
+For a standard build:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+```
+
+To include the quantum-chemistry module and HDF5 readers:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DVIAMD_ENABLE_QM=ON
+```
+
+`VIAMD_ENABLE_QM` is the current option. The older `VIAMD_ENABLE_VELOXCHEM` name is a deprecated compatibility alias. The separate `MD_ENABLE_VLX` option is no longer needed.
+
+To enable only the HDF5 readers without the full QM module, use `-DMD_ENABLE_HDF5=ON`. Molden reading does not require HDF5. See [File formats](File-formats) for which formats depend on it.
 
 ### Step 4: Build
-```cmake --build .```
+
+```sh
+cmake --build build --parallel
+```
 
 ### Step 5: Run
-```
-cd bin
-./viamd
-```
 
-### Updating VIAMD
-```git pull --recurse-submodules```
-
-Repeat step 4 to compile!
+```sh
+./build/bin/viamd
+```
 
 ## Mac
 
-For macOS, we recommend using the latest binary available on the [release page](https://github.com/scanberg/viamd/releases/).
+Use the appropriate release for Apple Silicon or Intel when available. The current source defaults to a minimum deployment target of macOS 13.
 
-**NOTE:** To be able to run this, you will have to do some magic in a terminal to be able to run the app bundle since we do not have code signing.
+If macOS blocks a trusted downloaded application because it is unsigned, the quarantine attribute can be removed in a terminal:
 
-```xattr -dr com.apple.quarantine viamd.app```
-
-If you want to build on Mac, follow the procedure below. Xcode is not needed: CMake and the macOS Command Line Tools are enough. If Apple's Metal compiler is available, the Metal compute kernels are compiled during the build. Otherwise VIAMD embeds the shader source and compiles it on first use, which costs a fraction of a second at startup.
-
-### Step 1: Clone the repository
-
-(Make sure the fetch the submodules as well)
-
-```git clone --recurse-submodules https://github.com/scanberg/viamd.git```
-
-### Step 2: Install dependencies 
-
-For intel based MacOS, you will need to install the following libraries by using for instance the [brew](https://brew.sh/) package manager.
-
+```sh
+xattr -dr com.apple.quarantine /path/to/viamd.app
 ```
-brew install libx11
-brew install libxrandr
-brew install libxinerama
-brew install libxcursor
-brew install gtk+3
-brew install pkg-config
-brew install pkgconf
-brew install hdf5
+
+Only do this for a download whose source you trust.
+
+To build, install Apple's Command Line Tools and CMake 3.27 or newer. A full Xcode installation is not required. For example, with [Homebrew](https://brew.sh/):
+
+```sh
+xcode-select --install
 brew install cmake
 ```
 
-### Step 3: Configure using CMAKE
-```
-mkdir build
-cd build
-cmake ..
-```
+Clone recursively as above, then configure and build:
 
-### Step 4: Build
-```cmake --build .```
-
-### Step 5: Run
-```
-cd bin
-./viamd
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+./build/bin/viamd
 ```
 
-### Updating VIAMD
-```git pull --recurse-submodules```
+For the optional QM module, install HDF5 (`brew install hdf5`) and configure with `-DVIAMD_ENABLE_QM=ON`. To produce an application bundle, also set `-DVIAMD_CREATE_MACOSX_BUNDLE=ON`.
 
-Repeat step 4 to compile!
+GPU acceleration on macOS uses Metal. When Apple's Metal compiler is available, its kernels are compiled during the build; otherwise embedded source is compiled on first use.
 
+## Updating VIAMD
+
+With your local changes committed or otherwise protected:
+
+```sh
+git pull --ff-only
+git submodule update --init --recursive
+cmake -S . -B build
+cmake --build build --parallel
+```
+
+Updating the submodules matters: the main repository records the mdlib version it needs. Reconfiguring also picks up new build requirements.

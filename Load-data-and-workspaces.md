@@ -1,23 +1,48 @@
 # Load data and workspaces
 
 ## Loading structures
-VIAMD does not have restrictions for atom type and can visualize any residue (protein, DNA, organic molecule, solvent,…). However, for very large system, we recommend to visualize only the essential part of your system and accordingly to remove solvent molecules and ions. The following format are supported by VIAMD: xyz, xmol, pdb, arc (tinker), LAMMPS trajectory as well as Gromacs files (gro, xtc, trr, tpr, edr). See [File formats](File-formats) for the complete list and what each file adds.
-To load a PDB, xyz, or xmol file, click on File > Open File... and choose your file.
 
-<p align="center">
-<img src="img/Load-data-and-workspaces/file-menu.png" width="400" alt="The File menu">
-</p>
+Use **File > Open File...** (<kbd>Ctrl</kbd> + <kbd>L</kbd>) or drag a file onto VIAMD. Load the structure first, then its trajectory, then any supplemental data.
 
-To load a Gromacs geometry file click on File > Open File... and choose your .gro gromacs file.
-To load a trajectory file on top of the gromacs file, click on File > Open File... and choose your .xtc gromacs file. Important: your xtc file must contain the same number of atom as the gro file. 
+| Step | Examples | What it adds |
+|---|---|---|
+| Structure | `.pdb`, `.gro`, `.tpr`, `.xyz` | atoms and their initial coordinates; topology and force-field data when available |
+| Trajectory | `.xtc`, `.trr`, `.dcd` | frames for the loaded structure |
+| Supplemental data | `.edr`, `.xvg`, `.csv`, `.itp`/`.top` | energies, table columns or additional topology |
 
-Alternatively, you can now drag and drop a file in VIAMD to load it.
+A multi-frame structure file, such as a multi-model PDB or XYZ, can supply both the structure and the trajectory. See [File formats](File-formats) for the complete list and build-dependent formats.
 
-Load the system first (`.gro`, `.pdb` or a `.tpr`, which also brings the full topology), then the trajectory, then the files that add data next to it, such as a `.edr` energy file. These become [attributes](Attributes) that you can drag into the plots. Open the [System window](System-window) (**Windows > System**) to check what was loaded: the files in their order, the components found, the frames of the trajectory and the series of the loaded files.
+For Gromacs, load the `.tpr` when available: it includes topology and force-field information that a `.gro` does not. Then open the `.xtc` or `.trr`. Atom counts must match, and coordinates must use the same atom ordering as the structure; matching counts alone cannot detect a wrongly paired system.
 
-Note that upon loading, VIAMD is going to create predefined representation and hide water for clarity.
+> **Image placeholder:** the File menu and a loaded system's System > Overview, showing a structure, trajectory and supplemental energy file.
 
+## Check what was loaded
 
-## Saving/Opening workspace
-A workspace file (.via) can be saved and will include information regarding your trajectory input file(s) (relative path with respect to via file), the camera position and focus, the different representations used, the content of your VIAMD script editor as well as some rendering information (SSAO,...).
-This .via file can then be loaded directly in VIAMD. Alternatively, you can drag and drop a via file in VIAMD for automatic loading.
+Open **Windows > System** to inspect the input files, composition, atom types, trajectory frames and supplemental series. [Attributes](Attributes) lists available values and lets you drag plottable rows into Timeline or Distributions.
+
+VIAMD creates [default representations](Representations#default-representations-and-workspaces) from the recognized composition. They can include protein, lipid and nucleic cartoons, atom-based representations and a hidden box. Water is normally hidden. Coarse-grained systems are inferred from the input; there is no **Coarse Grained** load checkbox.
+
+Use **Settings > Keep Representations** to retain your representations when loading another topology. This does not override the contents of a loaded workspace.
+
+## Saving and opening workspaces
+
+Use **File > Save Workspace** (<kbd>Ctrl</kbd> + <kbd>S</kbd>) or **Save Workspace As...** to save a `.via` file. Open one with **File > Open Workspace...** (<kbd>Ctrl</kbd> + <kbd>O</kbd>) or drag it onto the application.
+
+A workspace describes an analysis rather than embedding the input data. It keeps:
+
+- the input files, organized by system and trajectory/run, with paths relative to the workspace;
+- the camera, focus and periodic-image counts;
+- representations and groups, including contexts, order, visibility and colors;
+- the script, stored selections, periods and markers;
+- plot series and styles, and which analysis windows are open;
+- the visual look: shading, background, tone mapping and depth of field.
+
+Keep the referenced files available when moving or sharing a workspace. Saving the script is not the same as saving all computed results: evaluate it after loading when the views need data.
+
+Window placement, preferred display units and computer-specific rendering preferences are kept separately in `imgui.ini`. A workspace does not impose its author's render resolution, anti-aliasing or other computer preferences. See [Settings](Settings#what-is-saved-where).
+
+## Older workspaces and numeric input
+
+Older workspaces are still read. A legacy Timeline time filter is converted to a named [period](Periods-and-markers). Saving with the current version writes the current workspace format; keep a separate copy if you also need to use an older VIAMD build.
+
+Use a decimal point (`.`) in numbers, regardless of the operating system's locale. Values written with a decimal comma in an older workspace can be rejected and reported in the log; they are not safely interchangeable with decimal points because commas also separate vector components.

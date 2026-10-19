@@ -1,53 +1,48 @@
 # Filtering
 
-"Filter" means two different things in VIAMD. Both keep a part of the data and leave the rest out.
+An **atom filter** chooses atoms. A **period** chooses trajectory frames. They are independent: you can measure a filtered set of atoms and compare the result over several periods.
 
-| | What it keeps | Where you use it |
-|---|---|---|
-| **Atom filter** | some atoms | [Representations](Representations), the Selection Query, [Structure export](Structure-export), stored selections, the [script](Script-editor) |
-| **Time filter** | some frames | the [Timeline](Timeline) and the [Distributions](Distributions) |
+| What you want | Use |
+|---|---|
+| Show, select or export some atoms | an atom filter |
+| Annotate an event or compare parts of a trajectory | [Periods and markers](Periods-and-markers) |
+| Narrow the rows of a table | that table's search/filter box |
 
 ## Atom filter
 
-An atom filter is a text expression of the [language](Language-reference) that gives a set of atoms. The same expression works everywhere an atom filter is asked for.
+An atom filter is an expression of the [language](Language-reference) that returns atoms.
 
 | Expression | Atoms |
 |---|---|
-| `protein`, `water`, `ion` | what the system knows to be a protein, water or an ion |
-| `resname("AIN")` | the residues called AIN |
-| `protein and within(5.0, resname("AIN"))` | the protein atoms within 5 Å of the aspirin |
-| `residue(protein and within(5.0, resname("AIN")))` | the whole residues that have an atom within 5 Å |
-| `not water`, `a or b` | the other atoms, and the union |
-| `pocket` | a stored selection or a script identifier called `pocket` |
+| `protein`, `water`, `ion`, `lipid`, `nucleic` | the corresponding kinds recognized in the system |
+| `resname("AIN")` | residues called AIN |
+| `protein and within(5.0, resname("AIN"))` | protein atoms within 5 Å of the aspirin |
+| `residue(protein and within(5.0, resname("AIN")))` | whole residues with an atom within that distance |
+| `not water`, `a or b` | the complement, or union, of atom sets |
+| `pocket` | a stored selection or script identifier called `pocket` |
 
-A filter that depends on the frame, such as `within`, gives a different set at each frame. A representation keeps the set of the frame it was made at unless its **auto-update** box is ticked (see [Representations](Representations)). The field is marked as invalid when the expression cannot be evaluated.
+Use filters in [Representations](Representations), **Selection > Query**, [Structure Export](Structure-export), or the [Script editor](Script-editor).
 
-Where an atom filter is used:
+### Completion and errors
 
-* a **representation** shows the atoms of its filter;
-* **Selection > Query** selects the atoms of the expression and previews them while you type (see [Selection](Selection));
-* **Structure Export > Query** writes them to a file;
-* a script identifier or a stored selection gives a name to a set, to reuse in any of the above.
+Filter fields suggest names and arguments as you type. <kbd>Ctrl</kbd> + <kbd>Space</kbd> requests suggestions, the arrow keys select one, and <kbd>Enter</kbd> accepts it. <kbd>Esc</kbd> dismisses the suggestions. When a list is open, accepting a suggestion is separate from applying the completed query.
+
+Invalid expressions are marked in the field. Hover to read the error rather than assuming an empty result means that no atoms match.
+
+> **Image placeholder:** a representation filter with completion suggestions, and an invalid expression with its error tooltip.
+
+### Context and changing frames
+
+A filter normally sees the whole system. A [representation group](Representations#groups-and-context) can give its children a smaller **context**. For example, `residue(1)` then means the first residue of that context, not the first residue of the full system.
+
+Expressions such as `within(...)` can depend on the current coordinates. In a representation, **auto-update** reevaluates the filter and colors as frames change. With it off, use **update** to refresh manually. A Selection Query previews the current frame; applying it stores that selection, not a rule that continually changes the active selection.
 
 ## Time filter
 
-The time filter keeps a range of frames. Open the **Filter** menu of the [Timeline](Timeline) and tick **Enabled**.
+The older single Timeline **Filter** menu, **Temporal Window**, and **(filtered)** entries are replaced by named [periods](Periods-and-markers). Create a fixed span or a period that follows the current frame, then choose it in the view that should use it.
 
-![The Filter menu of the Timeline](img/Filtering/timeline-filter-menu.png)
+- [Distributions](Distributions#compare-periods): compare script properties over several periods.
+- [Structure Export](Structure-export): select a period in **Frames to Export**.
+- Period-aware analysis views: choose the named period with that window's controls.
 
-* Drag the two handles of the range in the Timeline to choose the frames.
-* **Temporal Window** replaces the range by a window around the current frame, **Extent (frames)** wide, so the filter follows the animation. The handles are then disabled.
-
-Enabling the filter does not draw anything by itself. The script is also evaluated over the frames of the filter, and the result is offered as **(filtered)** entries in the **Properties** menu of the Timeline and of the Distributions, under *Script, over the timeline filter*.
-
-![The Properties menu of the Distributions with the filtered entries](img/Filtering/distributions-properties.png)
-
-Add the entry next to the one for the full trajectory to compare them. In the example the distance to the pocket (`d1`) is short while the aspirin is bound, which the filtered distribution (orange) shows, and spread over the whole range for the full trajectory (the other colour).
-
-![The distributions of dih1 and d1 over the whole run and over the filtered frames](img/Filtering/filtered-distributions.png)
-
-A filtered evaluation is a series of its own: it can be dragged, styled and exported like any other (see [Working with series](Working-with-series)).
-
-### Other uses of the frame range
-
-* **Structure Export > Frames to Export > Active Frame Range** writes the frames of the filter.
+Opening an older workspace converts its time filter to a period. Atom filter expressions do not need to change.

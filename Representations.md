@@ -1,83 +1,123 @@
 # Representations
 
-Upon loading a molecular system, VIAMD creates predefined representations for the protein, nucleic acids, ions, ligands and water. By default the representation for water is hidden. A large system, or one made of coarse-grained particles, gets a single `default` representation instead.
+A representation defines **what is drawn** and **how**. Its atom filter chooses the atoms, its type chooses their geometry, and its color settings choose their appearance. Several representations can show the same atoms in different ways.
 
-Open the **Representations** window from **Windows > Representations**. There you create, remove, show or hide, clone and edit the representations of your system. A representation is made of:
+Open **Windows > Representations**. Expand a row to edit its properties. The current interface uses one property grid: type and filter first, then sections such as **Color** and **Geometry**.
 
-- a **filter**: a text expression in the VIAMD [language](Language-reference) that gives the atoms to show, for example `protein`, `resname("AIN")` or `residue(1:5)`;
-- a **type**, which says how the atoms are drawn;
-- a **color**, which says how the atoms are colored.
+> **Image placeholder:** the current Representations window with a group, an expanded Cartoon representation and the Color and Geometry sections.
 
-![The Representations window](img/Representations/representations.png)
+## Add, show and organize
 
-The buttons **create new** and **remove all** at the top add and remove representations. Each representation has a name, an eye button to show or hide it, a copy button to clone it and a button to remove it. Name representations after what they show: in the [movie maker](Movie-looks-and-representations) the name decides how the overview groups them.
+The folder-plus button adds a group; the plus button adds a representation. The trash button asks for confirmation before removing every representation and group.
+
+Each row has a name, visibility control, duplicate and remove controls. Right click a row for its context menu. Drag its leading handle to move it between rows or into a group.
+
+### Groups and context
+
+A group organizes representations and other groups. Hiding it hides everything within it, without discarding the visibility choices of its children.
+
+- **Add representation** or **Add group** in a group's context menu creates a child.
+- **Group** puts a row into a new group in its current place.
+- **Ungroup** removes the group but keeps its children.
+- **Duplicate** copies the group and its contents; **Remove** removes both.
+
+The group's **context** field is optional. Empty, it only groups rows. With an atom filter, it supplies the context in which child filters are evaluated, as with `in` in the script. For example, within a group whose context is `chain(2)`, `residue(1)` refers to that context's first residue and `all` to all atoms in that context. Nested groups evaluate their context within the surrounding context.
+
+This is more than a final intersection with a selection: local indices and expressions are interpreted in that context. Moving a representation into a filtered group can therefore change what it shows.
+
+> **Image placeholder:** a group with a nonempty context and two child representations, with a child filter tooltip explaining its context.
+
+## Atom filters and updates
+
+Use expressions such as `protein`, `resname("AIN")` or `residue(1:5)` in **filter**. Suggestions appear while typing, and invalid expressions show an error. See [Filtering](Filtering#atom-filter).
+
+For filters or colors that depend on the current frame, **auto-update** reevaluates them as frames change. With it off, use **update** to refresh manually. This also applies when a representation inherits a frame-dependent group context.
 
 ## Visualization types
 
-• **Spacefill** - Atoms are visualized as spheres with a radius defined by the VDW-radius of the atomic element. The radius of the atoms can be scaled with *radius scale*.
-![Spacefill](img/Representations/type-spacefill.png)
+| Type | What it draws | Main geometry controls |
+|---|---|---|
+| **Spacefill** | spheres using atom or bead radii | **radius** |
+| **Licorice** | covalent bonds as rounded sticks | **radius** |
+| **Ball And Stick** | atoms and bonds | **balls**, **sticks** |
+| **Ribbons** | flat protein-backbone ribbons | **width**, **thickness** |
+| **Cartoon** | protein secondary structure, and recognized lipid and nucleic-acid anatomy | **coil**, **sheet**, **helix**, plus lipid/nucleic controls when available |
+| **Electronic Structure** | orbitals and density properties provided by the loaded data | source, surface, color and resolution controls |
+| **Dipole Moment** | a dipole supplied by the loaded data | dipole, index when needed, color, scale, radius and offset |
+| **Simulation Box** | the system's unit cell | color, thickness and axes |
 
-• **Licorice** - Covalent bonds are visualized as capsules connecting atoms. The radius of the capsule can be scaled with *radius scale*.
-![Licorice](img/Representations/type-licorice.png)
+Electronic-structure choices depend on the dataset. See [Rendering](Rendering#isosurfaces) for rendering modes and [VIAMD for VeloxChem](VeloxChem) for the specialized data workflow.
 
-• **Ball And Stick** - Combine Spacefill and Licorice. *Ball scale* and *bond scale* are independent.
-![Ball and stick](img/Representations/type-ball-and-stick.png)
+### Protein, lipid and nucleic cartoons
 
-• **Ribbons** - The protein backbone splines are visualized using a rectangular profile producing flat ribbons. *Width* and *thickness* can be scaled independently.
-![Ribbons](img/Representations/type-ribbons.png)
+Protein Cartoon uses different profiles for coil, helix and sheet. A recognized coarse-grained protein with a trace backbone can also use Cartoon and secondary-structure coloring.
 
-• **Cartoon** - The protein backbone splines are visualized using a profile based on its secondary structure: small circular (coil), elliptical (helix) and rectangular (sheet). *Coil*, *sheet* and *helix* can be scaled independently.
-![Cartoon](img/Representations/type-cartoon.png)
+For recognized lipids, Cartoon draws head spheres and smooth tails. **two head spheres**, when available, splits a phospholipid head at its phosphate. The **lipid, nucleic** scale controls the size of lipid and nucleic geometry.
 
-• **Electronic Structure** and **Dipole Moment** - for quantum chemistry data, such as orbitals and densities from a VeloxChem or Molden file. See [VIAMD for VeloxChem](VeloxChem).
+Nucleic cartoons show the backbone as a band, the sugar and base rings as slabs, and a connection from sugar to base. **nucleic backbone** and **nucleic rings** tune their radii when that anatomy exists in the system.
 
-### Bonds
+These drawings require recognized structural information; a file without the needed backbone or lipid anatomy cannot provide the same cartoon.
 
-For the types that draw bonds (Licorice and Ball And Stick), **bond orders** shows double and triple bonds, and aromatic and delocalized bonds. The orders are the ones the system knows, for example from a DFT calculation (see [VIAMD for VeloxChem](VeloxChem)). **Bond color** is *Nearest Atom* (each half takes the color of the closest atom), *Smooth Atom* (the color blends along the bond) or *Uniform Color*, and **sharpness** sets how sharp that transition is.
+> **Image placeholder:** protein, lipid and nucleic-acid cartoons, with the matching Geometry controls beside each example.
+
+### Bonds and chain gaps
+
+For Licorice and Ball And Stick, **bond orders** draws multiple bonds and aromatic/delocalized bonds when the system supplies their orders. It does not infer bond orders for a file that lacks them.
+
+**bond color** chooses **Nearest Atom**, **Smooth Atom** or **Uniform Color**; **sharpness** controls the color transition where applicable.
+
+Where a system has chain breaks, **chain gaps** is offered for Cartoon, Ribbons, Licorice and Ball And Stick. It draws dashed connections across missing or unbonded parts of a chain.
 
 ## Color mapping
 
-The **atom color** list decides how the atoms of a representation are colored:
+The **atom color** choices include:
 
-• **Uniform Color** - Assign a color of your choice.
+| Choice | Mapping |
+|---|---|
+| **Uniform Color** | one chosen color |
+| **Type** | atom or bead type |
+| **Serial** | a pseudo-random color from the atom index |
+| **Res Name**, **Seq Id**, **Res Idx** | residue name, sequence identifier or residue index |
+| **Chain Id**, **Chain Idx** | chain identifier or index |
+| **Secondary Structure** | editable colors for unknown, coil, helix and sheet |
+| **Attribute** | a per-atom attribute through a color scale |
 
-• **Type** - Assign the color of the atom type.
-
-• **Serial** - Assign colors by the serial number of the atom. The color is determined by hashing the index, yielding a pseudo-random color.
-
-• **Res Name** - Assign colors by residue name. The color is determined by hashing the name.
-
-• **Seq Id** - Assign colors by the sequence id of the residue.
-
-• **Res Idx** - Assign colors by residue index.
-
-• **Chain Id** - Assign colors by the id of the chain.
-
-• **Chain Idx** - Assign colors by chain index.
-
-• **Secondary Structure** - Assign colors as a function of the secondary structure. The colors for *unknown*, *coil*, *helix* and *sheet* can be edited.
-
-• **Attribute** - Assign colors from a per-atom attribute, through a color scale. See below.
+The **Color** section also has tint and saturation controls. The apparent result depends on the color interpretation and shading chosen in [Visuals](Rendering#shading).
 
 ### Coloring by an attribute
 
-Choose **Attribute**, then pick one in the **attribute** list. The list holds the attributes of the system that have one value per atom, which are stored under `atom/`: for example the charges of a `.tpr` file (`atom/charge`) or the data of a quantum chemistry file. See [File formats](File-formats) and the [Attributes](Attributes) window. The results of the script (`script/...`) are not per-atom values of the system and are not in the list. An attribute with several variants gets an **index** slider. Pick a color scale; its range follows the values of the atoms shown. **auto-update** recomputes the representation at every frame.
+Choose **Attribute**, then an attribute with one value per atom under `atom/`, such as `atom/charge` from a `.tpr` file. Script results are not offered as per-atom system attributes. An attribute with several variants also offers an **index**.
 
-![A representation colored by the charge of a .tpr file: the attribute, the RdBu color scale with its legend, the automatic symmetric range and the range of the atoms shown](img/Representations/color-by-charge.png)
+The color scale has a legend, automatic or manual range, and a symmetric-range option. Its automatic range uses the atoms shown. **auto-update** refreshes frame-dependent colors as the trajectory changes.
 
-The scale has a **legend** option, **auto range** takes the range from the atoms shown, **symmetric** makes it symmetric around zero, and **range** sets it by hand. The line *shown atoms* gives the values of the atoms that are visible, here -0.8 to 1.33 e. In the example the sodium ions are blue (positive charge).
+> **Image placeholder:** the current Color section set to Attribute with atom/charge, its range and symmetric controls, and the matching charge legend in the spatial view.
+
+### Fields and isolines on electronic surfaces
+
+An Electronic Structure representation can color its surface by an available field, such as an electrostatic potential, when the dataset contains the information needed to compute it. The field has a color scale and can show isolines.
+
+On the field legend, hover a value to preview its line, click to add a line, drag an existing line to move it, or right click to edit or remove it. These are lines of a field on a surface, not the density isovalue that defines the surface itself.
+
+> **Image placeholder:** a field-colored electronic surface with its interactive legend, saved isolines and one hovered preview line.
 
 ## Coarse grained systems
 
-In a coarse grained system, such as a Martini one, a particle is a bead that stands for several atoms. A bead has no element, and the names of the beads are not the names of atoms. VIAMD handles this as follows.
+VIAMD infers coarse-grained particles from the loaded data; there is no longer a **Coarse Grained** checkbox to set when loading.
 
-* **Detection.** A system is taken as coarse grained when more than half of its particles are beads. It then gets one representation, *default*, a Spacefill of all the particles colored by *Type*, instead of the representations for the protein, the nucleic acids, the ions, the ligands and the water. When you open a file, the **Coarse Grained** option of the dialog tells VIAMD to read the data as coarse grained particles, which also stops it from inferring bonds, backbones and chemistry from atom names and distances.
-* **Kinds.** The [System window](System-window) names what it knows: *Protein (CG)* for the beads of proteins and *Coarse grained* for the others. A bead that is water is a *Water*.
-* **Filters.** The usual [filters](Filtering#atom-filter) work: `protein` selects the proteins, and `resname("DPPC")` the lipids of the example below.
-* **Types.** Use Spacefill, Licorice or Ball And Stick. **Cartoon** draws nothing for a coarse grained protein: VIAMD cannot map the backbone from the bead names, so there is no backbone to draw.
-* **Colors.** *Type* gives each kind of bead its own color. In the example the proteins are colored by *Instance Index*, one color for each of the 9 proteins.
-* **Charge and energy.** A `.tpr` file brings the charge of each bead (the attribute `atom/charge`, see [Coloring by an attribute](#coloring-by-an-attribute)) and its force field. The [Contacts](Contacts) window then reports the energies between groups, and the radii of the beads come from the force field.
+Where a protein trace is recognized, the default representations include a protein Cartoon colored by secondary structure. Recognized lipids can have their own Cartoon. The remaining beads use a Spacefill **default** representation colored by Type.
 
-![A Martini membrane of 900 DPPC lipids (grey) with 9 proteins, each of a color](img/Representations/coarse-grained.png)
+Use the [System window](System-window) to inspect the recognized composition. A `.tpr` also provides bead charges and force-field information for attribute coloring and [Contacts](Contacts).
 
-The example is `M-4-900-300.tpr`, by Matti Javanainen, a membrane crowded with proteins at 300 K. The file and its credit are on the [Example workspaces](Example-workspaces#structure-files-with-a-force-field-tpr) page.
+> **Image placeholder:** a Martini system with its inferred protein cartoon, lipid cartoon and remaining beads, alongside the default representation rows.
+
+## Simulation box and periodic images
+
+A system with a unit cell gets a hidden **box** representation by default. Show it to draw the cell. **thickness** sets the edge diameter; zero uses unshaded one-pixel lines. **axes** colors the edges from the cell origin along a, b and c red, green and blue.
+
+**Visuals > View > periodic images** repeats supported representations in neighboring cells. The representation's own **periodic images** checkbox decides whether it participates. See [Periodic images](Periodic-images).
+
+## Default representations and workspaces
+
+Loading a structure creates representations based on the recognized composition: proteins, nucleic acids, lipids, ions, ligands and water where applicable. Short peptides can use Ball And Stick; longer proteins use Cartoon. Water is normally hidden, but is shown for a water-only system. Coarse-grained systems have the defaults described above.
+
+Groups, their contexts, representations, ordering, visibility and appearance are saved in the [workspace](Load-data-and-workspaces#saving-and-opening-workspaces). **Settings > Keep Representations** keeps your representations when loading a new topology; it does not override a workspace's saved representations.

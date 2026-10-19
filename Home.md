@@ -2,13 +2,13 @@
 
 VIAMD is an interactive analysis tool for molecular dynamics (MD) written in C/C++. VIAMD is developed at the PDC Center for High Performance Computing (KTH, Stockholm). It allows a visual exploration of large-scale spatio-temporal molecular dynamics simulation data. 
 
-<p align="center">
-<img src="img/Quick-tour/overview.png" width="800" alt="The VIAMD main window">
-</p>
+> **Image placeholder:** the current VIAMD main window with representation groups, script property marks and named Timeline periods.
 
 After [loading a trajectory](Load-data-and-workspaces#loading-structures), you can navigate through it using the [animation window](Animation). Using the [script editor](Script-editor) and VIAMD [language](Language-reference), one can derive a series of geometrical parameters for a molecule or an ensemble of molecules. These parameters can then be followed in the [Timeline](Timeline) and [Distributions](Distributions) windows.
 
-By using the [time filter](Filtering), you can compare the distribution for the full trajectory with the distribution for the filtered part of it.
+Use named [periods and markers](Periods-and-markers) to annotate events and compare script-property distributions over different parts of a trajectory. For the atoms shown in the spatial view, use [atom filters](Filtering#atom-filter) and [representation groups](Representations#groups-and-context).
+
+> The updated Get started, Visualize and Analyze text follows upstream development code at `38a891d5` (19 October 2026). Older binaries can have different controls. Pages describing planned unified-series features retain their existing notices; tutorials and Movie Maker are not part of this update.
 
 ## Where to start
 
@@ -20,6 +20,8 @@ By using the [time filter](Filtering), you can compare the distribution for the 
 | Look up a mouse or keyboard action | [Keyboard and mouse](Keyboard-and-mouse) |
 | See what is loaded | [System window](System-window) |
 | Compute and plot properties | [Script editor](Script-editor), [Working with series](Working-with-series) |
+| Mark events and compare parts of a trajectory | [Periods and markers](Periods-and-markers), [Distributions](Distributions) |
+| Display neighboring simulation cells | [Periodic images](Periodic-images) |
 | Look up a script function | [Language reference](Language-reference) |
 | Make a movie | [Movie maker](Movie-maker) |
 | Something does not work | [Troubleshooting](Troubleshooting) |
@@ -43,6 +45,4 @@ If you are using VIAMD for your research, please cite the following article:
 * Specific tool:
   * Selection tool: Robin Skånberg, Mathieu Linares, Martin Falk, Ingrid Hotz, Anders Ynnerman, MolFind-Integrated Multi-Selection Schemes for Complex Molecular Structures, 2019, The Eurographics Association, p. 17-21​
   * Shape Space and Spatial Distribution Function: Robin Skånberg, Martin Falk, Mathieu Linares, Anders Ynnerman, Ingrid Hotz, Tracking Internal Frames of Reference for Consistent Molecular Distribution Functions, 2021, IEEE Transactions on Visualization and Computer Graphics, 28 (9), 3126-3137​
-
-
 

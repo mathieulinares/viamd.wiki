@@ -3,15 +3,21 @@
 ## Property Export
 In the Script Editor, **File > Export** opens the Property Export window. It writes what the script has evaluated, or what was loaded from an energy file, to a file.
 
-<p align="center">
-<img src="img/Import-and-export/property-export.png" width="400" alt="The Property Export window">
-</p>
+> **Image placeholder:** Property Export with Data Type set to Distribution and the Property list showing a script result over all frames and over named periods.
 
 * **Data Type**: *Temporal* (one value per frame), *Distribution* (the histogram, with a **Num Bins** slider) or *Density Volume*.
 * **Property**: the series to write. It lists what the plots offer for that data type.
 * **File Format**: a table format (such as xvg or csv) for temporal and distribution data, and `.cube` for a density volume.
 
 Press **Export** and choose the file. The columns are written in the units shown on the plot axes. The density volume is written as a Gaussian Cube file.
+
+### Results over periods
+
+For **Distribution** and **Density Volume**, the property list also offers script results over named [periods](Periods-and-markers), for example `d1 (Bound)`. Choose that entry to export the result over its frames. **Temporal** exports the temporal property; it does not offer a separate entry for each period.
+
+Select each result separately: exporting a distribution does not export all the comparison curves of a subplot together, or copy its styling. Period comparisons of loaded values require a script property that reads them with `attr(...)`.
+
+Wait for an active evaluation to finish before exporting. Check the result's evaluation status first: available data is not necessarily up to date with your latest script or period edits.
 
 ## Structure export
 To write atoms and frames as `xyz` or `pdb`, see [Structure export](Structure-export).
