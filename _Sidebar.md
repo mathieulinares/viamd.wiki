@@ -40,34 +40,36 @@
 <details open>
 <summary><strong>Analyze</strong></summary>
 
-<details><summary>Scripting</summary>
+<ul type="none">
+<li><details open><summary>Scripting</summary>
 &emsp;<a href="Script-editor">Script editor</a><br>
 &emsp;<a href="Language-reference">Language reference</a><br>
 &emsp;<a href="Attributes">Attributes</a><br>
 &emsp;<a href="Working-with-series">Working with series</a><br>
 &emsp;<a href="Working-with-layers">Working with layers</a>
-</details>
-<details><summary>Basic analysis</summary>
+</details></li>
+<li><details open><summary>Basic analysis</summary>
 &emsp;<a href="Timeline">Timeline</a><br>
 &emsp;<a href="Distributions">Distributions</a><br>
 &emsp;<a href="Ramachandran">Ramachandran</a><br>
 &emsp;<a href="Contacts">Contacts</a>
-</details>
-<details><summary>Advanced analysis</summary>
+</details></li>
+<li><details open><summary>Advanced analysis</summary>
 &emsp;<a href="Ring-pucker">Ring pucker</a><br>
 &emsp;<a href="Shape-space">Shape space</a><br>
 &emsp;<a href="Density-volume">Density volume</a>
-</details>
-<details><summary>Electronic structure</summary>
+</details></li>
+<li><details open><summary>Electronic structure</summary>
 &emsp;<a href="Electronic-Structure-Analysis">Overview</a><br>
 &emsp;<a href="Spectra">Spectra</a><br>
 &emsp;<a href="Transition-analysis">Transition analysis</a><br>
 &emsp;<a href="Critical-points">Critical points</a>
-</details>
-<details><summary>Export</summary>
+</details></li>
+<li><details open><summary>Export</summary>
 &emsp;<a href="Import-and-export">Import and export</a><br>
 &emsp;<a href="Structure-export">Structure export</a>
-</details>
+</details></li>
+</ul>
 
 </details>
 
