@@ -16,7 +16,7 @@ The spatial view shows the graphical representation(s) of the molecular structur
 | Recenter on the highlighted atoms, or on the selection | <kbd>F2</kbd> |
 | Play and pause the trajectory | <kbd>Space</kbd> |
 
-Hover the structure to see what is under the cursor. For a residue, the tooltip gives its name and number and the chain, its kind (amino acid, for example), the secondary structure, the angles φ and ψ, the number of atoms, the entity and the indices of the component and of the instance.
+Hover the structure to see what is under the cursor. Depending on the loaded data, the tooltip identifies the atom or residue and can show its chain, kind, secondary structure, backbone angles, and other system information.
 
 ### Focus in free space
 
@@ -40,18 +40,20 @@ Right click the widget to unlock it, change its size and position, and lock it a
 
 ## Selecting
 
-<kbd>Shift</kbd> + left click selects, <kbd>Shift</kbd> + right click unselects. What a click selects (atom, component or instance), the query, grow and stored selections are described on the [Selection](Selection) page.
+<kbd>Shift</kbd> + left click selects, <kbd>Shift</kbd> + right click unselects. What a click selects (atom, residue, part, chain or molecule), the query, grow and stored selections are described on the [Selection](Selection) page.
 
 ## The context menu
 
 Right click an atom, or the selection.
 
-![The context menu](img/Spatial-view/context-menu.png)
-
-The menu has two entries:
+> **Image placeholder:** the current spatial-view context menu, including Script, Selection, New Representation, and the available bond actions.
 
 - **Script**: VIAMD proposes expressions for the atoms you selected. With two atoms it proposes a distance, with three an angle, with four a dihedral angle, and a selection can be saved under a name. Choosing one adds the line to the script. It says *No suggestions for current selection* when it has none. See the [script editor](Script-editor#create-properties-from-spatial-view).
-- **Selection**: *Invert* and *Query*, as in the **Selection** menu of the menu bar. With atoms selected the menu offers more, for example **Grow**, **Clear**, **Set as Centering Target** and **Remap Element**, which gives an atom the right element when VIAMD guessed it wrong (it applies to all the atoms of the same atom type, see the [System window](System-window#atom-types)).
+- **Selection**: *Invert* and *Query*, as in the menu bar, plus *Grow* and *Clear* for a selection. **Set as Centering Target** is a separate action when atoms are selected.
+- **New Representation**: create a representation for the pointed-at atoms, the active selection, or the whole system.
+- With two atoms selected, the menu can create or inspect a bond or interaction. See [Bonds and interactions](Bonds-and-interactions).
+
+To change an atom type's element, use [System > Atom Types](System-window#atom-types).
 
 ## Centering the trajectory
 

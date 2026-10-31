@@ -44,6 +44,8 @@ The legend editor offers **Line**, **Area** or **Bars**, color and population se
 
 Bin counts range from 32 to 1024 in powers of two. A script-computed distribution can be coarsened only to a compatible divisor of its evaluated resolution; changing the plot's bins does not reevaluate the script at a finer resolution.
 
+For histograms built from temporal values, **Smooth** applies a Gaussian kernel; adjust its bandwidth in the legend editor. Periodic values, such as dihedrals, wrap around the period, including when smoothed. On a periodic axis, drag to turn the view or right-click to choose where to cut it. The cut changes the display, not the data.
+
 ## Export
 
 Open **Script Editor > File > Export**, choose **Distribution**, then the property over all frames or over a named period. Set **Num Bins** and write XVG or CSV. Export selects a result, not a picture of the subplot or all its comparison curves at once. See [Import and export](Import-and-export).

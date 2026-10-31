@@ -66,7 +66,7 @@ Then evaluate and plot `potential`.
 
 - **Structure Export > Frames to Export** lists named periods so you can export their frames.
 - The **Density Volume > Property** menu offers script volumes over periods.
-- Ramachandran has a **Period** layer; Shape space has a **Frames** choice under **Settings**.
+- [Ramachandran](Ramachandran) and [Shape space](Shape-space) can create a layer for a named period or use a period in a layer's **Frames** settings. A period can also be dragged from the Timeline into either window.
 
 These windows do not all use the same controls. A period names the frames; each window chooses how to display them.
 

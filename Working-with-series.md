@@ -1,45 +1,32 @@
 # Working with series
 
-> Requires a VIAMD version with the unified series model, not yet released.
+A **series** is data displayed in a plot, together with the choices of how to draw it. The [Timeline](Timeline) and [Distributions](Distributions) use the same series sources and legend controls, but show different views of the values.
 
-The Timeline, Distributions, Ramachandran, Shape space and Density volume windows all show **series**: a property from the [script](Script-editor) with a style. They work the same way in every window.
+## Sources
 
-## The model
+- **Script:** define properties in the [Script editor](Script-editor) and press **Evaluate**. The resulting values and distributions can be plotted or exported.
+- **Loaded along the run:** import an energy, XVG or CSV file. Its quantities appear in [System > Series](System-window#series) and [Attributes](Attributes), and retain their own sampling times.
 
-1. Evaluate the script so that the properties exist.
-2. Open the **Properties** menu of the window. It lists what the window can show.
-3. Add a property to the window, either by clicking it or by dragging it into the window. You can also drag it from the [Attributes](Attributes) window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>), which lists everything that can be shown, including loaded files, or from **Series** in the [System window](System-window#series).
-4. Each series appears as a **chip** under the menu bar (Ramachandran, Shape space, Density volume) or as an entry of the legend (Timeline, Distributions). Both give the same style editor.
-5. Style it: colour, plot type, opacity and so on, depending on the window.
+The **Properties** menu lists the series available to each window. You can also drag a property mark from the Script Editor, a plottable row from Attributes or System, or an existing temporal series from Timeline to Distributions.
 
-## Common actions
+For a temporal script property with several members, Timeline can offer the individual **Values** and population summaries such as **Mean**, **Mean ± Std. Dev.**, and **Extent**. These summarize the members at each frame; they are not averages over time. Distributions can also show an aggregate of the members over frames.
 
-| Action | How |
-|---|---|
-| Add a series | click it in **Properties**, or drag it into the window |
-| Remove a series | drag its chip out of the window |
-| Show or hide | click its chip or its legend entry |
-| Edit the style | right click the chip or the legend entry |
-| Show the same property twice with different styles | **Duplicate** in the style editor |
-| Show a filtered part of a trajectory | enable the [time filter](Filtering), then add the *(filtered)* entry from **Properties** |
-| Play and pause | <kbd>Space</kbd> in any plot window |
-| Export the data | **Export** menu, which opens [Import and export](Import-and-export) on that kind of data |
+## Arrange and style
 
-## In the workspace
+Use **Subplots** to add plots and separate quantities with different units. Click a legend entry to show or hide it; right-click it to change its style or remove it. Drag a legend entry to another subplot to move it, or outside the plots to remove it. Styles and plotted series are saved in the [workspace](Load-data-and-workspaces#saving-and-opening-workspaces).
 
-The series, their style and the layout of each window are saved in the [workspace](Load-data-and-workspaces) (`.via`).
+The Timeline time axes are linked. The plot's own zoom and pan do not change the underlying data. Hover a script series to highlight its associated atoms or geometry.
 
-## Showing a selection in Ramachandran or Shape space
+## Periods, statistics and evaluation
 
-A property can be written directly in the script:
+Named [periods](Periods-and-markers) identify frames for comparison without hiding the rest of the Timeline. Distributions can compare an evaluated script property over several periods. To compare a loaded quantity over periods, first read it into a script property with `attr(...)` and evaluate it.
 
-```
-r = ramachandran(sel);
-s = shapespace(sel);
-```
+Periodic script quantities, such as dihedral angles, use circular statistics and periodic plot handling where their periodicity is known. See [Timeline](Timeline#periodic-values) and [Distributions](Distributions#style-and-bins).
 
-Both can also be called without an argument for the whole system. See the [Language reference](Language-reference).
+Script results can be partial or outdated after edits. Check the marks and tooltips in the [Script editor](Script-editor#evaluation-and-status), and press **Evaluate** when additional computation is needed.
 
-## Try it
+## Other analysis windows
 
-`showcase_gui.via` opens every window with series: see [Example workspaces](Example-workspaces).
+The [Ramachandran](Ramachandran) and [Shape space](Shape-space) windows use configurable **layers**, not Timeline series or script procedures named `ramachandran()` and `shapespace()`. See [Working with layers](Working-with-layers).
+
+[Density Volume](Density-volume) shows one selected script volume at a time, with its own rendering settings. The Script Editor exports evaluated properties; it does not export the plot's visual styling. See [Import and export](Import-and-export).

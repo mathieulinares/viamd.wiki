@@ -4,7 +4,7 @@ The System window shows **what VIAMD has loaded**: the files, what the system is
 
 ![The System window, Overview tab](img/System-window/system-overview.png)
 
-It has two tabs, **Overview** and **Atom Types**.
+It has three tabs: **Overview**, **Atom Types** and **Residue Types**.
 
 ## Overview
 
@@ -26,7 +26,7 @@ What the system is made of, grouped by kind. One row per group, with the **Kind*
 
 - Hover a row to highlight its atoms in the [spatial view](Spatial-view).
 - <kbd>Shift</kbd> + click a row to select them.
-- Click a row to list its instances.
+- Click a row to inspect its molecules.
 
 Below the table: the totals (atoms, residues and molecules), the mass and density, the number of bonds and whether they come from the file or were guessed from the distances, and the box with its periodicity. This is the quickest way to check that the protein, the ligand and the solvent were all found.
 
@@ -64,6 +64,15 @@ The quantities loaded along the trajectory: an energy file, or the columns of an
 The **Atom Types** tab lists the atom types of the system: the **Type**, its element (**El**), the **Radius** and the **Mass** that VIAMD uses, and how many atoms it has (**Atoms**, with the share of the system). **Filter by name or element** narrows the list. Select a type to edit it. You can set its radius, color and mass, or link it to the default of its element (**Link to element defaults**), and **Reset** a change.
 
 - **Element Defaults** sets the defaults per element, on a periodic table. Types linked to an element follow it.
-- **Atom Element Mappings** lists the types whose element you changed with **Remap Element** in the [context menu](Spatial-view#the-context-menu) of the spatial view. It appears once there is such a mapping.
+- Select an atomistic type and click its **Element** to change it. The **Coarse grained** checkbox marks a type as a bead; bead types carry custom properties instead of following element defaults.
+- **Atom Element Mappings** lists saved mappings when present.
 
 Changing a radius or a color here changes it in every representation that uses it.
+
+## Residue Types
+
+The **Residue Types** tab lists the residue types in the system. Filter by name, standard residue or kind, and select a type to inspect or edit its color. A recognized standard residue can use its residue defaults; editing its color unlinks it. **Reset** restores the loaded value, and the table offers tools to reset or optimize colors.
+
+The **Res Type** representation color mapping uses these type colors. This is distinct from coloring by residue sequence or index.
+
+> **Image placeholder:** the Residue Types table and the selected type's color and default-link controls.

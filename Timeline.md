@@ -44,6 +44,10 @@ Right click a legend entry to edit its **Plot Type**, **Color**, and the marker 
 
 Click a legend entry to show or hide the series. Drag it to another subplot to move it, or outside the plots to remove it. **Remove** in the legend editor also removes it.
 
+## Periodic values
+
+Periodic script values such as dihedrals wrap around their period rather than having unrelated ends. When a subplot uses a periodic axis, drag the axis to turn it or right-click it to choose where to cut the displayed period, including a cut in a sparsely populated region. This changes the view, not the underlying values. Population summaries use circular statistics for periodic quantities.
+
 ## Evaluation status
 
 Script edits do not silently recompute the trajectory. Previously evaluated results remain visible; outdated results are faded and their labels or tooltips indicate their status. Partial results report their available frame count. Return to the [Script editor](Script-editor#evaluation-and-status) and press **Evaluate** to bring them up to date.
