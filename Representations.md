@@ -42,6 +42,7 @@ For filters or colors that depend on the current frame, **auto-update** reevalua
 | **Ball And Stick** | atoms and bonds | **balls**, **sticks** |
 | **Ribbons** | flat protein-backbone ribbons | **width**, **thickness** |
 | **Cartoon** | protein secondary structure, and recognized lipid and nucleic-acid anatomy | **coil**, **sheet**, **helix**, plus lipid/nucleic controls when available |
+| **Bonds** | a selected set of bonds or interactions | line/stick style, radius and color |
 | **Electronic Structure** | orbitals and density properties provided by the loaded data | source, surface, color and resolution controls |
 | **Dipole Moment** | a dipole supplied by the loaded data | dipole, index when needed, color, scale, radius and offset |
 | **Simulation Box** | the system's unit cell | color, thickness and axes |
@@ -56,7 +57,7 @@ For recognized lipids, Cartoon draws head spheres and smooth tails. **two head s
 
 Nucleic cartoons show the backbone as a band, the sugar and base rings as slabs, and a connection from sugar to base. **nucleic backbone** and **nucleic rings** tune their radii when that anatomy exists in the system.
 
-These drawings require recognized structural information; a file without the needed backbone or lipid anatomy cannot provide the same cartoon.
+These drawings require recognized structural information; a file without the needed backbone or lipid anatomy cannot provide the same cartoon. For nucleic acids, the default is a Cartoon only when at least 10 recognized nucleotides are all on a recognized backbone; otherwise the default uses ordinary atom or bead representations. You can change representations manually.
 
 > **Image placeholder:** protein, lipid and nucleic-acid cartoons, with the matching Geometry controls beside each example.
 
@@ -66,19 +67,25 @@ For Licorice and Ball And Stick, **bond orders** draws multiple bonds and aromat
 
 **bond color** chooses **Nearest Atom**, **Smooth Atom** or **Uniform Color**; **sharpness** controls the color transition where applicable.
 
+When present, **non-covalent bonds** draws hydrogen bonds and other marked interactions dashed, and **elastic bonds** shows applicable coarse-grained elastic-network or restraint bonds. These controls do not turn those interactions into ordinary covalent molecule bonds.
+
+The separate **Bonds** type can filter a bond set, for example `bond(kind="hydrogen")`, or atoms, in which case it shows the bonds among them. An atom representation can also accept a bond set and show its atoms. See [Bonds and interactions](Bonds-and-interactions) for editing and tracking bonds.
+
 Where a system has chain breaks, **chain gaps** is offered for Cartoon, Ribbons, Licorice and Ball And Stick. It draws dashed connections across missing or unbonded parts of a chain.
 
 ## Color mapping
 
-The **atom color** choices include:
+The **coloring** choices include:
 
 | Choice | Mapping |
 |---|---|
-| **Uniform Color** | one chosen color |
-| **Type** | atom or bead type |
-| **Serial** | a pseudo-random color from the atom index |
-| **Res Name**, **Seq Id**, **Res Idx** | residue name, sequence identifier or residue index |
-| **Chain Id**, **Chain Idx** | chain identifier or index |
+| **Uniform** | one chosen color |
+| **Atom Type** | atom or bead type |
+| **Atom Index** | a pseudo-random color from the atom index |
+| **Res Name**, **Res Id**, **Res Index** | residue name, sequence identifier or residue index |
+| **Res Type** | editable residue-type colors from the [System window](System-window#residue-types) |
+| **Chain Id**, **Chain Index** | chain identifier or index |
+| **Part Index** | covalent part index |
 | **Secondary Structure** | editable colors for unknown, coil, helix and sheet |
 | **Attribute** | a per-atom attribute through a color scale |
 

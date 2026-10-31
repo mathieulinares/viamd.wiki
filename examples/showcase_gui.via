@@ -30,7 +30,7 @@ Tension=0
 Interpolation=2
 
 [Timeline]
-NumSubplots=3
+NumSubplots=4
 
 [TimelineSeries]
 Subplot=0
@@ -48,7 +48,7 @@ Colormap=5
 ColormapAlpha=1
 
 [TimelineSeries]
-Subplot=0
+Subplot=1
 Source=script
 Variant=values
 Path=script/coul
@@ -63,7 +63,7 @@ Colormap=5
 ColormapAlpha=1
 
 [TimelineSeries]
-Subplot=1
+Subplot=2
 Source=script
 Variant=values
 Path=script/nb
@@ -78,7 +78,7 @@ Colormap=5
 ColormapAlpha=1
 
 [TimelineSeries]
-Subplot=2
+Subplot=3
 Source=script
 Variant=values
 Path=script/dih
@@ -93,7 +93,7 @@ Colormap=5
 ColormapAlpha=1
 
 [TimelineSeries]
-Subplot=2
+Subplot=0
 Source=script
 Variant=values
 Path=script/drift
@@ -276,10 +276,6 @@ nb = count(resname("SOL") and within(4.0,resname("AIN")),'residue');
 dih = dihedral(1198, 1207, 1208, 1209);
 drift = rmsd(backbone());
 coul = attr("edr/coul_sr_protein_ain");
-rama = ramachandran(protein);
-rama_loop = ramachandran(residue(100:140));
-shape = shapespace(resname("AIN"));
-shape_res = shapespace(residue(100:130));
 """
 
 [ActiveSelection]
@@ -303,12 +299,6 @@ GroupBy=0
 Cutoff=1
 
 [DensityVolume]
-LayerCount=3
-ActiveLayer=0
-ShowCoordinateSystem=1
-
-[DensityVolumeLayer]
-Visible=1
 PropertySource=script
 PropertyPath=script/VO
 DvrEnabled=0
@@ -332,206 +322,84 @@ BoundingBoxColor=0,0,0,1
 ShowBoundingBox=1
 ShowReferenceStructures=1
 ShowReferenceEnsemble=0
+ShowCoordinateSystem=1
+ShowPanel=1
 RepType=2
 RepColorMapping=1
 RepParam=1,1,1,1
 RepColor=1,1,1,1
 
-[DensityVolumeLayer]
-Visible=1
-PropertySource=script
-PropertyPath=script/VH
-DvrEnabled=0
-DvrColormap=5
-DvrAlphaScale=1
-DvrRange=0,1
-IsoEnabled=1
-IsoCount=2
-IsoValue0=1.9
-IsoColor0=0.12,0.2,0.88,0.34
-IsoValue1=5.4
-IsoColor1=0.24,0.14,0.89,1
-ClipMin=0,0,0
-ClipMax=1,1,1
-LegendEnabled=1
-LegendCheckerboard=1
-LegendColormapMode=2
-ResolutionScale=2
-ClipVolumeColor=1,0,0,1
-BoundingBoxColor=0,0,0,1
-ShowBoundingBox=0
-ShowReferenceStructures=1
-ShowReferenceEnsemble=0
-RepType=0
-RepColorMapping=1
-RepParam=1,1,1,1
-RepColor=1,1,1,1
-
-[DensityVolumeLayer]
-Visible=1
-PropertySource=script
-PropertyPath=script/VO
-DvrEnabled=0
-DvrColormap=5
-DvrAlphaScale=1
-DvrRange=0,1
-IsoEnabled=1
-IsoCount=1
-IsoValue0=9.0
-IsoColor0=0.95,0.8,0.1,1
-ClipMin=0,0,0
-ClipMax=1,0.5,1
-LegendEnabled=1
-LegendCheckerboard=1
-LegendColormapMode=2
-ResolutionScale=2
-ClipVolumeColor=1,0,0,1
-BoundingBoxColor=0,0,0,1
-ShowBoundingBox=0
-ShowReferenceStructures=0
-ShowReferenceEnsemble=0
-RepType=0
-RepColorMapping=1
-RepParam=1,1,1,1
-RepColor=1,1,1,1
-
 [Ramachandran]
-Filter=all
-PropertyName=rama
-ReferenceAlpha=0.85
-ReferenceMode=0
-ReferenceColormap=6
-ReferenceLineColor=1,1,1,1
-ShowReference=1
-LayoutMode=0
+View=-1
+ShowLayers=1
+ShowTicks=1
+Layers=3
 
-[RamachandranLayout]
-NumSubplots=1
-
-[RamachandranSeries]
-Subplot=0
-Source=script
-Variant=values
-Path=script/rama
+[RamachandranLayer]
+Name=Protein current frame
+Visible=1
+Source=system
+Frames=current
+Filter=protein()
+FollowSelection=0
+Style=points
 Color=0.9,0.3,0.2,1
-PlotType=scatter
-Marker=0
-MarkerSize=3
-BarWidth=1
-NumBins=128
-UseColormap=0
-Colormap=5
-ColormapAlpha=1
-ShowPoints=1
-PointsAll=0
-IsoLines=1
-IsoLevels=1
-DensityMap=0
-IsoCount=4
-DensityColormap=4
-DensityAlpha=0.8
-Smoothing=2
+Opacity=1
+PointColoring=layer
+PointSize=5
 
-[RamachandranSeries]
-Subplot=0
-Source=script
-Variant=values
-Path=script/rama
+[RamachandranLayer]
+Name=Protein all frames
+Visible=1
+Source=system
+Frames=all
+Filter=protein()
+FollowSelection=0
+Style=heatmap
 Color=0.2,0.6,0.9,1
-PlotType=scatter
-Marker=0
-MarkerSize=3
-BarWidth=1
-NumBins=128
-UseColormap=0
-Colormap=5
-ColormapAlpha=1
-ShowPoints=0
-PointsAll=0
-IsoLines=0
-IsoLevels=0
-DensityMap=1
-IsoCount=4
-DensityColormap=4
-DensityAlpha=0.5
-Smoothing=2
+Opacity=0.5
+Bandwidth=5
+Colormap=Viridis
+LogScale=0
 
-[RamachandranSeries]
-Subplot=0
-Source=script
-Variant=values
-Path=script/rama_loop
-Color=1,0.9,0.2,1
-PlotType=scatter
-Marker=0
-MarkerSize=6
-BarWidth=1
-NumBins=128
-UseColormap=0
-Colormap=5
-ColormapAlpha=1
-ShowPoints=1
-PointsAll=0
-IsoLines=0
-IsoLevels=0
-DensityMap=0
-IsoCount=4
-DensityColormap=4
-DensityAlpha=0.8
-Smoothing=2
+[RamachandranLayer]
+Name=Reference
+Visible=1
+Source=reference
+Style=contours
+Color=0.8,0.8,0.8,1
+Opacity=0.6
+Fill=1
+Lines=0
 
 [ShapeSpace]
-Filter=all
-PropertyName=shape
+ShowLayers=1
+ShowGrid=1
+Layers=2
 
-[ShapeSpaceLayout]
-NumSubplots=1
-
-[ShapeSpaceSeries]
-Subplot=0
-Source=script
-Variant=values
-Path=script/shape_res
-Color=0.5,0.8,0.5,1
-PlotType=scatter
-Marker=0
-MarkerSize=4
-BarWidth=1
-NumBins=128
-UseColormap=1
-Colormap=5
-ColormapAlpha=1
-ShowPoints=1
-PointsAll=1
-IsoLines=1
-IsoLevels=1
-DensityMap=0
-IsoCount=5
-DensityColormap=4
-DensityAlpha=0.6
-Smoothing=2
-
-[ShapeSpaceSeries]
-Subplot=0
-Source=script
-Variant=values
-Path=script/shape
+[ShapeSpaceLayer]
+Name=Aspirin current frame
+Visible=1
+Filter=resname("AIN")
+UseMass=1
+Frames=current
+Style=points
 Color=1,0.4,0.1,1
-PlotType=scatter
-Marker=0
-MarkerSize=8
-BarWidth=1
-NumBins=128
-UseColormap=0
-Colormap=5
-ColormapAlpha=1
-ShowPoints=1
-PointsAll=0
-IsoLines=0
-IsoLevels=0
-DensityMap=0
-IsoCount=4
-DensityColormap=4
-DensityAlpha=0.8
-Smoothing=2
+Opacity=1
+PointColoring=layer
+PointSize=8
 
+[ShapeSpaceLayer]
+Name=Residues 100 to 110, all frames
+Visible=1
+Filter=residue(100:110)
+UseMass=1
+Frames=all
+Style=contours
+Color=0.5,0.8,0.5,1
+Opacity=0.6
+Fill=0
+Lines=1
+LineWidth=1.5
+Levels=0.5,0.8,0.95
+Bandwidth=auto

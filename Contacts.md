@@ -1,6 +1,6 @@
 # Contacts
 
-![The Contacts window for the aspirin system, grouped by residue](img/Contacts/contacts.png)
+> **Image placeholder:** the current Contacts window with Residue, Molecule, Chain and Part grouping choices.
 
 The **Contacts** window (**Windows > Contacts**) tells which parts of the system touch each other in the current frame, and, for a system that carries its force field, how strongly they interact.
 
@@ -10,10 +10,12 @@ The system is divided into groups, and every pair of particles that belong to tw
 
 | Setting | What it does |
 |---|---|
-| **Groups** | The unit of the analysis: **Residue**, or **Molecule / chain**. |
+| **Groups** | The unit of the analysis: **Residue**, **Molecule**, **Chain** or **Part**. |
 | **Surface distance (Å)** | Two particles are in contact when the gap between their van der Waals surfaces is smaller than this. 0 means touching, a negative value asks for overlap. The default is 1 Å. |
 
 Press **Compute for current frame**. The work runs in the background on a copy of the coordinates of the frame that is shown when you press the button. Move to another frame and press it again to update the result.
+
+These groups have different meanings; see [Selection](Selection#what-a-click-selects). Particles without a group of the chosen kind are excluded, for example an ion with no chain when grouping by Chain. Check the grouping and the reported group count before interpreting contacts.
 
 ## Energy
 

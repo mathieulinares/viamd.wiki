@@ -22,7 +22,7 @@
 | Previous or next frame | <kbd>←</kbd> and <kbd>→</kbd> |
 | Ten frames at a time | <kbd>Ctrl</kbd> + <kbd>←</kbd> or <kbd>→</kbd> |
 
-<kbd>Space</kbd> plays and pauses in the plot windows too. While the Movie window is open it plays the movie instead; see the [Movie maker](Movie-maker).
+<kbd>Space</kbd> plays and pauses in the plot windows too. On the separate `video` branch, it plays the movie while the Movie window is open; see the [Movie maker](Movie-maker).
 
 ## Plot windows
 
@@ -32,10 +32,11 @@
 | Pan | left mouse button, drag |
 | Reset the view | double click |
 | Jump to a frame (Timeline) | <kbd>Ctrl</kbd> + left click |
-| Select a region (Ramachandran, Shape space) | right mouse button, drag |
-| Edit a series | right click its legend entry or its chip |
-| Show or hide a series | click its chip |
-| Remove a series | drag its chip out of the window |
+| Select residues or structures (Ramachandran, Shape space) | <kbd>Shift</kbd> + left click or drag |
+| Deselect residues or structures (Ramachandran, Shape space) | <kbd>Shift</kbd> + right click or drag |
+| Edit a series | right click its legend entry |
+| Show or hide a series | click its legend entry |
+| Move or remove a series | drag its legend entry to another subplot or outside the plots; alternatively, use **Remove** in its legend menu |
 
 See [Working with series](Working-with-series).
 
@@ -88,4 +89,4 @@ When a completion list is open, accepting a suggestion is separate from applying
 
 ## Movie maker
 
-See the pages of the [Movie maker](Movie-maker) for all its keys. The main ones: <kbd>K</kbd> adds a keyframe, <kbd>Tab</kbd> switches between Scene view and Movie preview, <kbd>Space</kbd> plays the movie, <kbd>Esc</kbd> stops a recording, <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo.
+The [Movie maker](Movie-maker) is on the separate `video` branch. Its main keys: <kbd>K</kbd> adds a keyframe, <kbd>Tab</kbd> switches between Scene view and Movie preview, <kbd>Space</kbd> plays the movie, <kbd>Esc</kbd> stops a recording, <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo.

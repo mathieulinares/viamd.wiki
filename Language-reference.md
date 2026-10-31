@@ -1,7 +1,6 @@
 # Language reference
 
-> This page is copied from the mdlib script reference (`docs/script_reference.md`), the same text as the in-application help. This copy matches the mdlib version used by VIAMD upstream `master` at `38a891d5` (19 October 2026); an older binary can have an older reference.
-
+> This page is based on the mdlib script reference, the same source as the in-application help, at commit `c68cfedd` pinned by the VIAMD `docu` baseline at `a1466a3b`. A few examples here correct that source's description of `protein()` grouping; other builds can have a different reference.
 
 The mdlib scripting language is a small, declarative language for describing **what to measure** in a molecular
 system: selections of atoms, geometric quantities, distributions and volumes. You write a handful of assignments,
@@ -18,7 +17,7 @@ in-application help and the wiki.
 - [Contexts: `in` and `out`](#contexts-in-and-out)
 - [What becomes a property](#what-becomes-a-property)
 - [Procedure index](#procedure-index)
-- Reference: [Selectors](#selectors), [Properties](#properties), [Geometry](#geometry),
+- Reference: [Selectors](#selectors), [Bond sets](#bond-sets), [Properties](#properties), [Geometry](#geometry),
   [Math](#math), [Linear algebra and constructors](#linear-algebra-and-constructors),
   [Combining and reshaping](#combining-and-reshaping), [Data from outside the structure](#data-from-outside-the-structure)
 - [Implicit conversions](#implicit-conversions)
@@ -152,7 +151,7 @@ Arithmetic (`+ - * /`) works on `int`, `float`, and their arrays, element-wise; 
 array. `volume` values can be added, subtracted, multiplied and divided with each other or with a scalar. A
 `distribution` can only be scaled by a number (`2.0 * g`, `g / 2.0`) and combined with another by
 [`pool`](#pool); see [Distributions](#distributions) for why. Comparisons work on `float`s and arrays of them (a scalar is compared with every element) and give a
-`bool` or an array of `bool`. `and`, `or`, `xor`, `not` combine **bitfields** (atom selections) and, separately,
+`bool` or an array of `bool`. `and`, `or`, `xor`, `not` combine **atomsets** (atom selections) and, separately,
 `bool`s and arrays of `bool` element by element. A `bool` value cannot be published as a property, so comparisons are
 building blocks for other expressions rather than results in their own right.
 
@@ -190,23 +189,34 @@ n = count(sel=protein(), unit="residue");
 | `int`, `float`, `bool` | Scalars. `int` converts implicitly to `float`. |
 | `string` | Text, used to match names. |
 | `irange`, `frange` | Integer / float ranges; `irange` converts to `frange`. |
-| `bitfield` | A set of atoms — the value of every selector. |
-| `T[n]` | An array of `n` elements of type `T`. `bitfield[n]` is *n* selections, typically *n* residues or chains. |
+| `atomset` | A set of atoms — the value of every selector. |
+| `T[n]` | An array of `n` elements of type `T`. `atomset[n]` is *n* selections, typically *n* residues or chains. |
 | `float[2]`, `float[3]`, `float[4]`, `float[4][4]` | Vectors and matrices (`vec2`, `vec3`, `vec4`, 4×4 matrix). |
-| `position` | Not a real type: the argument of a geometric procedure. It accepts atom indices or ranges (`1:3`), bitfields (their centre of mass is used), or `float[3]` vectors. See [Coordinate arguments](#coordinate-arguments). |
+| `position` | Not a real type: the argument of a geometric procedure. It accepts atom indices or ranges (`1:3`), atomsets (their centre of mass is used), or `float[3]` vectors. See [Coordinate arguments](#coordinate-arguments). |
 | `distribution` | A 1024-bin histogram (for example `rdf`, `density_x`), with a weight per bin; see [Distributions](#distributions). `distribution[n]` is *n* of them, e.g. `rdf(...) in residue(1:3)`. |
 | `volume` | `float[128][128][128]` grid (for example `sdf`). |
 | `contact` | The group pairs in contact in a frame, from [`contacts`](#contacts); read with [`count`](#count) and [`degree`](#degree). |
 | `plane` | The plane fitted to a group of atoms or to positions, from [`plane`](#plane): its centroid, oriented normal, radius and how far the atoms are from it; read with [`centroid`](#centroid), [`normal`](#normal), [`radius`](#radius), [`deviation`](#deviation) and [`angle`](#angle). `plane[n]` is *n* of them. |
+| `bondset` | A set of bonds, from [`bond`](#bond): the persistent bonds of the system it picks, and bonds computed for a frame (those [`formed`](#formed) in it). Not a set of atoms, which would bring in every bond among its atoms; [`atom`](#atom) gives the atoms of the bonds, and a filter of atoms (a representation, a selection) which picks bonds picks their atoms. Within an expression the two do not mix: `protein() and bond()` is an error. `bondset[n]` is *n* sets, for example the bonds within each residue. |
+| `bond_delta` | The bonds formed and broken in a frame, from [`bond_delta`](#bond_delta); read with [`formed`](#formed), [`broken`](#broken) and [`bond`](#bond). |
 | `pucker` | How a ring of 5 to 7 atoms is puckered, from [`pucker`](#pucker): its Cremer-Pople coordinates and the name of its conformation; read with [`amplitude`](#amplitude), [`phase`](#phase), [`theta`](#theta) and [`pseudorotation`](#pseudorotation). |
 
 Units propagate through arithmetic: `distance(1,2) - distance(1,3)` is in Å, `distance(1,2) * distance(1,3)` in Å²,
 `distance(1,2) / distance(1,3)` is dimensionless, and scaling by a plain number (`2.0 * distance(1,2)`) keeps the
-unit. Other operations produce a plain number without a unit tag: adding a bare number to a quantity
-(`distance(1,2) + 1.0`), unary minus, and the math functions (`abs`, `sqrt`, `min`, ...). Reported units: `distance`
+unit, and so does unary minus. Other operations produce a plain number without a unit tag: adding a bare number to a
+quantity (`distance(1,2) + 1.0`) and the math functions (`abs`, `sqrt`, `min`, ...). Reported units: `distance`
 in Å, `angle` and `dihedral` in rad, `density_*` in kg/m³, `sdf` in count/Å³; `PI` and `TAU` carry the unit rad.
 `count`, `rdf` and `porosity` are dimensionless. Treat a missing unit tag as "unknown", not as a guarantee that the
 value is dimensionless.
+
+Periodic values propagate the same way. A value is periodic when it is the same as itself plus a whole period, as an
+angle about an axis is: `dihedral` (in `[-π, π)`), `phase` and `pseudorotation` (in `[0, 2π)`) and `atan2`. Moved
+along or scaled by a constant (`dihedral(1,2,3,4) * 180 / PI` has a period of 360), negated, added to or subtracted
+from another of the same period (`dihedral(1,2,3,4) - dihedral(2,3,4,5)`), gathered into an array, indexed, or the
+`min`, `max` or `sum` of an array of them, it stays periodic. What no longer lies on a circle (`abs`, `cos`, a
+product of two angles) does not. A periodic property is plotted cut where its values are least likely to be: a
+dihedral at 0, where torsions are eclipsed, a pseudorotation at 270 degrees (O4'-exo). Its mean, spread and extent
+over a population are circular: the mean of 179 and -179 degrees is 180, not 0.
 
 ### Coordinate arguments
 
@@ -214,25 +224,25 @@ Every procedure documented with `position` arguments (`distance`, `angle`, `dihe
 `rdf`, `within(radius, around)`, ...) accepts any of:
 
 - **atom indices** such as `1`, `1:3` or `{1, 5, 9}`. Inside a context these are relative to that context;
-- **a bitfield** such as `residue(1)` or `element("C")`;
+- **an atomset** such as `residue(1)` or `element("C")`;
 - **a `float[3]` vector**, e.g. `vec3(0, 0, 0)`, or the result of `com(...)`;
-- **an array of bitfields**, e.g. `residue(1:3)` or `ring()`.
+- **an array of atomsets**, e.g. `residue(1:3)` or `ring()`.
 
 How a selection is turned into positions depends on the procedure, but the rule of thumb is:
 
 | Argument | `distance`, `angle`, `dihedral`, `com` | `distance_pair`, `coord*` | `rdf`, `within`, `plane`, `shape_weights` |
 |---|---|---|---|
-| single bitfield / index range | one point: the mass-weighted centre of mass | every atom, individually | every atom, individually (see each entry) |
-| array of bitfields (`residue(1:3)`) | see below | one centre of mass **per element** | see each entry |
+| single atomset / index range | one point: the mass-weighted centre of mass | every atom, individually | every atom, individually (see each entry) |
+| array of atomsets (`residue(1:3)`) | see below | one centre of mass **per element** | see each entry |
 
-`distance`, `com` and `within` *merge* an array of bitfields into one selection first, so `com(residue(1:3))` is the
+`distance`, `com` and `within` *merge* an array of atomsets into one selection first, so `com(residue(1:3))` is the
 centre of mass of all three residues together and `distance(residue(1:3), vec3(0,0,0))` is a single value. To get
 one value per residue, use a [context](#contexts-in-and-out): `distance(1, vec3(0,0,0)) in residue(1:3)`, or use a
 procedure that keeps the elements apart such as `distance_pair(residue(1:3), vec3(0,0,0))` (three values) or
 `coord_x(residue(1:3))` (three values: the x coordinate of each residue's centre of mass).
 
 Procedures that describe a structure rather than reduce it to a point, [`plane`](#plane), [`rmsd`](#rmsd) and
-[`pucker`](#pucker), keep the bitfields of an array apart and give one result per bitfield. Take their
+[`pucker`](#pucker), keep the atomsets of an array apart and give one result per atomset. Take their
 [`union`](#union) for one result over all of them: `plane(union(residue(1:3)))`.
 
 `distance_min` and `distance_max` follow a rule of their own: they measure atoms, not centres of mass, and give one
@@ -282,7 +292,7 @@ Assignments compile to *values*. Only some of them are published as **properties
 - a `distribution` (`rdf`, `density_x/y/z`), accumulated over all frames, or an array of them,
 - a `volume` (`sdf`), accumulated over all frames.
 
-Constants, plain selections (a `bitfield`), strings and ranges are *not* properties; they exist to be used by other
+Constants, plain selections (an `atomset`), strings and ranges are *not* properties; they exist to be used by other
 statements. The engine publishes each property under the attribute `script/<name>`. A script with no property at
 all (`a = count(protein());`, which is constant) cannot be evaluated and reports "no properties".
 
@@ -306,14 +316,16 @@ pools: `(a + b)` or `(a - b)` per frame, then summed over the frames, is not `a 
 | Category | Procedures |
 |---|---|
 | [Selectors: atoms](#selectors-atom-level) | [`all`](#all), [`atom`](#atom), [`element`](#element), [`name`](#name) (`label`, `type`), [`backbone`](#backbone), [`side`](#side) (`sidechain`), [`ion`](#ion), [`nucleoside`](#nucleoside), [`nucleobase`](#nucleobase), [`head`](#head), [`tail`](#tail), [`ring`](#ring) |
-| [Selectors: residues](#selectors-residue-level) | [`protein`](#protein), [`nucleic`](#nucleic) (`nucleotide`), [`water`](#water), [`lipid`](#lipid), [`qm`](#qm), [`environment`](#environment), [`resname`](#resname) (`residue`, `component`), [`resid`](#resid), [`residue`](#residue), [`component`](#component) |
-| [Selectors: instances](#selectors-instance-level) | [`instance`](#instance), [`chain`](#chain), [`chain_id`](#chain_id), [`auth_id`](#auth_id) |
+| [Selectors: by kind](#selectors-by-kind) | [`polymer`](#polymer), [`protein`](#protein), [`nucleic`](#nucleic), [`water`](#water), [`lipid`](#lipid), [`glycan`](#glycan) |
+| [Selectors: residues](#selectors-residue-level) | [`nucleotide`](#nucleotide), [`qm`](#qm), [`environment`](#environment), [`resname`](#resname) (`residue`, `component`), [`resid`](#resid), [`residue`](#residue), [`component`](#component) |
+| [Selectors: chains, molecules and parts](#selectors-chains-molecules-and-parts) | [`chain`](#chain) (`chain_id`, `auth_id`), [`molecule`](#molecule), [`part`](#part) |
 | [Selectors: structure matching](#selectors-structure-matching) | [`smiles`](#smiles), [`match`](#match) |
 | [Selectors: spatial](#selectors-spatial) | [`within`](#within), [`within_x`](#within_x), [`within_y`](#within_y), [`within_z`](#within_z), [`within_xyz`](#within_xyz) |
 | [Properties](#properties) | [`distance`](#distance), [`distance_min`](#distance_min), [`distance_max`](#distance_max), [`distance_pair`](#distance_pair), [`angle`](#angle), [`dihedral`](#dihedral), [`rmsd`](#rmsd), [`rdf`](#rdf), [`density_x`](#density_x) / [`density_y`](#density_y) / [`density_z`](#density_z), [`density`](#density), [`pool`](#pool), [`sdf`](#sdf), [`count`](#count), [`contact_count`](#contact_count), [`contacts`](#contacts), [`degree`](#degree), [`porosity`](#porosity) |
 | [Geometry](#geometry) | [`com`](#com), [`plane`](#plane), [`centroid`](#centroid), [`normal`](#normal), [`radius`](#radius), [`deviation`](#deviation), [`pucker`](#pucker), [`amplitude`](#amplitude), [`phase`](#phase), [`theta`](#theta), [`pseudorotation`](#pseudorotation), [`shape_weights`](#shape_weights), [`coord`](#coord), [`coord_x`](#coord_x) / [`coord_y`](#coord_y) / [`coord_z`](#coord_z), [`coord_xy`](#coord_xy) / [`coord_xz`](#coord_xz) / [`coord_yz`](#coord_yz) |
 | [Math](#math) | [`sqrt`](#sqrt), [`cbrt`](#cbrt), [`abs`](#abs), [`floor`](#floor), [`ceil`](#ceil), [`sin`](#sin), [`cos`](#cos), [`asin`](#asin), [`acos`](#acos), [`atan`](#atan), [`atan2`](#atan2), [`log`](#log), [`log2`](#log2), [`log10`](#log10), [`exp`](#exp), [`exp2`](#exp2), [`pow`](#pow), [`min`](#min), [`max`](#max) |
 | [Linear algebra](#linear-algebra-and-constructors) | [`vec2`](#vec2), [`vec3`](#vec3), [`vec4`](#vec4), [`dot`](#dot), [`cross`](#cross), [`length`](#length), [`normalize`](#normalize), [`mul`](#mul) |
+| [Bond sets](#bond-sets) | [`bond`](#bond), [`atom`](#atom), [`bond_delta`](#bond_delta), [`formed`](#formed), [`broken`](#broken), and [`count`](#count), [`length`](#length) and `and` `or` `xor` `not` on bond sets |
 | [Combining](#combining-and-reshaping) | [`union`](#union), [`flatten`](#flatten), [`split`](#split), [`chunks`](#chunks), [`transpose`](#transpose), and the operators `and` `or` `xor` `not` on selections |
 | [External data](#data-from-outside-the-structure) | [`attr`](#attr) |
 
@@ -321,7 +333,7 @@ pools: `(a + b)` or `(a - b)` per frame, then summed over the frames, is not `a 
 
 ## Selectors
 
-A **selector** returns a `bitfield` (a set of atoms) or a `bitfield[]` (several sets — one per residue, chain, ring,
+A **selector** returns an `atomset` (a set of atoms) or a `atomset[]` (several sets — one per residue, chain, ring,
 ...). Selectors take no positions and do not change during a run, except the [spatial selectors](#selectors-spatial),
 which are re-evaluated for every frame.
 
@@ -339,14 +351,14 @@ polar      = element({"N", "O"}) or name("S*");
 
 ### Selectors: atom level
 
-These return a single `bitfield`.
+These return a single `atomset`.
 
 ### all
 
 <!-- proc name=all category=selector.atom -->
 
 ```text
-all() -> bitfield
+all() -> atomset
 ```
 
 Every atom in the system (or, inside a context, every atom of that context).
@@ -361,18 +373,26 @@ per_residue = count(all()) in residue(:);      # atoms per residue
 <!-- proc name=atom category=selector.atom -->
 
 ```text
-atom(indices: irange[]) -> bitfield
-atom(indices: int[])    -> bitfield
+atom(indices: irange[]) -> atomset
+atom(indices: int[])    -> atomset
+atom(b: bondset[])      -> atomset[]      # the atoms of bonds
 ```
 
 Select atoms by 1-based index. Indices are relative to the current context, so inside `in residue(:)` `atom(1)` is
 the first atom of each residue. An index outside the valid range is a compile error. Note that `atom` takes one
 argument: for several atoms write an array, `atom({1, 5, 9})`, or a range, `atom(1:9)`.
 
+Given [bond sets](#bond-sets), the atoms of their bonds, one set of atoms per set of bonds, as
+[`residue`](#residue) grows a selection to its residues. This is how bonds become atoms within an expression: a set of
+bonds and a set of atoms do not combine as they are. The complement of a bond set is the other bonds, so
+`not atom(bond(kind="hydrogen"))` is every atom outside of a hydrogen bond, while `atom(not bond(kind="hydrogen"))` is
+the atoms of every other bond, which a hydrogen bond's atoms have too.
+
 ```mdscript
 first_ten = atom(1:10);
 every_other = atom(1:2:20);                    # 1,3,5,...,19
 n_terminal = atom(1:4) in residue(1);          # first four atoms of residue 1
+metal_ligands = atom(bond(kind="coordinate")); # the metals and their ligand atoms
 ```
 
 ### element
@@ -380,8 +400,8 @@ n_terminal = atom(1:4) in residue(1);          # first four atoms of residue 1
 <!-- proc name=element category=selector.atom -->
 
 ```text
-element(symbol: string[]) -> bitfield
-element(z: irange[])      -> bitfield
+element(symbol: string[]) -> atomset
+element(z: irange[])      -> atomset
 ```
 
 Select by chemical element, either by symbol (`"C"`) or atomic number (`6`). Several values may be given as an
@@ -399,13 +419,14 @@ also_carbons = element(6);
 <a id="label"></a><a id="type"></a>
 
 ```text
-name(pattern: string[])  -> bitfield
-label(pattern: string[]) -> bitfield
-type(pattern: string[])  -> bitfield
+name(pattern: string[])  -> atomset
+label(pattern: string[]) -> atomset
+type(pattern: string[])  -> atomset
 ```
 
 Select atoms by atom name (for example `"CA"`, `"OW"`). `label` and `type` are aliases. Patterns may contain the
-wildcard `*` at the beginning, the end, or both ends (`"C*"`, `"*1"`, `"*H*"`); at most two `*` are allowed.
+wildcard `*`, which stands for any run of characters, anywhere and as often as needed: `"C*"` begins with C, `"*1"`
+ends with 1, `"*H*"` contains H, `"C*A"` begins with C and ends with A. Names are matched case and all.
 
 ```mdscript
 alpha_carbons = name("CA");
@@ -418,7 +439,7 @@ backbone_atoms = name({"N", "CA", "C", "O"});
 <!-- proc name=backbone category=selector.atom -->
 
 ```text
-backbone() -> bitfield
+backbone() -> atomset
 ```
 
 The atoms flagged as backbone in protein and nucleic-acid residues.
@@ -434,8 +455,8 @@ n_bb = count(backbone());
 <a id="sidechain"></a>
 
 ```text
-side()      -> bitfield
-sidechain() -> bitfield
+side()      -> atomset
+sidechain() -> atomset
 ```
 
 `sidechain()` selects the side-chain atoms of protein residues. `side()` selects the same plus the nucleoside
@@ -452,7 +473,7 @@ sc_of_first_residues = side() and residue(1:5);
 <!-- proc name=ion category=selector.atom -->
 
 ```text
-ion() -> bitfield
+ion() -> atomset
 ```
 
 Atoms of residues that were recognised as ions (for example Na⁺, Cl⁻).
@@ -467,7 +488,7 @@ solvent_and_ions = water() or ion();
 <!-- proc name=nucleoside category=selector.atom -->
 
 ```text
-nucleoside() -> bitfield
+nucleoside() -> atomset
 ```
 
 Atoms flagged as part of the nucleoside (sugar) portion of nucleic-acid residues.
@@ -481,7 +502,7 @@ sugars = nucleoside();
 <!-- proc name=nucleobase category=selector.atom -->
 
 ```text
-nucleobase() -> bitfield
+nucleobase() -> atomset
 ```
 
 Atoms flagged as part of the nucleobase of nucleic-acid residues.
@@ -495,7 +516,7 @@ bases = nucleobase();
 <!-- proc name=head category=selector.atom -->
 
 ```text
-head() -> bitfield
+head() -> atomset
 ```
 
 The atoms of the heads of the lipids: all of a lipid but its tails (see [`tail`](#tail)), hydrogens included. For a
@@ -513,7 +534,7 @@ p_z = coord_z(head() and element("P"));
 <!-- proc name=tail category=selector.atom -->
 
 ```text
-tail() -> bitfield[]
+tail() -> atomset[]
 ```
 
 One selection per tail of the lipids, with its branches and hydrogens: each acyl, alkyl or sphingoid chain, and the ring
@@ -534,8 +555,8 @@ n_tail_atoms = count(tail() and element("C"));
 <!-- proc name=ring category=selector.atom -->
 
 ```text
-ring(pattern: string[], kind: string[], size: irange) -> bitfield[]
-ring(index: irange[], kind: string[], size: irange)   -> bitfield[]      # by position
+ring(pattern: string[], kind: string[], size: irange) -> atomset[]
+ring(index: irange[], kind: string[], size: irange)   -> atomset[]      # by position
 ```
 
 **Parameters:** `pattern` or `index` (optional), `kind` and `size` (optional, given by name).
@@ -574,56 +595,82 @@ third = ring(3);                                        # the third ring of the 
 first_aromatic = ring(1, kind="aromatic") in residue(:); # the first aromatic ring of each residue that has one
 ```
 
-### Selectors: residue level
+### Selectors: by kind
 
-These return a `bitfield[]` with one selection per matching residue. Use them as the right-hand side of `in`, or
-pass them where a bitfield is accepted (an array of bitfields is then merged into one selection; [`rmsd`](#rmsd),
-[`plane`](#plane) and [`pucker`](#pucker) are the exceptions and give one value per selection).
+These return a `atomset[]` with one selection per [part](#part) of the kind: a strand of a polymer (with its caps and
+the modified residues bonded into it), a water. [`lipid`](#lipid) is one per lipid molecule, [`glycan`](#glycan) one per
+glycan tree. Within a context, the parts with an atom in it, whole. By position (`protein(2)`) the parts of the kind are
+counted as [`part`](#part) counts them, within a context those with an atom in it, each cut to it. Use them as the
+right-hand side of `in`, or pass them where an atomset is accepted (an array of atomsets is then merged into one
+selection; [`rmsd`](#rmsd), [`plane`](#plane) and [`pucker`](#pucker) are the exceptions and give one value per
+selection). One selection per residue is [`residue`](#residue) of them: `residue(protein())`.
+
+### polymer
+
+<!-- proc name=polymer category=selector.kind -->
+
+```text
+polymer()                 -> atomset[]
+polymer(index: irange[])  -> atomset[]
+```
+
+Every strand of a polymer: a peptide, a nucleic acid or any other polymer, one selection per strand. A strand goes on
+over a gap (residues missing from a crystal structure) and ends where the chemistry says the chain does. This is how a
+strand is selected where the data gives no chain ids (a GRO file, a topology, a PDB file written by a simulation): its
+position among the strands, `polymer(2)`. Where it does, `polymer() in chain("A")` is the strand of chain A without the
+ligands and waters filed under it.
+
+```mdscript
+strands = polymer();                                # one selection per strand
+second = polymer(2);                                # the second strand of the system
+strand_a = polymer() in chain("A");                 # the strand of chain A alone
+```
 
 ### protein
 
-<!-- proc name=protein category=selector.residue -->
+<!-- proc name=protein category=selector.kind -->
 
 ```text
-protein() -> bitfield[]
+protein()                 -> atomset[]
+protein(index: irange[])  -> atomset[]
 ```
 
-Every amino acid residue: those whose backbone was found and verified by its bonds, and those which are only named
-like an amino acid (missing atoms, a coarse grained model).
+Every peptide strand, one selection per strand: its amino acids (those whose backbone was found and verified by its
+bonds, and those only named like an amino acid: missing atoms, a coarse grained model), with the caps (ACE, NME) and
+the modified residues bonded into it. A free amino acid (a single residue bound as a ligand) is no strand.
 
 ```mdscript
-n_protein_atoms = count(protein());                 # the residues are merged into one selection
-d = distance(1, 2) in protein();                    # one value per protein residue
+n_protein_atoms = count(protein());                 # the strands are merged into one selection
+first = protein(1);                                 # the first peptide strand
+d = distance(1, 2) in residue(protein());           # one value per protein residue
 ```
 
 ### nucleic
 
-<!-- proc name=nucleic aliases=nucleotide category=selector.residue -->
-<a id="nucleotide"></a>
+<!-- proc name=nucleic category=selector.kind -->
 
 ```text
-nucleic()     -> bitfield[]
-nucleotide()  -> bitfield[]
+nucleic()                 -> atomset[]
+nucleic(index: irange[])  -> atomset[]
 ```
 
-Every nucleotide residue: those whose backbone was found and verified by its bonds, and those which are only named
-like a nucleotide. A free nucleotide ligand (GTP, ATP) is not one unless it is named like a residue of a nucleic acid.
-`nucleotide` is an alias.
+Every strand of a nucleic acid (DNA, RNA or a hybrid), one selection per strand. A free nucleotide ligand (GTP, ATP)
+is no strand. For the nucleotides one by one, see [`nucleotide`](#nucleotide).
 
 ```mdscript
 dna = nucleic();
-n_dna_atoms = count(nucleic());
+strands = count(nucleic(), "part");                 # the strands of a duplex
 ```
 
 ### water
 
-<!-- proc name=water category=selector.residue -->
+<!-- proc name=water category=selector.kind -->
 
 ```text
-water() -> bitfield[]
+water() -> atomset[]
 ```
 
-Every water molecule.
+Every water molecule, one selection each.
 
 ```mdscript
 solvent = water();
@@ -632,23 +679,62 @@ n_waters = count(water(), "residue");
 
 ### lipid
 
-<!-- proc name=lipid category=selector.residue -->
+<!-- proc name=lipid category=selector.kind -->
 
 ```text
-lipid() -> bitfield[]
+lipid() -> atomset[]
 ```
 
 Every lipid, sterols included: the lipids of the Martini lipidomes, coarse grained or atomistic by the same names
 (POPC, DPPC, CHOL, ...), the cholesterol of CHARMM (CHL1), and the molecules which are lipids by their structure
 whatever they are named: a polar head with a hydrocarbon chain of at least 8 carbons (a fatty acid, a phospholipid
 whose residue is named DPP in a PDB file), or a sterol. One selection per lipid MOLECULE, as for
-[`instance`](#instance): a lipid split into several residues (head and tails, as the AMBER lipids are) is one selection
+[`molecule`](#molecule): a lipid split into several residues (head and tails, as the AMBER lipids are) is one selection
 of all of them. Within a context, the lipids with an atom in it, whole. See [`head`](#head) and [`tail`](#tail) for its
 parts.
 
 ```mdscript
 membrane = lipid();
-n_lipids = count(lipid(), "structure");               # lipid molecules
+n_lipids = count(lipid(), "molecule");                # lipid molecules
+```
+
+### glycan
+
+<!-- proc name=glycan category=selector.kind -->
+
+```text
+glycan() -> atomset[]
+```
+
+Every glycan, one selection per glycan [part](#part): a tree of saccharides attached to a protein (N- or O-linked), an
+oligosaccharide on its own, a single sugar. Its residues are those with the ring of a monosaccharide, a furanose or a
+pyranose, whatever they are named (NAG, BGLCNA, MAN, ...). A glycan of a glycoprotein is of the protein's molecule,
+so `glycan()` is how it is selected alone. Within a context, the glycans with an atom in it, whole.
+
+```mdscript
+glycans = glycan();                                   # one selection per glycan tree
+glycans_a = glycan() in chain("A");                   # the glycans of chain A
+n = count(glycan(), "part");
+```
+
+### Selectors: residue level
+
+These return a `atomset[]` with one selection per matching residue.
+
+### nucleotide
+
+<!-- proc name=nucleotide category=selector.residue -->
+
+```text
+nucleotide()  -> atomset[]
+```
+
+Every nucleotide residue: those whose backbone was found and verified by its bonds, and those which are only named
+like a nucleotide. A free nucleotide ligand (GTP, ATP) is not one unless it is named like a residue of a nucleic acid.
+
+```mdscript
+bases = nucleotide();
+n = count(nucleotide());                              # the nucleotides, merged into one selection
 ```
 
 ### qm
@@ -656,7 +742,7 @@ n_lipids = count(lipid(), "structure");               # lipid molecules
 <!-- proc name=qm category=selector.residue -->
 
 ```text
-qm() -> bitfield[]
+qm() -> atomset[]
 ```
 
 The QM region: the atoms of the quantum chemistry calculation the system was loaded from (VeloxChem, Molden,
@@ -677,7 +763,7 @@ near_qm = within(5, qm());
 <!-- proc name=environment category=selector.residue -->
 
 ```text
-environment() -> bitfield[]
+environment() -> atomset[]
 ```
 
 The environment of the QM region: every atom which is not in it - the sites of a polarizable embedding, the MM
@@ -694,9 +780,9 @@ n_fragments = count(environment(), "residue");
 <!-- proc name=resname aliases=residue,component category=selector.residue -->
 
 ```text
-resname(pattern: string[])   -> bitfield[]
-residue(pattern: string[])   -> bitfield[]
-component(pattern: string[]) -> bitfield[]
+resname(pattern: string[])   -> atomset[]
+residue(pattern: string[])   -> atomset[]
+component(pattern: string[]) -> atomset[]
 ```
 
 Select residues by name. `residue` and `component` are aliases (see [`residue`](#residue) for the other overloads).
@@ -713,7 +799,7 @@ any_l = resname("L*");
 <!-- proc name=resid category=selector.residue -->
 
 ```text
-resid(ids: irange[]) -> bitfield[]
+resid(ids: irange[]) -> atomset[]
 ```
 
 Select residues by their **sequence number** as stored in the file (the number printed in a PDB or GRO file).
@@ -729,16 +815,16 @@ loop = resid(10:20);
 <!-- proc name=residue category=selector.residue -->
 
 ```text
-residue(pattern: string[])   -> bitfield[]      # same as resname
-residue(index: irange[])     -> bitfield[]      # by position
-residue(sel: bitfield[])     -> bitfield[]      # grow to whole residues
+residue(pattern: string[])   -> atomset[]      # same as resname
+residue(index: irange[])     -> atomset[]      # by position
+residue(sel: atomset[])     -> atomset[]      # grow to whole residues
 ```
 
 - `residue("ALA")` — select residues by name.
 - `residue(1:5)` — select residues by their **1-based position** in the system, `residue(:)` selects all. Inside a
   context the positions count the residues with an atom in the context, each cut to it: `residue(2) in chain(1)` is
   the second residue of the chain. A position past the last is a compile error without a context, and selects nothing
-  within one (a chain need not have a tenth residue). [`instance`](#instance), [`chain`](#chain) and
+  within one (a chain need not have a tenth residue). [`chain`](#chain), [`molecule`](#molecule) and
   [`ring`](#ring) count their positions the same way.
 - `residue(sel)` — every residue that the selection touches, expanded to its whole residue.
 
@@ -756,8 +842,8 @@ near = residue(within(4.0, residue(1)));     # whole residues within 4 Å of res
 <!-- proc name=component category=selector.residue -->
 
 ```text
-component(pattern: string[]) -> bitfield[]
-component(index: irange[])   -> bitfield[]
+component(pattern: string[]) -> atomset[]
+component(index: irange[])   -> atomset[]
 ```
 
 Alias of [`residue`](#residue) for the `string` and `irange` overloads. Coarse-grained and non-protein systems
@@ -768,92 +854,118 @@ first_component = component(1);
 named = component("PFT");
 ```
 
-### Selectors: instance level
+### Selectors: chains, molecules and parts
 
-An instance is one polymer chain or one molecule: each protein or nucleic-acid chain, and each ligand, lipid, ion
-and water molecule on its own. Instances come from the file where it has them (the asyms of an mmCIF file, the
-molecules of a GROMACS topology) and are otherwise inferred from the bonds and the chain ids. The identifier is not
-unique: the small molecules of one chain share it (all waters of chain A in an mmCIF file have one label), so
-`instance("W")` gives one selection per molecule. A **chain** is an instance of a polymer.
+A **chain** is what the data files under one chain identifier: the chain id of a PDB file, the author's chain id
+(`auth_asym_id`) of an mmCIF file. Whatever carries the id is of the chain, a protein and the ligands, ions and waters
+filed with it alike, and `chain("A")` is all of them, as **one** selection however the atoms are spread through the file.
+A chain id is a label, as an atom name is.
 
-### instance
+Where the data gives no chain ids (a GRO file, a topology, a PDB file written by a simulation), none are made up: the
+system has no chains, and `chain(...)` is a compile error, in each of its forms. A strand of a polymer is then found as what it is, a part of
+a polymer: [`polymer`](#polymer), `polymer(1)` by its position.
 
-<!-- proc name=instance category=selector.instance -->
+A **molecule** is atoms joined by bonds, and what holds together where the bonds do not say so: the atoms of a residue,
+and the residues of a polymer chain over a gap (residues missing from a crystal structure). A residue and a polymer
+chain are always within one molecule; a molecule may hold several chains (joined by a disulfide), and a ligand bonded
+to a protein is of its molecule. A metal coordinated by residues (the Mg of a GTP, the Zn of a zinc finger) is a molecule
+of its own, as are the waters around it, unless a topology bonds it into a molecule. An ion or a water is a molecule of
+its own. Where the system comes with a topology (a GROMACS `.tpr`, or a `.top` beside a `.gro`), its molecules are the
+molecules of the topology, as GROMACS has them, each of its molecule type: the two strands of a DNA duplex which
+martinize-dna writes as one molecule type are one molecule of two strands.
 
-```text
-instance(id: string[])     -> bitfield[]
-instance(index: irange[])  -> bitfield[]
-```
-
-Select instances by identifier or 1-based position, counted as [`residue`](#residue) counts its positions (inside a
-context among the instances with an atom in it).
-
-```mdscript
-first_instance = instance(1);
-by_id = instance("A");
-```
+A **part** is one polymer strand, one glycan tree, one ligand, one ion or one water: the parts the molecules are built
+of. A glycoprotein is one molecule of many parts, its strand and each of its glycans; a chain holds its strand and the
+ligands and waters filed under its id, each a part. A strand goes on over a gap and ends where the chemistry says the
+chain does; residues of no polymer are one part while each is bonded to one of it (the branches of a glycan). A bond
+from a side chain (a glycosylation, a disulfide) and a coordination bond join no parts.
 
 ### chain
 
-<!-- proc name=chain category=selector.instance -->
+<!-- proc name=chain aliases=chain_id,auth_id category=selector.chain -->
+<a id="chain_id"></a><a id="auth_id"></a>
 
 ```text
-chain(id: string[])     -> bitfield[]
-chain(index: irange[])  -> bitfield[]
-chain(sel: bitfield[])  -> bitfield[]      # grow to whole chains
+chain(id: string[])     -> atomset
+chain(index: irange[])  -> atomset[]
+chain(sel: atomset[])   -> atomset[]     # grow to whole chains
+chain_id(id: string[])  -> atomset
+auth_id(id: string[])   -> atomset
 ```
 
-Select chains by identifier (`"A"`), by 1-based position (`chain(1:2)`, counted as [`residue`](#residue) counts its
-positions), or expand a selection to every chain it touches.
+- `chain("A")` — every atom of the chain id, as one selection. Several ids, or a pattern (`"*"` as in
+  [`name`](#name)), select all of their atoms together. An id no chain has is a compile error which lists the ids
+  there are, and so is any id in a system whose data gives none (see [`polymer`](#polymer)). Inside a context, the atoms
+  of the context which carry the id. `chain_id` and `auth_id` are other names of it.
+- `chain(1:2)` — chains by their 1-based position, one selection per chain, counted as [`residue`](#residue) counts
+  its positions. The chains are in the order of their first atoms.
+- `chain(sel)` — every chain that the selection touches, whole, one selection per chain. Atoms in no chain add none.
 
 ```mdscript
-chain_a = chain("A");
-first_two = chain(1:2);
+chain_a = chain("A");                          # the protein of chain A, and its ligands and waters
+protein_a = protein() in chain("A");           # the protein alone
+first_two = chain(1:2);                        # two selections
 its_chain = chain(atom(1));                    # the chain that contains atom 1
+d = distance(com(chain("A")), com(chain("B")));
 ```
 
-### chain_id
+### molecule
 
-<!-- proc name=chain_id category=selector.instance -->
+<!-- proc name=molecule category=selector.chain -->
 
 ```text
-chain_id(id: string[]) -> bitfield[]
+molecule(index: irange[])  -> atomset[]
+molecule(sel: atomset[])   -> atomset[]     # grow to whole molecules
 ```
 
-Select chains by their identifier (the label in the file). Equivalent to `chain("...")`.
+- `molecule(1:3)` — molecules by their 1-based position, one selection per molecule, counted as
+  [`residue`](#residue) counts its positions. The molecules are in the order of their first atoms, and their atoms need
+  not be consecutive.
+- `molecule(sel)` — every molecule that the selection touches, whole, one selection per molecule.
 
 ```mdscript
-a = chain_id("A");
+its_molecule = molecule(atom(1));             # the molecule that contains atom 1
+near = molecule(within(4.0, resname("LIG"))); # the molecules within 4 Å of the ligand, whole
+n = count(water(), "molecule");
 ```
 
-### auth_id
+### part
 
-<!-- proc name=auth_id category=selector.instance -->
+<!-- proc name=part category=selector.chain -->
 
 ```text
-auth_id(id: string[]) -> bitfield[]
+part(index: irange[])  -> atomset[]
+part(sel: atomset[])   -> atomset[]     # grow to whole parts
 ```
 
-Select instances by their author-assigned identifier (as found in mmCIF files), which can differ from the label
-identifier used by `instance` and `chain_id`. A string that matches no instance is a compile error.
+- `part(1:3)` — parts by their 1-based position, one selection per part, counted as [`residue`](#residue) counts its
+  positions. The parts are in the order of their residues.
+- `part(sel)` — every part that the selection touches, whole, one selection per part: the glycan an atom is of,
+  without the protein it is attached to.
 
 ```mdscript
-by_author = auth_id("A");
+its_glycan = part(atom(19818));                # the glycan tree that atom 19818 is of
+strands = part(nucleic());                     # each strand of a duplex
+n = count(all(), "part");
 ```
 
 ### Selectors: structure matching
 
 These find where a structure occurs in the bonds of the system, written as a SMILES pattern or given as a selection
-of the system to use as a reference. They return a `bitfield[]` with one selection per occurrence. The occurrences
+of the system to use as a reference. They return a `atomset[]` with one selection per occurrence. The occurrences
 depend on the bonds only, so they are found once, when the script is compiled. Inside a context only the atoms of
 the context are searched. The full semantics are in `src/md_match.h`.
 
 Both take two named arguments:
 
-- `level`: where an occurrence lies. `"structure"` (the default): within one molecule, the atoms joined by covalent
-  bonds; a metal bound to another residue (the Mg of an ATP, the Zn of a zinc finger) is a molecule of its own.
-  `"residue"` (or `"component"`): within one residue, whose bonds to its neighbours are not part of the graph, so a
-  residue pattern ends at the peptide bond. `"chain"` (or `"instance"`): within one instance, a chain or a molecule.
+- `level`: where an occurrence lies. `"molecule"` (the default): within one [molecule](#molecule). Patterns follow
+  covalent bonds only: a metal coordinated by another residue is a molecule of its own here even where a topology
+  bonds it into one. `"residue"` (or `"component"`): within one residue, whose bonds to its
+  neighbours are not part of the graph, so a residue pattern ends at the peptide bond. `"part"`: within one
+  [part](#part) (a strand of a polymer, a glycan tree, a ligand), the bonds leaving it (a glycosylation, a disulfide)
+  not followed. `"chain"`: within one [chain](#chain), all that the data gives its id, the bonds leaving it (a disulfide
+  to another chain) not followed; atoms the data puts in no chain are not searched, and a system whose data gives no
+  chain ids is a compile error.
 - `mode`: which occurrences there are. `"unique"` (the default): one per set of atoms; a symmetric pattern fits the
   same atoms in several ways (a benzene ring in 12) and counts once. `"all"`: every way it fits. `"one_per_unit"`: the
   first in each unit of `level`. `"disjoint"`: occurrences which share no atoms, the first found winning.
@@ -873,10 +985,10 @@ belongs to the group, whichever of its atoms the charge was put on: `[O-]` finds
 <!-- proc name=smiles category=selector.structure -->
 
 ```text
-smiles(pattern: string, level: string, mode: string) -> bitfield[]
+smiles(pattern: string, level: string, mode: string) -> atomset[]
 ```
 
-**Parameters:** `pattern` (required), `level` (default `"structure"`) and `mode` (default `"unique"`), given by name.
+**Parameters:** `pattern` (required), `level` (default `"molecule"`) and `mode` (default `"unique"`), given by name.
 
 One selection per occurrence of a SMILES pattern, each with the hydrogens of its atoms. The pattern is read as a
 query, the way SMARTS reads the same string:
@@ -907,7 +1019,7 @@ d = distance_pair(smiles("c1ccccc1"), vec3(0, 0, 0));          # centre of each 
 <!-- proc name=match category=selector.structure -->
 
 ```text
-match(ref: bitfield, by: string, level: string, mode: string) -> bitfield[]
+match(ref: atomset, by: string, level: string, mode: string) -> atomset[]
 ```
 
 **Parameters:** `ref` (required), `by` (default `"element"`), `level` and `mode` as for [`smiles`](#smiles), given by
@@ -938,10 +1050,10 @@ known up front.
 <!-- proc name=within category=selector.spatial -->
 
 ```text
-within(radius: float,  around: position[]) -> bitfield
-within(radius: frange, around: position[]) -> bitfield
-within(radius: float)                       -> bitfield      # centre from the context
-within(radius: frange)                      -> bitfield
+within(radius: float,  around: position[]) -> atomset
+within(radius: frange, around: position[]) -> atomset
+within(radius: float)                       -> atomset      # centre from the context
+within(radius: frange)                      -> atomset
 ```
 
 **Parameters:** `radius` (required), `around` (optional).
@@ -970,7 +1082,7 @@ n_neighbours = count(within(3.0) in residue(1:5));
 <!-- proc name=within_x category=selector.spatial -->
 
 ```text
-within_x(range: frange) -> bitfield
+within_x(range: frange) -> atomset
 ```
 
 Atoms whose x coordinate lies in `range` (Å, in the coordinate system of the trajectory).
@@ -985,7 +1097,7 @@ left_half = within_x(:30.0);
 <!-- proc name=within_y category=selector.spatial -->
 
 ```text
-within_y(range: frange) -> bitfield
+within_y(range: frange) -> atomset
 ```
 
 Atoms whose y coordinate lies in `range`.
@@ -999,7 +1111,7 @@ slab = within_y(10:15);
 <!-- proc name=within_z category=selector.spatial -->
 
 ```text
-within_z(range: frange) -> bitfield
+within_z(range: frange) -> atomset
 ```
 
 Atoms whose z coordinate lies in `range`.
@@ -1014,7 +1126,7 @@ n_in_slab = count(within_z(20:25));
 <!-- proc name=within_xyz category=selector.spatial -->
 
 ```text
-within_xyz(x: frange, y: frange, z: frange) -> bitfield
+within_xyz(x: frange, y: frange, z: frange) -> atomset
 ```
 
 **Parameters:** `x`, `y`, `z` (all required).
@@ -1024,6 +1136,136 @@ Atoms inside an axis-aligned box.
 ```mdscript
 box = within_xyz(20:25, 20:25, 20:25);
 n_in_box = count(within_xyz(20:25, 20:25, 20:25));
+```
+
+---
+
+## Bond sets
+
+Bonds are values of their own, a `bondset`: a set of atoms cannot say which bonds are meant, as the atoms of a bond
+bring in every other bond among them. A bond is one of the system's persistent bonds, which the bond graph holds
+(covalent and coordination bonds, from which the rings, structures and chemistry are derived) together with the
+non-covalent bonds a file gives or a user marks (hydrogen bonds, interactions), or a bond computed for a frame (one
+[`formed`](#formed) in it). Bond sets combine with `and`, `or`, `xor` and `not` like selections, and give atoms with
+[`atom`](#atom), numbers with [`count`](#count) and [`length`](#length).
+
+The kinds, and what they select:
+
+| Kind | Bonds |
+|---|---|
+| `"covalent"` | Of the bond graph, not coordination |
+| `"coordinate"` | Metal-ligand bonds |
+| `"elastic"` | Springs of the force field which hold a coarse grained molecule in shape (an elastic network), or restraints: kept with the bonds, but no bonds of the molecule |
+| `"metallic"` | Between the atoms of a metal in bulk, at a surface or in a particle, to every neighbour of the first coordination shell: kept with the bonds, but no bonds of a molecule. What touches the metal has no bonds to it but those formed in a frame (`bond_delta`) |
+| `"noncovalent"` | Every non-covalent bond: `"interaction"` and `"hydrogen"` |
+| `"interaction"` | Non-covalent bonds of no particular kind: one a user marks between two atoms, a salt bridge, a halogen bond |
+| `"hydrogen"` | Hydrogen bonds |
+
+A bond is of one kind, so a charge-assisted hydrogen bond is a `"hydrogen"` bond.
+
+### bond
+
+<!-- proc name=bond category=bonds -->
+
+```text
+bond(a: atomset[],   b: atomset[], kind: string[], order: irange, resonance: string[], origin: string[]) -> bondset[]
+bond(d: bond_delta,  b: atomset[], kind: string[], order: irange, resonance: string[], origin: string[]) -> bondset
+```
+
+**Parameters:** `a` or `d`, and `b` (optional), `kind`, `order`, `resonance` and `origin` (optional, by name).
+
+The persistent bonds of the system which every filter given lets through, within the context (both atoms in it).
+
+- Without `a` and `b`: every bond.
+- With `a`: the bonds with both atoms in `a`, one set per element of `a`, so `bond(residue(:))` is the bonds within
+  each residue.
+- With `a` and `b`: the bonds with one atom in the element of `a` and the other in `b`.
+- With `b` alone: the bonds with an atom in `b`.
+
+An atom index stands for that atom, as for [`distance`](#distance): `bond(1, 4)` is the bond between the first and the
+fourth atom, if they have one.
+
+With a [`bond_delta`](#bond_delta) `d` in place of `a`: the bonds of the frame within its scope, the persistent bonds
+with an atom in it which are not broken and those formed, with an atom in `b` when it is given. A bond formed is of the
+`"inferred"` origin, covalent or coordinate, and of no known order.
+
+`kind` is any of the kinds above. `order` is the order of a bond of the graph, a number or a range: 1 single, 2 double,
+3 triple, 4 quadruple, 0 unknown; non-covalent bonds have none. `resonance` is any of `"aromatic"`, `"delocalized"`
+(carboxylate, guanidinium, nitro, ...) and `"localized"` (neither), of a bond of the graph. `origin` is any of `"file"`,
+`"topology"`, `"user"` and `"inferred"`. An unknown name is a compile error which lists the valid ones.
+
+```mdscript
+metal_sites = bond(kind="coordinate");
+disulfides  = bond(element("S"), element("S"), kind="covalent");
+adducts     = bond(protein(), not protein(), kind="covalent");   # covalent ligands, crosslinks
+drawn       = bond(kind="hydrogen", origin="user");               # the hydrogen bonds a user marked
+kekule      = bond(resonance="aromatic", order=2);
+n_per_res   = count(bond(residue(1:10)));
+one         = bond(1, 4);                                         # the bond between atoms 1 and 4
+d           = bond_delta(resid(10:20));
+lengths     = length(bond(d));                                    # the bonds of each frame, within resid 10 to 20
+metal_now   = bond(d, kind="coordinate");                         # those to a metal, formed ones included
+```
+
+### bond_delta
+
+<!-- proc name=bond_delta category=bonds -->
+
+```text
+bond_delta(scope: atomset[], tolerance: float, breakable: string[]) -> bond_delta
+```
+
+**Parameters:** `scope` (optional), `tolerance` (default 0.1) and `breakable` (default `{"file", "inferred"}`), by name.
+
+The bonds formed and broken in each frame, against the bond graph of the system, which is the reference: only the
+bonds with an atom in `scope` are looked at (all of them without it), so a bond to an atom just outside of it forms
+too. A bond of the graph breaks once it is longer than its cutoff by `tolerance`, and a pair forms a bond once it is
+shorter than its cutoff by `tolerance` (the cutoffs of the bond inference, from the covalent radii). The band keeps a
+bond which vibrates near its cutoff from flickering; it is measured against the graph rather than an earlier frame,
+so a frame gives the same bonds whatever was evaluated before it. Only the bonds of the `breakable` origins break: a
+bond a user added stays, and so by default does one of a force field topology, as in a classical simulation. A bond
+forming as another breaks (a proton moving, the transition state of a substitution) shows both for the frames it
+takes. A pair with a non-covalent bond in the system forms no bond. In a coarse grained system no bonds form or
+break: it is a compile error.
+
+The result is read with [`formed`](#formed), [`broken`](#broken) and [`bond`](#bond).
+
+```mdscript
+d = bond_delta(within(6.0, resname("LIG")));
+n_formed = count(formed(d));
+n_broken = count(broken(d));
+```
+
+### formed
+
+<!-- proc name=formed category=bonds -->
+
+```text
+formed(d: bond_delta) -> bondset
+```
+
+**Parameters:** `d` (required).
+
+The bonds formed in the frame, which the system does not have: computed bonds, of the inferred origin.
+
+```mdscript
+new_bonds = formed(bond_delta(resid(10:20)));
+```
+
+### broken
+
+<!-- proc name=broken category=bonds -->
+
+```text
+broken(d: bond_delta) -> bondset
+```
+
+**Parameters:** `d` (required).
+
+The bonds of the bond graph broken in the frame.
+
+```mdscript
+lost = count(broken(bond_delta()));
 ```
 
 ---
@@ -1066,7 +1308,7 @@ distance_min(a: position[N], b: position[]) -> float[N] [Å]
 
 One value per element of `a`: the shortest distance from any atom of that element to any atom of `b` (the closest
 approach of each element to `b`). The elements of `a` are the selections of an array of selections (`residue(1:3)`
-gives three values, `protein()` one per protein residue), the atoms of a list of indices (`{1, 5, 9}` gives three
+gives three values, `protein()` one per peptide strand), the atoms of a list of indices (`{1, 5, 9}` gives three
 values) or the points of a list of `float[3]`; a single selection or index range is one element and gives a single
 value. `b` is taken as a whole: an array of selections is merged into one set of atoms. Atoms are measured, not
 centres of mass, and periodic boundary conditions are respected when the system has a unit cell.
@@ -1078,7 +1320,7 @@ element without atoms, or an empty `b`, gives 0. If the *number* of elements cha
 ```mdscript
 closest = distance_min(residue(1), residue(2));                 # one value
 per_res = distance_min(residue(1:10), residue(20));             # float[10]: residues 1 to 10, each to residue 20
-to_ligand = distance_min(protein(), resname("LIG"));            # one value per protein residue
+to_ligand = distance_min(residue(protein()), resname("LIG"));   # one value per protein residue
 gap = distance_min(within_x(:20), within_x(30:));
 ```
 
@@ -1163,12 +1405,12 @@ side_chain_torsion = dihedral(2, 3, 6, 10) in resname("ALA");
 <!-- proc name=rmsd category=property -->
 
 ```text
-rmsd(sel: bitfield[]) -> float[] [Å]
+rmsd(sel: atomset[]) -> float[] [Å]
 ```
 
 The mass-weighted root-mean-square deviation of the selected atoms from the system's reference structure (the first
-frame), after removing translation and finding the optimal rotation. Each bitfield of the argument is a structure of
-its own, fitted and reported separately: the result has one value per bitfield. Unlike most procedures, which merge
+frame), after removing translation and finding the optimal rotation. Each atomset of the argument is a structure of
+its own, fitted and reported separately: the result has one value per atomset. Unlike most procedures, which merge
 an array of selections into one, `rmsd` keeps them apart; use [`union`](#union) to fit them together as one
 structure. A single selection (`backbone()`, `within(...)`, a combination with `and`/`or`) gives a single value.
 
@@ -1180,7 +1422,7 @@ the cell.
 ```mdscript
 backbone_rmsd = rmsd(backbone());               # one value
 chain_rmsd = rmsd(chain(:));                    # one value per chain, each fitted on its own
-residue_rmsd = rmsd(protein());                 # one value per protein residue
+residue_rmsd = rmsd(residue(protein()));        # one value per protein residue
 protein_rmsd = rmsd(union(protein()));          # the whole protein as one structure
 ligand_rmsd = rmsd(resname("LIG"));             # one value per LIG residue
 ```
@@ -1217,7 +1459,7 @@ g_res = rdf(com(all()) in residue(:), element("O"), 20.0);
 <!-- proc name=density_x category=property -->
 
 ```text
-density_x(sel: bitfield[]) -> distribution [kg/m³]
+density_x(sel: atomset[]) -> distribution [kg/m³]
 ```
 
 Mass density of the selection along the x axis of the simulation cell, as a 1024-bin histogram accumulated over
@@ -1232,7 +1474,7 @@ rho_x = density_x(protein());
 <!-- proc name=density_y category=property -->
 
 ```text
-density_y(sel: bitfield[]) -> distribution [kg/m³]
+density_y(sel: atomset[]) -> distribution [kg/m³]
 ```
 
 As [`density_x`](#density_x), along the y axis.
@@ -1246,7 +1488,7 @@ rho_y = density_y(water());
 <!-- proc name=density_z category=property -->
 
 ```text
-density_z(sel: bitfield[]) -> distribution [kg/m³]
+density_z(sel: atomset[]) -> distribution [kg/m³]
 ```
 
 As [`density_x`](#density_x), along the z axis. The classic use is the density profile across a membrane or slab.
@@ -1261,7 +1503,7 @@ rho_water = density_z(water());
 <!-- proc name=density category=property -->
 
 ```text
-density(sel: bitfield[]) -> distribution[3] [kg/m³]
+density(sel: atomset[]) -> distribution[3] [kg/m³]
 ```
 
 The three axis profiles (x, y, z) of the selection in a single value. It is published as an array of distributions,
@@ -1295,7 +1537,7 @@ g_ab = pool(rdf(element("C"), element("O"), 10.0), rdf(element("N"), element("O"
 <!-- proc name=sdf category=property -->
 
 ```text
-sdf(structures: bitfield[], target: bitfield, extent: float) -> volume [count/Å³]
+sdf(structures: atomset[], target: atomset, extent: float) -> volume [count/Å³]
 ```
 
 **Parameters:** `structures`, `target`, `extent` (all required).
@@ -1318,17 +1560,20 @@ sdf2 = sdf(chain(:), resname("PFT"), 30.0);
 <!-- proc name=count category=property -->
 
 ```text
-count(sel: bitfield[])                  -> float
-count(sel: bitfield[], unit: string)    -> float
+count(sel: atomset[])                  -> float
+count(sel: atomset[], unit: string)    -> float
 count(c: contact)                       -> float
 count(c: contact, unit: string)         -> float
+count(b: bondset[])                     -> float
 ```
 
 **Parameters:** `sel` or `c` (required), `unit` (optional).
 
 The number of atoms in the selection (an array is merged first). With `unit` the number of larger structures the
-selection touches instead: `"atom"`, `"residue"`, `"chain"` or `"structure"`. An unknown unit is a compile error that
+selection touches instead: `"atom"`, `"residue"`, `"part"`, `"chain"` or `"molecule"`. An unknown unit is a compile error that
 lists the valid ones. A `count` of a dynamic selection changes over time and is a temporal property.
+
+Given a bond set from [`bond`](#bond), `count` is the number of bonds (an array is merged first).
 
 Given a contact set from [`contacts`](#contacts), `count` is the number of group pairs in contact. With `unit`
 `"group"` it is the same, and with `"atom"` the number of particle pairs behind them.
@@ -1344,7 +1589,7 @@ n_hydrated = count(within(3.5, protein()) and element("O"));
 <!-- proc name=contact_count category=property -->
 
 ```text
-contact_count(a: bitfield[], b: bitfield[], cutoff: float) -> float[N]
+contact_count(a: atomset[], b: atomset[], cutoff: float) -> float[N]
 ```
 
 **Parameters:** `a`, `b`, `cutoff` (all required).
@@ -1363,8 +1608,8 @@ contacts = contact_count(residue(1), residue(2:3), 4.0);
 <!-- proc name=contacts category=property -->
 
 ```text
-contacts(a: bitfield[], b: bitfield[], cutoff: float, exclude_bonds: int, min_separation: int,
-         parent: bitfield[], exclude_within: bitfield[]) -> contact
+contacts(a: atomset[], b: atomset[], cutoff: float, exclude_bonds: int, min_separation: int,
+         parent: atomset[], exclude_within: atomset[]) -> contact
 ```
 
 **Parameters:** `a` and `cutoff` (required), `b`, `exclude_bonds` (default 3), `min_separation` (default 0),
@@ -1374,7 +1619,7 @@ The groups in contact at each frame: pairs of groups with at least one pair of p
 A group is any selection - a residue, a chain, a slice of a fibril - and groups may overlap.
 
 - Without `b`: the pairs of distinct groups of `a`, each pair once. Particle pairs within one group never count,
-  so `a` has to be several groups (`residue(:)`, not `protein()`).
+  so `a` has to be several groups (use `residue(:)` for residue-wise groups; `protein()` groups by strand).
 - With `b`: every group of `a` against every group of `b`.
 
 `exclude_bonds` skips particle pairs joined by at most that many bonds (3 skips 1-2, 1-3 and 1-4 pairs, as a force
@@ -1421,7 +1666,7 @@ d = degree(c);                                          # contacts per residue, 
 <!-- proc name=porosity category=property -->
 
 ```text
-porosity(sel: bitfield) -> float
+porosity(sel: atomset) -> float
 ```
 
 The void ratio of the selection inside its bounding box: the fraction of the box not occupied by atoms, in `[0, 1]`.
@@ -1460,11 +1705,11 @@ centre_of_selection = com(within(4.0, atom(1)));
 <!-- proc name=plane category=geometry -->
 
 ```text
-plane(groups: bitfield[]) -> plane[]
+plane(groups: atomset[]) -> plane[]
 plane(points: position[]) -> plane
 ```
 
-The least squares plane of a group of atoms, not weighted by mass: one plane per bitfield of `groups`, or one through
+The least squares plane of a group of atoms, not weighted by mass: one plane per atomset of `groups`, or one through
 `points` (atom indices, or `float[3]` positions such as [`coord`](#coord) gives). Each needs at least three atoms
 or positions. A plane record holds what [`centroid`](#centroid), [`normal`](#normal),
 [`radius`](#radius), [`deviation`](#deviation) and [`angle`](#angle) read of it, and hovering it shows them.
@@ -1539,7 +1784,7 @@ ring.
 <!-- proc name=pucker category=geometry -->
 
 ```text
-pucker(rings: bitfield[]) -> pucker[]
+pucker(rings: atomset[]) -> pucker[]
 pucker(atoms: int[]) -> pucker
 ```
 
@@ -2000,7 +2245,7 @@ min(a: volume, b: float)  -> volume
 min(a: volume, b: volume) -> volume
 ```
 
-The smaller of two numbers, or the smallest element of an array (with one argument).
+The smaller of two numbers, or the smallest element of an array (with one argument), in the unit of the array.
 
 ```mdscript
 closest = min(distance(1, 2), distance(1, 3));
@@ -2019,13 +2264,29 @@ max(a: volume, b: float)  -> volume
 max(a: volume, b: volume) -> volume
 ```
 
-The larger of two numbers, or the largest element of an array (with one argument). The volume overloads are
+The larger of two numbers, or the largest element of an array (with one argument), in the unit of the array. The volume overloads are
 useful to clamp an `sdf`.
 
 ```mdscript
 farthest = max(distance(1, 2), distance(1, 3));
 largest = max(distance(1, 2) in residue(:));
 floor_at_zero = max(dihedral(1, 2, 3, 4), 0.0);
+```
+
+### sum
+
+<!-- proc name=sum category=math -->
+
+```text
+sum(x: float[]) -> float
+```
+
+The sum of the elements of an array, 0 for an empty one, in the unit of the array. With an `attr` pattern it adds
+up every attribute the pattern matches, at every frame.
+
+```mdscript
+total = sum(distance(1, 2) in residue(:));
+# coulomb = sum(attr("edr/coul_sr_*"));    # requires the terms in the loaded system
 ```
 
 ---
@@ -2107,10 +2368,13 @@ area = length(cross(vec3(1, 0, 0), vec3(0, 2, 0)));
 <!-- proc name=length category=linalg -->
 
 ```text
-length(v: float[]) -> float
+length(v: float[])   -> float
+length(b: bondset[]) -> float[] [Å]
 ```
 
-The Euclidean norm of a vector.
+The Euclidean norm of a vector. Given a bond set, the length of each of its bonds in the frame (the shortest across
+the periodic cell), in the order of the set: the persistent bonds by index, then the bonds computed for the frame. An
+array of sets is merged first.
 
 ```mdscript
 norm = length({3.0, 4.0});                     # 5
@@ -2157,7 +2421,7 @@ Matrix–matrix and matrix–vector product. There is no matrix constructor, so 
 <a id="join"></a>
 
 ```text
-union(sel: bitfield[]) -> bitfield
+union(sel: atomset[]) -> atomset
 ```
 
 The atoms of all of the selections, each once: one selection made of an array of them, `or` over all of its
@@ -2190,7 +2454,7 @@ per_res = flatten(distance(1, 2) in residue(:));
 <!-- proc name=split category=combine -->
 
 ```text
-split(sel: bitfield, parts: int) -> bitfield[]
+split(sel: atomset, parts: int) -> atomset[]
 ```
 
 **Parameters:** `sel`, `parts` (both required).
@@ -2207,7 +2471,7 @@ d = distance(1, 2) in split(chain(1), 4);              # measure each quarter of
 <!-- proc name=chunks category=combine -->
 
 ```text
-chunks(sel: bitfield[], size: int) -> bitfield[]
+chunks(sel: atomset[], size: int) -> atomset[]
 ```
 
 **Parameters:** `sel`, `size` (both required).
@@ -2243,10 +2507,10 @@ same = transpose(per_res);
 <a id="and"></a><a id="or"></a><a id="xor"></a><a id="not"></a>
 
 ```text
-a and b -> bitfield      # atoms in both
-a or b  -> bitfield      # atoms in either
-a xor b -> bitfield      # atoms in exactly one
-not a   -> bitfield      # every atom not in a
+a and b -> atomset      # atoms in both
+a or b  -> atomset      # atoms in either
+a xor b -> atomset      # atoms in exactly one
+not a   -> atomset      # every atom not in a
 a and b -> bool | bool[] # element-wise logic on bool values (for example comparisons)
 ```
 
@@ -2276,6 +2540,15 @@ quantities, and anything loaded next to it from outside. `path` must be a consta
 Attributes that do not vary with time or do not hold numbers are refused. A tensor per frame comes back as
 `float[3][3]`; wrap it in `flatten` to get a flat array.
 
+A path with a `*` in it is a *pattern*, and reads every attribute it matches as one array, in the order of their
+paths: `attr("edr/coul_sr_*")` is `float[n]` for n energy terms, also when n is 1. A `*` stands for any run of
+characters within one segment of the path, so `"edr/*"` is what `edr` holds and not what the groups below it hold.
+What it matches has to be in one run, agree on what one value is (all scalars, or all vectors) and on its unit; a frame
+axis (`time`) is never one of the matches. The members keep their names: a property that holds the array, or
+arithmetic on it that keeps its members (`e * 2`, `e - e0`), is shown member by member under the names their file
+gives them (`Coul-SR:Protein-SOL`), or else under the part of the path the `*` stood in. Hovering the pattern in the
+editor lists what it matched. Loading another file that matches changes the array, and with it every index into it.
+
 An attribute sampled at other times than the frames - energies written every step, velocities written every fifth
 frame - is read at the row whose time matches the frame being evaluated.
 
@@ -2296,6 +2569,8 @@ Names are folded to lower case letters, digits and `_`. Units in parentheses in 
 # potential = attr("edr/potential");
 # stress = flatten(attr("run/a/edr/pressure_tensor"));
 # coulomb = attr("xvg/energy/coul_sr_protein_sol");
+# coulomb_terms = attr("edr/coul_sr_*");     # one per energy group pair
+# coulomb_lowest = min(attr("edr/coul_sr_*"));
 ```
 
 `import()` has been removed: the files it read are loaded as above and read with `attr`.
@@ -2312,8 +2587,8 @@ The compiler inserts these conversions where an argument of another type is expe
 | `irange` | `frange` |
 | `int[]` | `float[]`, `irange[]` |
 | `irange[]` | `frange[]` |
-| `int[]`, `irange[]` | `bitfield` (atom indices) |
-| `bitfield[]` | `bitfield` (merged) |
+| `int[]`, `irange[]` | `atomset` (atom indices) |
+| `atomset[]` | `atomset` (merged) |
 
 That is why `atom(1:5)`, `within(2.0:4.0, ...)` and `count(protein())` work without any explicit conversion.
 
@@ -2417,4 +2692,5 @@ Reports of anything that behaves differently from this reference are very welcom
 - Distributions have 1024 bins; volumes are 128 × 128 × 128.
 - A script can define as many identifiers as it likes, but each identifier must be defined before it is used, and
   defining the same identifier twice is an error.
-- Wildcards (`*`) in name queries are limited to one leading and/or one trailing `*`.
+- A wildcard `*` stands for any run of characters, in name patterns and in `attr` patterns, where it stays within one
+  path segment.

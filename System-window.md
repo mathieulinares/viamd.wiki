@@ -2,7 +2,7 @@
 
 The System window shows **what VIAMD has loaded**: the files, what the system is made of, the trajectory, and the quantities loaded along it. Open it with **Windows > System**.
 
-![The System window, Overview tab](img/System-window/system-overview.png)
+> **Image placeholder:** the current System window, showing its Overview, Atom Types and Residue Types tabs.
 
 It has three tabs: **Overview**, **Atom Types** and **Residue Types**.
 
@@ -31,6 +31,8 @@ What the system is made of, grouped by kind. One row per group, with the **Kind*
 Below the table: the totals (atoms, residues and molecules), the mass and density, the number of bonds and whether they come from the file or were guessed from the distances, and the box with its periodicity. This is the quickest way to check that the protein, the ligand and the solvent were all found.
 
 When the structure is a `.tpr` file, a last line describes its **force field**: the number of non-bonded types, the Lennard-Jones cut-off, and the electrostatics with its cut-off. The [Contacts](Contacts) window uses it to compute energies.
+
+The following composition examples were captured in an older interface; tab labels may differ.
 
 ![The Overview tab for a system loaded from a .tpr file: a peptide (hMff tail anchor) with SDS and water](img/System-window/tpr-overview.png)
 

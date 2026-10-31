@@ -1,54 +1,42 @@
 # Ramachandran
 
-> The series chips, the **Create Property** row and the **Export** entry need the VIAMD version with the unified series model, not yet released.
+The Ramachandran window shows the protein-backbone angles φ and ψ of recognized residues. Open **Windows > Ramachandran**. Its plot is built from [analysis layers](Working-with-layers), not from `ramachandran()` script properties.
 
-The Ramachandran window shows the backbone angles $\phi$ and $\psi$ of the residues you choose, as a density, as isolines or as points. Open it with **Windows > Ramachandran**.
+> **Image placeholder:** the current Ramachandran window with its layer sidebar, reference contours and points for the current frame.
 
-![The Ramachandran window with three series](img/Ramachandran/ramachandran.png)
+## Create layers
 
-## Series
+Use **+** in the layer sidebar:
 
-A series is a property written in the [script](Script-editor):
-
-```
-r = ramachandran(sel);
-```
-
-where `sel` is a selection. Without an argument it covers the whole system. See the [Language reference](Language-reference). Each series is a **chip** under the menu bar: click it to show or hide it, right click it to edit its style, duplicate it or remove it, or drag it out of the window to remove it. A right click on its legend entry gives the same editor. The general rules are on [Working with series](Working-with-series).
-
-To create a series from a selection without typing, use the **Create Property** row: type a name and click the button. The property is added to the script, and the series appears.
-
-## Style of a series
-
-![The editor of a series](img/Ramachandran/chip-editor.png)
-
-Right click a chip: the editor has **Remove**, **Duplicate** and **Visible**, then two sections.
-
-- **Points**: *Points* on or off, the *Marker* shape, its size (*Marker Size*) and its *Color*. The points are the residues of the displayed frame.
-- **Density**: *Isolines*, *Filled levels* and *Colormap* on or off, the number of *Levels*, the *Opacity* and the *Smoothing*.
-
-The same property can be shown twice with different styles (**Duplicate**). A filtered evaluation ([Filtering](Filtering)) is a series of its own. The densities are computed in the background, so the window stays responsive while you move the filter.
-
-## Menus
-
-| Menu | Contents |
+| Choice | What it shows |
 |---|---|
-| **Properties** | the properties of the script that the window can show. The colour of a series already in the window is shown |
-| **Layers** | the style settings, for every series, and the **Reference** distribution built from a large set of structures |
-| **View** | the **Display** choice: general, glycine, proline and pre-proline plots, side by side or one at a time |
-| **Export** | opens [Import and export](Import-and-export) on the Ramachandran kind: one column per angle of each member, angles in degrees, XVG or CSV |
+| **Current frame** | The chosen residues in the displayed frame, initially as points. |
+| **All frames** | Their distribution over the trajectory, initially as contours. |
+| **Period** | Their distribution over one named [period](Periods-and-markers). |
+| **Selection** | The active selection, following it as it changes. |
+| **Reference** | Favored and allowed regions from the reference distribution. |
+| **Group** | An organizing group with an optional shared subset. |
 
-## Interacting
+Select a layer to edit it. A system layer's **residues** filter picks the residues whose Cα atoms it matches; an empty filter uses all available residues, or the group's subset. The pointer button switches between the filter and following the active selection. Set **frames** to the current frame, all frames or a named period. You can also drag a period from the Timeline onto the plot.
+
+If a filter depends on coordinates, its subset for a layer over frames is taken in the frame where it was evaluated; it is not recomputed separately for every trajectory frame. Invalid filters, missing periods or absent backbone angles can leave a layer empty.
+
+## Compare and style
+
+The toolbar offers a four-panel view and individual **All**, **General**, **Gly**, **Pro** and **Pre-Pro** views. The four-panel view separates the residue classes; **All** combines residues in one plot with the general reference.
+
+Choose **Points**, **Contours** or **Heatmap** for a system layer. Point settings include color, point size and, for observations across frames, coloring by time. Contour levels enclose chosen fractions of samples; density layers offer a Gaussian bandwidth and opacity. Reference contours show favored and allowed regions. You can overlay a current-frame points layer on an all-frames or period density and a reference layer, each with its own visibility and style.
+
+The sidebar reports residue and observation counts and their distribution among reference regions. Large point layers can skip frames to limit the number drawn; the layer indicates the stride. This does not mean that each drawn point represents a distinct residue.
+
+## Interact
 
 | Action | Input |
 |---|---|
-| Zoom | mouse wheel |
-| Pan | left mouse button, drag |
-| Select points | right mouse button, drag |
-| Play and pause | <kbd>Space</kbd> |
+| Zoom / pan | mouse wheel / left drag |
+| Fit the view | double-click a plot or use the fit button |
+| Select residues | <kbd>Shift</kbd> + left drag |
+| Deselect residues | <kbd>Shift</kbd> + right drag |
+| Play / pause | <kbd>Space</kbd> |
 
-Selecting a residue in the 3D view highlights it in the plot, and selecting points in the plot highlights the residues in the 3D view.
-
-## Try it
-
-Open the [showcase workspace](Example-workspaces): `rama = ramachandran(protein);` and `rama_loop = ramachandran(residue(100:140));` give two series that can be compared.
+Plot selection and the 3D selection refer to the same residues. See [Selection](Selection) for storing or using a selection and [Working with layers](Working-with-layers) for groups and workspace persistence. The window does not provide the old script-property chip or Ramachandran export menus.

@@ -4,6 +4,8 @@ This second tutorial is going to use the dataset #2. This dataset consists of an
 
 ![The aspirin in the binding pocket of phospholipase A2](img/Tutorial-2-Aspirin-and-phospholipase/overview.png)
 
+> Some result figures below were captured in an older VIAMD interface. Follow the text for the current controls.
+
 ## Prerequisite knowledge
 You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain) before starting this one.
    
@@ -13,7 +15,7 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 * Alternatively you can drag and drop the two files successively. Open **Windows > System** to see what was loaded (see the [System window](System-window)).
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
-  * One for the aspirin (residue name: AIN) with Spacefill type and Type coloring.
+  * One for the aspirin (residue name: AIN) with Spacefill type and Atom Type coloring.
 <details>
  <summary>Reveal to show how your system should look</summary>
 ![Cartoon protein and spacefill aspirin](img/Tutorial-2-Aspirin-and-phospholipase/representations-1.png)
@@ -21,15 +23,15 @@ You are expected to have performed the [first tutorial](Tutorial-1-Alanine-chain
 
 
 ## Recentering
-* In the *Selection* menu, set *Select by* to *Component*. Select the aspirin molecule with <kbd>Shift</kbd> + left click, right click it and choose *Set as Centering Target*. Then open the *Operations* menu and tick the box next to *Center Target*. See [Centering the trajectory](Spatial-view#centering-the-trajectory).
+* In the *Selection* menu, set *Select by* to *Residue*. Select the aspirin molecule with <kbd>Shift</kbd> + left click, right click it and choose *Set as Centering Target*. Then open the *Operations* menu and tick the box next to *Center Target*. See [Centering the trajectory](Spatial-view#centering-the-trajectory).
 * Play the trajectory.
-* Recenter the trajectory on the protein: set *Select by* to *Instance*, select the protein, and choose *Set as Centering Target* again. 
+* Recenter the trajectory on the protein: clear the previous selection, set *Select by* to *Part*, select the protein strand, and choose *Set as Centering Target* again.
 
 ## Dynamic representations
 * In the Animation window, go at the beginning of the trajectory.
 * By using the keyword within, add two new representations:
-  * One for the atoms of the protein within a radius of 5 Å of the residue AIN. Aka, the pocket. This representation should have Licorice type and Res Idx coloring.
-  * One for the atoms of water within a radius of 4 Å of the residue AIN. This representation should have Licorice type and Type coloring.
+  * One for the atoms of the protein within a radius of 5 Å of the residue AIN. Aka, the pocket. This representation should have Licorice type and Res Index coloring.
+  * One for the atoms of water within a radius of 4 Å of the residue AIN. This representation should have Licorice type and Atom Type coloring.
 
 <details>
  <summary>Reveal to show how your system should look</summary>
@@ -55,9 +57,9 @@ Take some time to look at the *Visuals* menu, where one can tune several paramet
 * You can choose the camera *Mode* between Orthographic and Perspective and change the field of view for the latter, you can also change the background color and its intensity.
 * *Temporal Anti-Aliasing* reuses the previous frames to smooth the image. It comes with an optional *Motion Blur* and *Sharpen*.
 * *Ambient Occlusion* darkens the creases and cavities. You can choose its *Mode* (*Performance* or *Quality*), its *Intensity*, and a *Temporal Filter* that removes the flicker. These are important to play with to properly describe shadow in cavity for example.
-* Change the *Depth of Field* to create some blur effect. For that double click on the aspirin molecule to focus the camera on it and adjust the *Blur Strength*.
+* Change the *Depth of Field* to create some blur effect. Double click the aspirin molecule to focus the camera on it and adjust **blur**.
 * Tonemapping: VIAMD internally uses an ad-hoc physically based lighting model with photometric units as floating point numbers that needs to be mapped to the display range (0-255). The tonemapper controls performs this operations and can be configured using parameters such as exposure and gamma to control the curve.
-* *Simulation Box* displays the simulation box in the spatial view. You can adjust the line color.
+* To display the simulation box, show the **box** representation or add a **Simulation Box** representation. Set its line color in [Representations](Representations#simulation-box-and-periodic-images).
 
 <details>
 <summary>Reveal to see if you did a better job than the author of this tutorial to create a beautiful visualization</summary>
@@ -66,14 +68,14 @@ Take some time to look at the *Visuals* menu, where one can tune several paramet
 
 ## Selection 
 In this part of the tutorial we will use the selection tools to define the binding pocket of the aspirin molecule. In the spatial view, the user can make spatial selections of individual atoms or regions by using a left click of the mouse in combination with the <kbd>Shift</kbd> key. To unselect, <kbd>Shift</kbd> + right click. With a right click on the selected region and choosing the Selection menu, you can invert, query or grow your selection.
-![The Selection menu](img/Spatial-view/selection-menu.png)
-In the selection menu, you can choose your level of granularity (Atom, Component or Instance) and grow following covalent bond or radially. The selection is going to be applied only to active representations. Finally your selection can be stored and used later in the script editor or in the representation window. Alternatively a right click on your selection in the spatial view, followed by a click on script, will allow you to save your selection in the script editor.
-![The context menu of a selection](img/Spatial-view/context-menu.png)
+> **Image placeholder:** the current Selection menu and spatial-view context menu.
+
+In the selection menu, choose the granularity **Atom**, **Residue**, **Part**, **Chain** or **Molecule** and grow along covalent bonds or radially. The selection is applied only to active representations. Store a selection for later use, or right-click it and choose **Script** to save an expression in the Script Editor. See [Selection](Selection#what-a-click-selects).
 
 We are now going to use the selection tool to select the pocket and save the selection. We are going to do that in two ways:
 * The first way takes advantage of the filtering done in the representations:
   * Use a Spacefill representation for the protein residues within 5.0 Å of the aspirin molecule.
-  * Set *Select by* to *Component* in the *Selection* menu.
+  * Set *Select by* to *Residue* in the *Selection* menu.
   * In combination with the <kbd>Shift</kbd> key, left click on all the residues making the pocket. You can rotate and zoom, as well as move backward and forward to move the aspirin molecule away.
   * Right click your selection, choose *Script* and save your selection at the residue level in the script editor. 
   * Rename your selection as pocket_1 in the script editor
@@ -124,17 +126,14 @@ d1 = distance(pocket_1,resname("AIN"));
 ```
 d2 = distance_pair(pocket_1,resname("AIN"));
 d3 = distance_pair(pocket_1,com(resname("AIN")));
-d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
+d4 = distance_pair(union(pocket_1),com(resname("AIN")));
 ```
 
 * Let's now focus on `dih1` and `d1` only, we recommend to hide the other series in the Timeline and Distributions (click their legend entries):
-  * Turn on the filter in the timeline (**Filter** > **Enabled**), drag its range over the part of the run where the aspirin is bound, and add the **(filtered)** entries of `dih1` and `d1` from the **Properties** menu of the Distributions (see [Filtering](Filtering)).
-  * By looking at both dih1 and d1 properties and playing the dynamic with filtering, we can clearly correlate the change in dih1 to the distance to the pocket. When bound to the protein, the aspirin is locked in a conformation and starts to rotate freely after leaving the pocket.
+  * In the Timeline, <kbd>Shift</kbd> + drag over the part of the run where aspirin is bound and name the period `Bound`. Add `dih1` and `d1` to Distributions, right-click each legend entry, and select **All frames** and `Bound` under **Periods**. See [Periods and markers](Periods-and-markers).
+  * Compare the period curves and the Timeline to relate the change in `dih1` to distance from the pocket. When bound to the protein, aspirin is locked in a conformation and starts to rotate more freely after leaving the pocket.
 
-<details>
-<summary>Reveal to show how your system should look</summary>
-![The dihedral dih1 and the distance d1 to the pocket, over the whole run and over the filtered frames](img/Tutorial-2-Aspirin-and-phospholipase/dihedral-and-distance-filtered.png)
-</details>
+> **Image placeholder:** `dih1` and `d1` distributions over All frames and the named Bound period.
 
 ## Import parameters
 Load the energy file `aspirin-phospholipase.edr` like the other files (**File > Open File...**, or drop it on the window). Then [read](Import-and-export#importing-data-from-files) the LJ and Coulombic interaction energies between the protein and the aspirin molecule with `attr`, and sum them as a new property `Tot`. You can also find the energy terms in the [System window](System-window#series), under *Series*, and drag them into the Timeline:
@@ -149,7 +148,7 @@ Tot = Coul + LJ;
 ![The energy between the protein and the aspirin: Coulomb, Lennard-Jones and their sum](img/Tutorial-2-Aspirin-and-phospholipase/energy.png)
 </details>
 
-Take some time to explore the trajectory with all the properties plotted and filtering to understand how they are connected.
+Take some time to explore the trajectory with the properties plotted and named periods to understand how they are connected.
 
 ## Save your workspace (.via)
 A workspace file (.via) can be saved and will include information regarding your trajectory input file(s) (relative path with respect to via file), the camera position and focus, the different representations used, the content of your VIAMD script editor as well as some rendering information (ambient occlusion, ...). This .via file can then be loaded directly in VIAMD (Open Workspace). Alternatively, you can drag and drop a via file in VIAMD for automatic loading. 
@@ -162,4 +161,3 @@ The workspace of this tutorial, with the whole script, is [tutorial-2.via](examp
 <p align="center">
 <img src="https://user-images.githubusercontent.com/38646069/227518757-590d3bfa-ee6b-42eb-b371-25743da1b208.png"  width="150" alt="This is the VIAMD logo" >
 </p>
-

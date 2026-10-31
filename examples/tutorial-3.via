@@ -23,7 +23,7 @@ d = distance_min(resname("PFT"), protein);
 ads = residue({10629,10633,10635,10637,10653,10659,10661,10665,10678:10679,10684,10686});
 ads_end = residue({10628:10629,10633,10635:10638,10643,10647,10650,10653:10654,10656,10659,10661,10663:10665,10669:10671,10678:10679,10682,10684,10686});
 
-# Probes that are never adsorbed
+# Probes not adsorbed at the last frame; check d_free over the run
 free = residue(resname("PFT") and not ads_end);
 
 # Check the groups
@@ -57,13 +57,12 @@ p_free = ( abs(abs(dih1_free) - PI/2) + abs(abs(dih2_free) - PI/2)
          + abs(abs(dih3_free) - PI/2) + abs(abs(dih4_free) - PI/2) ) / (PI/2);
 
 # Spatial distribution function of the probes around the fibril
-amyloid = chain(:);
+amyloid = polymer(:);
 pft = resname("PFT");
 v = sdf(amyloid, pft, 50.0);
 
-# Shape space of the adsorbed probes. Hover the legend to find the five most
-# linear ones and keep them in super_ads.
-s_ads = shapespace(ads);
+# In Shape space, show ads as a layer over all frames, color points by
+# structure, and select the most linear probes. This is the saved subgroup.
 super_ads = {residue(10633), residue(10637), residue(10665), residue(10678), residue(10679)};
 
 dih1_super_ads = dihedral(22, 20, 1, 2) in super_ads;
@@ -223,4 +222,3 @@ BondSharpness=0.5
 BondBaseColor=1,1,1,1
 Param=1,1,1,1
 DynamicEval=0
-

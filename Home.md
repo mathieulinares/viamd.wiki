@@ -29,7 +29,7 @@ Use named [periods and markers](Periods-and-markers) to annotate events and comp
 | Make a movie | [Movie maker](Movie-maker) (separate branch) |
 | Something does not work | [Troubleshooting](Troubleshooting) |
 
-To illustrate the functionalities of VIAMD, the tutorials use three datasets: (A) a multiple PDB file of a poly-alanine chain; (B) A Gromacs trajectory of an aspirin molecule being pulled out of its specific binding to Phospholipase A2. The dynamic was performed from the crystal structure (1OXR) of the complex (C) a gromacs trajectory of luminescent probes in interaction with AB-amyloid. (More details on the [Datasets](Datasets) page.)
+The tutorials use a poly-alanine ensemble, an aspirin–phospholipase trajectory, luminescent probes interacting with amyloid and a sodium–membrane system. See [Datasets](Datasets) for access and provenance.
 
 A series of videos is available on [youtube](https://youtube.com/playlist?list=PLNx9MpJY8ffr9CeK7WefdOnuGRw_E5rSj&si=VatBHEwiL7jWyhPK).
 

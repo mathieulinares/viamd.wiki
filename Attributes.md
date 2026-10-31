@@ -13,7 +13,7 @@ Open it with **Windows > Attributes** or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A
 | line chart icon | can be shown in the [Timeline](Timeline) |
 | column chart icon | can be shown in the [Distributions](Distributions) |
 | cube icon | is a scalar volume that can be shown in the [Density volume](Density-volume) |
-| **Path** | the name of the attribute. Script results are `script/<name>`; loaded files land under `run/...`, for example `edr/...`. This is the name [`attr`](Language-reference#attr) reads |
+| **Path** | the name of the attribute. Script results are `script/<name>`; loaded files land under `run/...`. [`attr`](Language-reference#attr) can also use an unambiguous shorter path such as `edr/...` |
 | **Label** | what it is |
 | **Format**, **Unit**, **Storage** | how it is stored and in which unit |
 | **Source** | where it comes from: the system, a loaded file or the script |

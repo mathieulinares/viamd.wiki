@@ -19,6 +19,8 @@ Select each result separately: exporting a distribution does not export all the 
 
 Wait for an active evaluation to finish before exporting. Check the result's evaluation status first: available data is not necessarily up to date with your latest script or period edits.
 
+[Shape space](Shape-space#export-and-script) has a separate toolbar export for the selected evaluated layer. It writes every evaluated frame, even when the displayed layer uses a period.
+
 ## Structure export
 To write atoms and frames as `xyz` or `pdb`, see [Structure export](Structure-export).
 
@@ -35,6 +37,8 @@ Files holding properties computed elsewhere (GROMACS energies, xmgrace plots, ta
 | Comma separated (`.csv`) | `attr("csv/distances/d1_nm")` |
 
 The name after the file kind is the term or column name written in lower case letters, digits and `_`. For an energy file, `Coul-SR:Protein-AIN` becomes `coul_sr_protein_ain`. A file with a time axis must cover every frame of the trajectory.
+
+On the separate `amber` branch, Amber `mdout`/`mden` terms use paths such as `attr("amber_energy/etot")`; restarted segments have their own paths and time axes. See [Amber support](Amber-support#energy-series).
 
 ```
 Coul = attr("edr/coul_sr_protein_ain");

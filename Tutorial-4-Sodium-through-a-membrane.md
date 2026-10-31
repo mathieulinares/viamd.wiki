@@ -2,6 +2,8 @@
 
 In this tutorial, we follow sodium ions as they cross a membrane under an electric field. The dataset is available [here](https://drive.google.com/drive/folders/16dKDKavxZLwZM5zOKuShInsriSrTvUxZ?usp=drive_link). It was provided by Koushik Choudhury and Lucie Delemotte and comes from their study, [“Modulation of Pore Opening of Eukaryotic Sodium Channels by π-Helices in S6”](https://doi.org/10.1021/acs.jpclett.3c00803), *Journal of Physical Chemistry Letters* 14 (2023), 5876–5881.
 
+> The result plots below were captured in an older VIAMD interface. Follow the text for the current controls.
+
 ## Prerequisites
 This tutorial builds on the [first](Tutorial-1-Alanine-chain), [second](Tutorial-2-Aspirin-and-phospholipase) and [third](Tutorial-3-Amyloid-probes) tutorials.
 
@@ -42,15 +44,15 @@ Evaluate the script and add the four series to a second subplot in the Distribut
 ## Find the Bottleneck
 Use the sodium position plots to identify an ion as it enters the channel. Move the animation to a frame where the ion is in the pore, then create a representation for that ion. Hide the other representations so the protein and selected ion remain visible.
 
-<!-- TODO screenshot: show the selected sodium ion inside the pore, with the protein visible and other representations hidden; capture while the ion is in the channel. -->
+> **Image placeholder:** the selected sodium ion inside the pore, with the protein visible and other representations hidden.
 
-Set **Select by** to **Component** in the Selection menu. Shift-click the ion, right-click the selection and choose **Selection > Grow**. In the **Selection Grow** window, choose **Radial**, set the radius to **5 Å**, and select **Apply**. Keep the protein visible while growing the selection; radial growth is limited to visible atoms. Shift-right-click the ion to remove it from the selection, then right-click one of the highlighted residues and send the selection to the Script Editor.
+Set **Select by** to **Residue** in the Selection menu. Shift-click the ion, right-click the selection and choose **Selection > Grow**. In the **Selection Grow** window, choose **Radial**, set the radius to **5 Å**, and select **Apply**. Keep the protein visible while growing the selection; radial growth is limited to visible atoms. Shift-right-click the ion to remove it from the selection, then right-click one of the highlighted residues and send the selection to the Script Editor.
 
-<!-- TODO screenshot: show Selection Grow in Radial mode at 5 Å and the reached protein residues highlighted; capture after setting Select by to Component and applying the grow. -->
+> **Image placeholder:** Selection Grow in Radial mode at 5 Å, with the reached protein residues highlighted.
 
 Rename the saved residue selection `bn` (for bottleneck). Create a representation filtered by `bn` so the bottleneck residues remain visible independently of the full protein representation.
 
-<!-- TODO screenshot: show the bottleneck residues as their own representation alongside the sodium ion; capture with the `bn` filter visible in Representations. -->
+> **Image placeholder:** the bottleneck residues as their own representation alongside the sodium ion, with the `bn` filter visible.
 
 ## Count Nearby Sodium Ions
 Count the sodium ions within 7 Å of the bottleneck:
@@ -61,7 +63,7 @@ c = count(resname("SOD") and within(7.0, bn));
 
 Evaluate the script and add `c` to a new Timeline subplot.
 
-<!-- TODO screenshot: show the `c` count series in its own Timeline subplot and the `bn` selection in the Script Editor. -->
+> **Image placeholder:** the `c` count series in its own Timeline subplot and the `bn` selection in the Script Editor.
 
 ## Workspace
-Save the workspace with **File > Save Workspace** to keep the script, representations and plot setup. For details, see [Load data and workspaces](Load-data-and-workspaces). A ready-to-open Tutorial 4 workspace will be added after the current series-model merge.
+Save the workspace with **File > Save Workspace** to keep the script, representations and plot setup. For details, see [Load data and workspaces](Load-data-and-workspaces). This tutorial does not yet include a ready-to-open workspace.

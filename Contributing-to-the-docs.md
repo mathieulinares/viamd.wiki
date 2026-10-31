@@ -18,19 +18,22 @@
 
 - Store them in `img/<page>/` and link them relatively. Do not upload them through the GitHub web editor.
 - Name them `<page>-<what>.png`.
-- Take screenshots with the same dataset, window size and theme. The example workspaces in the VIAMD repository (`docs/examples/`) are the reference.
+- Take screenshots with the same dataset, window size and theme. The wiki's `examples/` workspaces provide reference setups.
 
 ## Language reference
 
-[Language reference](Language-reference) is a copy of `docs/script_reference.md` of mdlib, which is also the in-application help. Do not edit it in the wiki. To update it, copy the file and keep the header lines of the page:
+[Language reference](Language-reference) is based on `docs/script_reference.md` from the mdlib commit pinned by VIAMD, which is also the source of the in-application help. Change procedures in mdlib, not in the wiki copy. To refresh the wiki, copy the source below the wiki title and version notice, then update that notice with the VIAMD and mdlib commits used:
 
+```sh
+{ head -n 3 Language-reference.md; tail -n +2 /path/to/viamd/ext/mdlib/docs/script_reference.md; } > Language-reference.new
+mv Language-reference.new Language-reference.md
 ```
-{ head -n 4 Language-reference.md; tail -n +2 /path/to/mdlib/docs/script_reference.md; } > new.md && mv new.md Language-reference.md
-```
 
-## Features that are not released yet
+The pinned source misdescribes `protein()` as grouping by residue in a few examples. Until that is corrected in mdlib, preserve the wiki's corrections: `protein()` groups by peptide strand, and `residue(protein())` groups by residue.
 
-Put a note at the top of the page: "Requires VIAMD version X or newer".
+## Branch-only features
+
+Put a prominent note at the top of every affected page naming the branch and stating whether it is merged into the documented baseline. Update the note when availability changes; do not describe an unmerged feature as part of the baseline.
 
 ## Example workspaces
 
@@ -38,10 +41,9 @@ Workspaces live in `examples/` and are linked from [Example workspaces](Example-
 
 ## Screenshots
 
-Screenshots are taken with `showcase_gui.via` (aspirin and phospholipase A2) from a build of the `uinification` branch, in a 1600x900 window, one folder per page in `img/<page>/`.
+Use an appropriate dataset and a build matching the page's documented branch, with a consistent window size and theme. Existing images may illustrate older interfaces; replace inaccurate ones with a placeholder until a current screenshot is available. See [Example workspaces](Example-workspaces) for data and workspace requirements.
 
 Still to take, because they need the Movie maker build or the tutorial datasets:
 
-- the five screenshots marked by `TODO screenshot` comments across the [Movie maker](Movie-maker) pages;
-- four screenshots in [Tutorial 4](Tutorial-4-Sodium-through-a-membrane), marked at their intended locations;
-- refreshed images in [VIAMD for VeloxChem](VeloxChem) and the [Videos](Videos) page.
+- the placeholders on the refreshed MD pages;
+- the screenshots marked by `TODO screenshot` comments across the [Movie maker](Movie-maker) pages.

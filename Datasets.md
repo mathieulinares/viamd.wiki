@@ -1,7 +1,7 @@
 # Datasets
 
 ## Dataset #1
-This dataset is the default dataset which is supplied with the application and is automatically loaded upon start. It is a small dataset of 500 frames and consists of a single chain of 15 Alanine residues. 
+The default dataset is a small 500-frame trajectory of a single chain of 15 alanine residues. It normally loads at startup; builds configured with `VIAMD_ENABLE_DEFAULT_DATASET=OFF` omit it. In that case, download and open [1ALA-500.pdb](https://raw.githubusercontent.com/mathieulinares/viamd/docu/datasets/1ALA-500.pdb).
 
 ## Dataset #2
 This dataset consists of an aspirin ligand being pulled out of its specific binding to Phospholipase A2. The dynamic was performed from the crystal structure (1OXR) of the complex.[1] In this dynamic a biased potential was applied to pull the molecule out of pocket. This trajectory has been obtain with GROMACS[2] using the Amber force-field[3]. This trajectory was produced for pedagogical purpose. It is available to download from the provided [link](https://drive.google.com/drive/folders/1UkJ0Aeu8Z91gFymqKp_cZ9j004n7lWgC?usp=sharing). A edr file is also provided.
@@ -12,7 +12,11 @@ This non-biased molecular dynamic simulation illustrates the binding of a pentam
 ## Dataset #4
 This simulation shows sodium ions passing though a membrane under an electric field. The dataset is available following the [link](https://drive.google.com/drive/folders/16dKDKavxZLwZM5zOKuShInsriSrTvUxZ?usp=sharing). This dataset has been provided by Koushik Choudhury and Lucie Delemotte and is extracted from their work "Modulation of Pore Opening of Eukaryotic Sodium Channels by π‑Helices in S6".[5]
 
+## Amber NMA branch example
 
+The fork's separate [`amber` branch dataset](https://github.com/mathieulinares/viamd/tree/amber/datasets/amber) contains one small, nonperiodic NMA system: 12 atoms, two residues and a 20-frame NetCDF trajectory. It includes matching `nma.pdb`, `nma.prmtop`, `nma.inpcrd`, `nma.nc`, `nma.mdout`, `nma.out`, `nma.mden` and the input file. Use an Amber-enabled branch build as described in [Amber support](Amber-support).
+
+The original topology, restart, input, legacy trajectory and energy output come from the [AmberClassic NMA test](https://github.com/Amber-MD/AmberClassic/tree/76b00b2e9d7dc41ab1ce7c7aa2fe52b3608ec002/test/paramfit/write_qminput_nma/mdcrd_calc), with its license included in the dataset. The PDB and NetCDF trajectory were derived from the source coordinates and trajectory. `nma.out` is a copy of `nma.mdout`; `nma.mden` was reconstructed from matching `mdout` samples and was **not** emitted by the original run. See the dataset README for details and preserve the source credit and license.
 
 
 ## References

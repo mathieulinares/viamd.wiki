@@ -1,6 +1,6 @@
 # Movie maker
 
-> Requires a VIAMD version with the movie maker. Screenshots are to be retaken in the current layout.
+> **Branch preview:** Movie Maker is on the fork's [`video` branch](https://github.com/mathieulinares/viamd/tree/video), not in the `docu` baseline. These pages require a build with that branch's feature; screenshots are to be retaken in the relevant layout.
 
 VIAMD records a movie of a trajectory. You choose how long it is, place camera keyframes, key look settings (exposure, background and so on) and the properties of representations (show or hide one, change its size or color), and add overlays (text, a time stamp, a scale bar, a time bar, images, plots of trajectory properties, the visualization of a script property, the VIAMD logo). The result is an MP4 (H.264 or H.265) or WebM file encoded by ffmpeg, or a numbered PNG sequence.
 
@@ -45,7 +45,7 @@ The movie (length, trajectory timing, camera keys with their names, look-at and 
 
 The plots are the short-range Lennard-Jones and Coulomb terms from the `.edr` between aspirin and the protein, the Ca2+ ion and the water, and the geometry (distances to the pocket and to the ion, the number of waters around aspirin, the torsion of the carboxylate), each coming in at the time it matters, with four markers. The energies are read from the `.edr` with `attr("edr/...")` in the workspace's script.
 
-The reasoning behind its choices (the physics of the energy terms, the placement of aspirin and of the camera, the dolly zoom, the bullet time, the representation hand-overs) is written up in [`aspirin_binding_movie_article.md`](https://github.com/scanberg/viamd/blob/video/docs/aspirin_binding_movie_article.md).
+The reasoning behind its choices (the physics of the energy terms, the placement of aspirin and of the camera, the dolly zoom, the bullet time, the representation hand-overs) is written up in [`aspirin_binding_movie_article.md`](https://github.com/mathieulinares/viamd/blob/video/docs/aspirin_binding_movie_article.md).
 
 Both refer to `aspirin-phospholipase.gro`, `.xtc` and `.edr` in their own folder, which are not in the repository. Put your copies next to the workspace and use **File > Open Workspace**.
 

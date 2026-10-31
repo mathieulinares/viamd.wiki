@@ -1,9 +1,9 @@
 # Tutorial 3: probes binding amyloid fibrils
 
-> The steps for the Density volume and the Shape space need the VIAMD version with the unified series model, not yet released.
-
 This third tutorial is going to use the dataset #3. This non-biased molecular dynamic simulation illustrates the binding of a pentameric oligothiophene used for the detection of amyloid-β(1–42), responsible for Alzheimer’s disease. It is available to download from the provided [link](https://drive.google.com/drive/folders/10Jx_90a15QQfIE0AMzxE3mj_lUQtTp0z?usp=drive_link).
 ![The amyloid fibril in cartoon and the probes in spacefill](img/Tutorial-3-Amyloid-probes/overview.png)
+
+> Some result figures below were captured in an older VIAMD interface. Follow the text for the current controls.
 
 
 ## Prerequisite knowledge
@@ -14,7 +14,7 @@ You are expected to have performed the [first](Tutorial-1-Alanine-chain) and [se
 * Then by using the menu *File* > *Open File...*, load the corresponding trajectory file amyloid-pftaa.xtc
 * Open the *Representations* window and modify to have two representations:
   * One for the Protein with Cartoon type and Secondary Structure coloring.
-  * One for the PFTAA molecules, aka probes (residue name: PFT) with Spacefill type and Type coloring.
+  * One for the PFTAA molecules, aka probes (residue name: PFT) with Spacefill type and Atom Type coloring.
 
 
 
@@ -37,7 +37,7 @@ d = distance_min(resname("PFT"), protein);
 
 ### Two groups: adsorbed and free
 
-We compare the probes that are adsorbed from the start with the probes that never are.
+We compare probes adsorbed at the start with candidates that are free at the end. Use their full distance traces to check whether the latter were free throughout.
 
 * Go to the first frame. Open **Selection > Query**, type `resname("PFT") and within(2.0, protein)` and Apply. Right click one of the highlighted probes, choose **Script**, and save the selection at the residue level. Name it `ads`.
 * Go to the last frame and do the same. Name the selection `ads_end`. Then write the probes that are not in it:
@@ -92,16 +92,27 @@ and the same with `_free`. Evaluate and add the two to the Distributions.
 * The peak of the planarity is higher for the adsorbed probes. With the change of the dihedral angles, we conclude that on the fibril the molecules are more linear and also more planar than the free ones.
 
 ## Spatial distribution function
-* Calculate the spatial distribution function of the PFT molecules around the repeating unit of the fibrils with an extent of 50 Å (the `sdf` line of the [workspace](examples/tutorial-3.via)) and evaluate.
-* Open the [Density volume](Density-volume) window. Add the volume from its **Properties** menu, or drag it from the [Attributes](Attributes) window (the row with the cube icon). It appears as a chip under the menu bar, drawn as one isosurface.
-* Right click the chip to change the isovalue and the colour, switch to direct volume rendering, clip the volume, or superimpose the reference structures. **Duplicate** the layer to show the same volume with another style. The right isovalue depends on the density: in the image the surfaces are at 0.05 to 0.1 (green), 0.2 to 0.8 (red) and 1 to 3 (blue).
+* Calculate the spatial distribution of PFT atoms around the repeating peptide strands, with an extent of 50 Å:
 
-![The spatial distribution function of the probes around the fibril, at three isovalues](img/Tutorial-3-Amyloid-probes/sdf.png)
+```mdscript
+amyloid = polymer(:);
+pft = resname("PFT");
+v = sdf(amyloid, pft, 50.0);
+```
 
-## Shape space 
-* Write a shape space property for the adsorbed group in the script, `s_ads = shapespace(ads);`, and evaluate. You can also select the molecules in the 3D view and use the **Create Property** row of the [Shape space](Shape-space) window.
-* Add `s_ads` to the window from its **Properties** menu. You can see the shape space distribution for the 12 molecules in the group. Hover a legend entry to highlight its molecule in the 3D view, and click it to hide or show that molecule. Identify the five molecules that have the narrowest distribution, with a cluster of points close to linear. Using those tools, build a subgroup for those five molecules and call it `super_ads`.
-![The shape space of the adsorbed probes](img/Tutorial-3-Amyloid-probes/shape-space.png) 
+`polymer(:)` selects the strands without depending on chain identifiers, which this GRO file may lack. `sdf` superimposes each selected strand on the first; they must have equivalent atoms in the same order. Evaluate the script.
+
+* Open [Density Volume](Density-volume) and select `v` from its **Property** menu, or drag its volume mark from [Attributes](Attributes) onto the canvas.
+* In the settings panel, choose **Isosurfaces** and add several isovalues with different colors. Alternatively choose **Direct volume rendering**; the two modes are exclusive. Use **Clipping** and **Reference structures** to inspect the result.
+
+> **Image placeholder:** the current Density Volume settings with the PFT distribution at several isovalues around the peptide reference.
+
+## Shape space
+* Open [Shape space](Shape-space), use **+ > All frames**, and set the layer's **structures** filter to `ads`. Choose **Points** and color by **Structure** to compare the probes individually. The shape calculation is performed by the window, not by a `shapespace()` script call.
+* Hover points to identify their structures in the 3D view. Identify the five probes with the narrowest distributions near the linear corner. <kbd>Shift</kbd> + click their points to select the structures; right-click the selection in the spatial view and use **Script** to save it as `super_ads`. The supplied workspace includes the example's saved subgroup.
+
+> **Image placeholder:** the current Shape space layer for `ads`, colored by structure, with selected probes highlighted.
+
 * Calculate the dihedral angle and group the central dihedral angles for this super_ads subgroup. Calculate also the planarity parameter for this subgroup. Evaluate and look at the distribution in comparison with the ads group on free group. See how those molecules are only in trans conformation and are more planar than the one in the two other groups.
  
 

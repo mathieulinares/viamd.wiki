@@ -1,5 +1,7 @@
 # Camera and keyframes
 
+> **Branch preview:** requires the separate [`video` branch](Movie-maker); Movie Maker is not in the `docu` baseline.
+
 **Movie maker:** [Overview](Movie-maker) · [Editor and preview](Movie-editor-and-preview) · [Output and timing](Movie-output-and-timing) · [Camera and keyframes](Movie-camera-and-keyframes) · [Looks and representations](Movie-looks-and-representations) · [Overlays](Movie-overlays) · [Timeline](Movie-timeline)
 
 A keyframe is a camera (eye position, look-at point, distance, field of view) at a time, and it can say what it **looks at** and what is **in focus**, each without touching the rest. Between keys the camera moves smoothly; before the first and after the last it holds still.

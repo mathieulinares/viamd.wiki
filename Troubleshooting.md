@@ -22,9 +22,9 @@
 
 - For a very large system, show only the essential part: hide the solvent and the ions in the [Representations](Representations).
 - Lower the quality in [Rendering](Rendering): turn off ambient occlusion or temporal effects.
-- In the Movie window, switch off **Live picture** on very large systems.
+- On the separate `video` branch, switch off **Live picture** in the Movie window for very large systems.
 
-## Recording a movie
+## Recording a movie on the video branch
 
 - **Start Recording** is disabled until an output folder is chosen in the **Output** tab.
 - A video format needs `ffmpeg`, with libx264, libx265 or libvpx-vp9 for the format you chose. If it is missing, record a numbered PNG sequence and encode it afterwards with **Copy ffmpeg command**. See [Output and timing](Movie-output-and-timing).

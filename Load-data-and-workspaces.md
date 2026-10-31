@@ -14,6 +14,8 @@ A multi-frame structure file, such as a multi-model PDB or XYZ, can supply both 
 
 For Gromacs, load the `.tpr` when available: it includes topology and force-field information that a `.gro` does not. Then open the `.xtc` or `.trr`. Atom counts must match, and coordinates must use the same atom ordering as the structure; matching counts alone cannot detect a wrongly paired system.
 
+For the **unmerged `amber` branch**, a matching PDB can be loaded on its own or supplemented with `.prmtop` before loading the NetCDF trajectory. Alternatively, start with a topology and a separate coordinate source. See [Amber support](Amber-support#loading-workflows); these readers are not in the `docu` baseline.
+
 > **Image placeholder:** the File menu and a loaded system's System > Overview, showing a structure, trajectory and supplemental energy file.
 
 ## Check what was loaded

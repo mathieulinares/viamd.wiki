@@ -9,13 +9,13 @@ This page names the main parts of VIAMD. The text describes the current upstream
 - **Spatial view**: the 3D system, selection and focus. See [Spatial view](Spatial-view).
 - **Representations**: what is shown, with types, filters, colors and groups. See [Representations](Representations).
 - **Animation**: time, playback, interpolation and stride. See [Animation](Animation).
-- **System**: loaded files, composition, atom types, trajectory and supplemental series. See [System window](System-window).
+- **System**: loaded files, composition, atom and residue types, trajectory and supplemental series. See [System window](System-window).
 - **Attributes**: data paths and values that can be dragged into compatible plots. See [Attributes](Attributes).
 - **Script Editor**: expressions, explicit evaluation and per-property status marks. See [Script editor](Script-editor).
 - **Timelines**: properties over time, plus named periods and markers. See [Timeline](Timeline).
 - **Distributions**: histograms and computed distributions, including comparisons over periods. See [Distributions](Distributions).
 
-Specialized analysis windows include [Ramachandran](Ramachandran), [Shape space](Shape-space), [Density volume](Density-volume) and [Contacts](Contacts). Some of their wiki pages describe planned unified-series features and retain their version notices.
+Specialized analysis windows include [Ramachandran](Ramachandran), [Shape space](Shape-space), [Density volume](Density-volume) and [Contacts](Contacts).
 
 ## The menu bar
 
@@ -26,7 +26,7 @@ Specialized analysis windows include [Ramachandran](Ramachandran), [Shape space]
 | **Windows** | show or hide application windows, including Script Reference, Attributes, System, Structure Export and Profiler |
 | **Selection** | selection granularity, query, grow and stored selections |
 | **Screenshot** | save an image of the view or interface |
-| **Operations** | center, wrap, make whole or recompute bonds |
+| **Operations** | center, wrap, make whole, recompute or track bonds |
 | **Settings** | units, font size, representation retention and focus behavior |
 
 ## A first session

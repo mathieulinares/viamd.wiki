@@ -23,7 +23,7 @@ dih1 = dihedral(8, 17, 18, 20) in resname("AIN");
 d1 = distance(pocket_1,resname("AIN"));
 d2 = distance_pair(pocket_1,resname("AIN"));
 d3 = distance_pair(pocket_1,com(resname("AIN")));
-d4 = distance_pair(flatten(pocket_1),com(resname("AIN")));
+d4 = distance_pair(union(pocket_1),com(resname("AIN")));
 
 # Energy between the protein and the aspirin, read from the .edr file
 Coul = attr("edr/coul_sr_protein_ain");
@@ -45,7 +45,7 @@ Ramachandran=0
 ShapeSpace=0
 
 [Timeline]
-NumSubplots=2
+NumSubplots=3
 
 [TimelineSeries]
 Subplot=0
@@ -93,7 +93,7 @@ Colormap=5
 ColormapAlpha=1
 
 [TimelineSeries]
-Subplot=1
+Subplot=2
 Source=script
 Variant=values
 Path=script/Tot
@@ -219,4 +219,3 @@ BondSharpness=0.5
 BondBaseColor=1,1,1,1
 Param=1,1,1,1
 DynamicEval=1
-

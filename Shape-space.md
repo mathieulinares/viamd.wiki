@@ -1,44 +1,40 @@
 # Shape space
 
-> The series chips, the **Create Property** row and the **Export** entry need the VIAMD version with the unified series model, not yet released.
+The Shape space window shows how linear, planar or isotropic the shape of one or more structures is. Open **Windows > Shapespace**. A triangle corner corresponds to each limiting shape; positions between the corners combine the three weights.
 
-The Shape space window shows how linear, planar or isotropic the shape of a selection is, frame by frame. Open it with **Windows > Shapespace**. A point is at a corner of the triangle when the selection is linear, planar or isotropic.
+> **Image placeholder:** the current Shapespace window with the layer sidebar and points colored by structure over the shape triangle.
 
-![The Shape space window](img/Shape-space/shapespace.png)
+## Create and configure layers
 
-## Series
+Use **+** in the sidebar for a **Current frame**, **All frames** or named **Period** layer, or for a **Group**. Select a layer to edit its **structures** filter, **by mass** choice, frames and style. See [Working with layers](Working-with-layers) for arranging layers and group contexts.
 
-A series is a property written in the [script](Script-editor):
+The filter returns one structure for each atom set it selects. For example, `residue(:)` gives one structure per residue; an empty filter uses all atoms as one structure. Named script or stored selections can also be used. Choose the current frame, all frames or a named period, or drag a period from the Timeline onto the plot.
 
-```
-s = shapespace(sel);
-```
+If the filter depends on coordinates, its structures for a layer over frames are taken in the frame where the filter was evaluated, not reselected for every frame. Check for invalid filters or missing periods before interpreting a layer.
 
-where `sel` is a selection with one or several members, such as the molecules of a group. Without an argument it covers the whole system. `shapespace_weights` gives the three weights separately. See the [Language reference](Language-reference). Each series is a **chip** under the menu bar: click it to show or hide it, right click it to edit, duplicate or remove it, or drag it out of the window to remove it. The general rules are on [Working with series](Working-with-series).
+Choose **Points**, **Contours** or **Heatmap**. Point colors can identify the **layer**, **structure**, or **time**. Density settings include opacity, contour levels and a Gaussian bandwidth; the bandwidth can be chosen automatically or set manually. A large points layer can skip frames to limit the points drawn; its inspector reports the stride.
 
-To create a series from the current selection without typing, use the **Create Property** row.
-
-## Style of a series
-
-The same options as the [Ramachandran](Ramachandran) window: points for the displayed frame or for every frame, isolines, filled levels or a density colormap, with the number of levels, opacity and smoothing, and one colour per series or per member.
-
-## Interacting
+## Interact
 
 | Action | Input |
 |---|---|
-| Zoom | mouse wheel |
-| Pan | left mouse button, drag |
-| Select points | right mouse button, drag |
-| Jump to the frame of a point | click it |
-| Show or hide a member | click its legend entry |
-| Play and pause | <kbd>Space</kbd> |
+| Zoom / pan | mouse wheel / left drag |
+| Fit the view | double-click the plot or use the fit button |
+| Select structures | <kbd>Shift</kbd> + left click a point or drag a region |
+| Deselect structures | <kbd>Shift</kbd> + right drag |
+| Jump to a point's frame | click the point |
+| Play / pause | <kbd>Space</kbd> |
 
-Hovering a point gives its frame number and highlights the molecule in the 3D view. A set of points selected with the right mouse button can be saved as a new group in the script.
+Hover a point to inspect it and highlight its structure in the 3D view. A selection made in the plot can be sent to the script from the spatial-view **Script** context menu.
 
-## Export
+## Export and script
 
-The **Export** entry opens [Import and export](Import-and-export) on the Shape Space kind: one column per component of each member, in XVG or CSV. It replaces the export menu that this window had before.
+Select an evaluated layer over frames and use the toolbar **Export > CSV** or **XVG**. The export writes linear, planar and isotropic weights for every evaluated frame of the selected layer's structures. **Even when the layer displays a period, the export is not restricted to that period.** A current-frame-only layer cannot be exported this way.
 
-## Try it
+Shape space layers are not `shapespace()` script properties. For separate script values, the [language reference](Language-reference#shape_weights) describes `shape_weights(...)`, for example:
 
-Open the [showcase workspace](Example-workspaces): `shapespace(resname("AIN"))` follows the aspirin and `shapespace(residue(100:130))` a stretch of the protein.
+```mdscript
+{lin, plan, iso} = shape_weights(all());
+```
+
+See [Tutorial 3](Tutorial-3-Amyloid-probes) for a selection-based Shape space workflow.

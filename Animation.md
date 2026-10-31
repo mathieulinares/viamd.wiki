@@ -38,8 +38,9 @@ The **Operations** menu changes the coordinates VIAMD shows without touching the
 | **Center Target** | moves a target to the middle of the box; see [Centering the trajectory](Spatial-view#centering-the-trajectory) |
 | **Wrap into Box** | puts atoms inside the periodic box; molecules across a boundary can be split |
 | **Make Whole** | joins molecular pieces split across a periodic boundary |
-| **Recompute Bonds** | infers covalent bonds again from distances; applying it every frame costs more |
+| **Recompute Bonds** | infers covalent bonds again from distances in the current frame |
+| **Track bond changes** | reports bonds formed or broken relative to the persistent system graph without replacing it; see [Bonds and interactions](Bonds-and-interactions#track-changes-across-frames) |
 
-![The Operations menu](img/Animation/operations-menu.png)
+> **Image placeholder:** the current Operations menu, including the bond-tracking scope and Advanced settings.
 
 Operations are distinct from [Periodic images](Periodic-images), which repeat the drawing in neighboring cells without adding atoms.

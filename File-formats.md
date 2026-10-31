@@ -1,6 +1,6 @@
 # File formats
 
-VIAMD reads many formats. Open a file with **File > Open File...** (<kbd>Ctrl</kbd>+<kbd>L</kbd>) or drop it on the window. The extension decides how it is read.
+VIAMD reads many formats. Open a file with **File > Open File...** (<kbd>Ctrl</kbd>+<kbd>L</kbd>) or drop it on the window. The extension usually determines how it is read.
 
 ## Three roles
 
@@ -31,15 +31,19 @@ Load the system first, then the trajectory, then the supplemental files. Some fo
 | Molden, TREXIO | `.molden`, `.trexio` | system, with orbitals |
 | **Gromacs run input** | `.tpr` | system, with a full topology |
 | Gromacs topology | `.itp`, `.top` | supplemental |
-| **Gromacs energy** | `.edr` | supplemental, one value per frame |
-| xmgrace columns | `.xvg` | supplemental, one value per frame |
-| Comma separated values | `.csv` | supplemental, one value per frame |
+| **Gromacs energy** | `.edr` | supplemental time series |
+| xmgrace columns | `.xvg` | supplemental time series or one row per frame |
+| Comma separated values | `.csv` | supplemental time series or one row per frame |
 
 Which formats are available depends on how your VIAMD was built; the HDF5 based ones (H5MD, TREXIO, VeloxChem) need HDF5.
 
 For a source build, `MD_ENABLE_HDF5=ON` enables those readers. `VIAMD_ENABLE_QM=ON` enables the quantum-chemistry module and also enables HDF5. See [Install](Install#step-3-configure-using-cmake).
 
 Coarse-grained particles are inferred from the data rather than selected with a load-dialog checkbox. Supported protein traces and recognized lipid anatomy can provide cartoons; see [Representations](Representations#coarse-grained-systems).
+
+## Amber (separate branch)
+
+The fork's unmerged `amber` branch adds `.prmtop`/`.parm7` topology, matching restart coordinates, classic Amber NetCDF trajectories and `mdout`/`mden` energy files. NetCDF requires an optional build dependency; it is not part of the `docu` baseline. See [Amber support](Amber-support) for loading order, limitations and the sample dataset.
 
 ## Gromacs run input (`.tpr`)
 
@@ -54,7 +58,7 @@ The bonded force-field parameters, the 1-4 pairs and the rest of the simulation 
 
 **Why use it:** the bonds come from the file and are not inferred from distances, and the masses, charges and elements are the ones of the force field. Load the `.tpr` first, then the `.xtc` or `.trr` on top.
 
-**What it adds to the attributes:** per-atom attributes under `atom/`, such as `atom/charge` (in elementary charges) and `atom/velocity` when the file holds velocities. They show up in the [Attributes](Attributes) window, and you can color a representation by one of them: set *atom color* to *Attribute* in the [Representations](Representations) window.
+**What it adds to the attributes:** per-atom attributes under `atom/`, such as `atom/charge` (in elementary charges) and `atom/velocity` when the file holds velocities. They show up in the [Attributes](Attributes) window, and you can color a representation by one of them: set *coloring* to *Attribute* in the [Representations](Representations) window.
 
 ## Gromacs energies (`.edr`)
 
@@ -111,10 +115,11 @@ In a script, [`attr`](Language-reference#attr) reads an attribute. The path can 
 
 | What | Format | Where |
 |---|---|---|
-| Series of a plot | `.xvg`, `.csv` | **Export** entry of the plot windows, see [Import and export](Import-and-export) |
-| Density volume | `.cube` | **Export** of the [Density volume](Density-volume) |
+| Evaluated series and distributions | `.xvg`, `.csv` | **Script Editor > File > Export**, see [Import and export](Import-and-export) |
+| Shape weights | `.xvg`, `.csv` | **Export** in [Shape space](Shape-space#export-and-script) |
+| Density volume | `.cube` | **Script Editor > File > Export**, see [Density volume](Density-volume#export) |
 | Screenshot | `.png`, `.jpg`, `.bmp` | [Rendering](Rendering) |
-| Movie | `.mp4`, `.webm`, numbered `.png` | [Movie maker](Movie-maker) |
+| Movie | `.mp4`, `.webm`, numbered `.png` | [Movie maker](Movie-maker), separate branch |
 | Workspace | `.via` | **File > Save Workspace** (<kbd>Ctrl</kbd>+<kbd>S</kbd>), see [Load data and workspaces](Load-data-and-workspaces) |
 
 A workspace stores the paths of the files relative to itself, including the energy file, so that opening it loads them all again.
