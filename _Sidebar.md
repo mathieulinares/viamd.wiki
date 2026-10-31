@@ -13,19 +13,19 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Visualize</strong></summary>
 
 - [Spatial view](Spatial-view)
 - [Representations](Representations)
-- [Electronic Structure Representation](Electronic-Structure-Representation)
+- [Electronic structure](Electronic-Structure-Representation)
 - [Bonds and interactions](Bonds-and-interactions)
 - [Periodic images](Periodic-images)
 - [Rendering](Rendering)
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Interact</strong></summary>
 
 - [Visual feedback](Linked-views)
@@ -37,28 +37,46 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Analyze</strong></summary>
 
+*Scripting*
 - [Script editor](Script-editor)
 - [Attributes](Attributes)
 - [Working with series](Working-with-series)
 - [Working with layers](Working-with-layers)
+
+*Basic analysis*
 - [Timeline](Timeline)
 - [Distributions](Distributions)
 - [Ramachandran](Ramachandran)
+- [Contacts](Contacts)
+
+*Advanced analysis*
+- [Ring pucker](Ring-pucker)
 - [Shape space](Shape-space)
 - [Density volume](Density-volume)
-- [Contacts](Contacts)
-- [Electronic Structure Analysis](Electronic-Structure-Analysis)
+
+*[Electronic structure](Electronic-Structure-Analysis)*
+- [Spectra](Spectra)
+- [Transition analysis](Transition-analysis)
+- [Critical points](Critical-points)
+
+*Export*
 - [Import and export](Import-and-export)
 - [Structure export](Structure-export)
+
+</details>
+
+<details open>
+<summary><strong>Reference</strong></summary>
+
 - [Language reference](Language-reference)
 - [Script reference window](Script-reference)
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Learn</strong></summary>
 
 - [VeloxChem workflow](VeloxChem)
@@ -68,7 +86,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Branch previews</strong></summary>
 
 - [Amber support](Amber-support) (branch)
@@ -78,7 +96,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>More</strong></summary>
 
 - [Troubleshooting](Troubleshooting)

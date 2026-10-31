@@ -78,7 +78,7 @@ Two independent choices control isosurfaces:
 
 **Mesh** extracts electronic-structure surfaces as triangles from the field itself. The representation's resolution sets extraction spacing. Surface changes, such as an isovalue, orbital or frame change, trigger extraction; drawing the resulting mesh is cheaper. Transparent meshes refine over successive frames while the scene is still.
 
-Script volumes remain ray cast even when Mesh is selected. The intersection setting therefore still matters for those volumes. See [Representations](Representations#fields-and-isolines-on-electronic-surfaces) for field coloring and isolines.
+Script volumes remain ray cast even when Mesh is selected. The intersection setting therefore still matters for those volumes. See [Color surfaces by a field](Electronic-Structure-Representation#color-surfaces-by-a-field) for field coloring and isolines.
 
 > **Image placeholder:** the Isosurfaces section with rendering and intersection choices, beside an electronic surface with transparent mesh rendering.
 

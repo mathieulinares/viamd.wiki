@@ -43,11 +43,11 @@ For filters or colors that depend on the current frame, **auto-update** reevalua
 | **Ribbons** | flat protein-backbone ribbons | **width**, **thickness** |
 | **Cartoon** | protein secondary structure, and recognized lipid and nucleic-acid anatomy | **coil**, **sheet**, **helix**, plus lipid/nucleic controls when available |
 | **Bonds** | a selected set of bonds or interactions | line/stick style, radius and color |
-| **Electronic Structure** | orbitals and density properties provided by the loaded data | source, surface, color and resolution controls |
+| **Electronic Structure** | isosurfaces of orbitals, densities, NTOs and transition densities from quantum-chemistry data | source, surface and color; see [Electronic Structure Representation](Electronic-Structure-Representation) |
 | **Dipole Moment** | a dipole supplied by the loaded data | dipole, index when needed, color, scale, radius and offset |
 | **Simulation Box** | the system's unit cell | color, thickness and axes |
 
-Electronic-structure choices depend on the loaded data. See [Electronic Structure Representation](Electronic-Structure-Representation) for the available sources and field coloring, and [Rendering](Rendering#isosurfaces) for isosurface rendering modes. The [VeloxChem workflow](VeloxChem) is a worked example.
+The Electronic Structure representation has its own page, [Electronic Structure Representation](Electronic-Structure-Representation), covering its sources, isovalues, field coloring and QM/MM regions.
 
 ### Protein, lipid and nucleic cartoons
 
@@ -98,14 +98,6 @@ Choose **Attribute**, then an attribute with one value per atom under `atom/`, s
 The color scale has a legend, automatic or manual range, and a symmetric-range option. Its automatic range uses the atoms shown. **auto-update** refreshes frame-dependent colors as the trajectory changes.
 
 > **Image placeholder:** the current Color section set to Attribute with atom/charge, its range and symmetric controls, and the matching charge legend in the spatial view.
-
-### Fields and isolines on electronic surfaces
-
-An Electronic Structure representation can color its surface by an available field, such as an electrostatic potential, when the dataset contains the information needed to compute it. The field has a color scale and can show isolines. See [Electronic Structure Representation](Electronic-Structure-Representation) for the QM and embedding fields and their data requirements.
-
-On the field legend, hover a value to preview its line, click to add a line, drag an existing line to move it, or right click to edit or remove it. These are lines of a field on a surface, not the density isovalue that defines the surface itself.
-
-> **Image placeholder:** a field-colored electronic surface with its interactive legend, saved isolines and one hovered preview line.
 
 ## Coarse grained systems
 
