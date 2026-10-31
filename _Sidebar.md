@@ -14,7 +14,7 @@
 </details>
 
 <details>
-<summary><h2>Visualize</h2></summary>
+<summary><strong>Visualize</strong></summary>
 
 - [Spatial view](Spatial-view)
 - [Representations](Representations)
@@ -25,7 +25,7 @@
 </details>
 
 <details>
-<summary><h2>Interact</h2></summary>
+<summary><strong>Interact</strong></summary>
 
 - [Visual feedback](Linked-views)
 - [Selection](Selection)
@@ -37,7 +37,7 @@
 </details>
 
 <details>
-<summary><h2>Analyze</h2></summary>
+<summary><strong>Analyze</strong></summary>
 
 - [Script editor](Script-editor)
 - [Attributes](Attributes)
