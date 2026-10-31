@@ -40,31 +40,35 @@
 <details open>
 <summary><strong>Analyze</strong></summary>
 
-*Scripting*
-- [Script editor](Script-editor)
-- [Attributes](Attributes)
-- [Working with series](Working-with-series)
-- [Working with layers](Working-with-layers)
-
-*Basic analysis*
-- [Timeline](Timeline)
-- [Distributions](Distributions)
-- [Ramachandran](Ramachandran)
-- [Contacts](Contacts)
-
-*Advanced analysis*
-- [Ring pucker](Ring-pucker)
-- [Shape space](Shape-space)
-- [Density volume](Density-volume)
-
-*[Electronic structure](Electronic-Structure-Analysis)*
-- [Spectra](Spectra)
-- [Transition analysis](Transition-analysis)
-- [Critical points](Critical-points)
-
-*Export*
-- [Import and export](Import-and-export)
-- [Structure export](Structure-export)
+<ul>
+<li><details><summary>Scripting</summary><ul>
+<li><a href="Script-editor">Script editor</a></li>
+<li><a href="Attributes">Attributes</a></li>
+<li><a href="Working-with-series">Working with series</a></li>
+<li><a href="Working-with-layers">Working with layers</a></li>
+</ul></details></li>
+<li><details><summary>Basic analysis</summary><ul>
+<li><a href="Timeline">Timeline</a></li>
+<li><a href="Distributions">Distributions</a></li>
+<li><a href="Ramachandran">Ramachandran</a></li>
+<li><a href="Contacts">Contacts</a></li>
+</ul></details></li>
+<li><details><summary>Advanced analysis</summary><ul>
+<li><a href="Ring-pucker">Ring pucker</a></li>
+<li><a href="Shape-space">Shape space</a></li>
+<li><a href="Density-volume">Density volume</a></li>
+</ul></details></li>
+<li><details><summary>Electronic structure</summary><ul>
+<li><a href="Electronic-Structure-Analysis">Overview</a></li>
+<li><a href="Spectra">Spectra</a></li>
+<li><a href="Transition-analysis">Transition analysis</a></li>
+<li><a href="Critical-points">Critical points</a></li>
+</ul></details></li>
+<li><details><summary>Export</summary><ul>
+<li><a href="Import-and-export">Import and export</a></li>
+<li><a href="Structure-export">Structure export</a></li>
+</ul></details></li>
+</ul>
 
 </details>
 
