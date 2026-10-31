@@ -40,43 +40,34 @@
 <details open>
 <summary><strong>Analyze</strong></summary>
 
-<ul>
-<li><details><summary>Scripting</summary><ul>
-<li><a href="Script-editor">Script editor</a></li>
-<li><a href="Attributes">Attributes</a></li>
-<li><a href="Working-with-series">Working with series</a></li>
-<li><a href="Working-with-layers">Working with layers</a></li>
-</ul></details></li>
-<li><details><summary>Basic analysis</summary><ul>
-<li><a href="Timeline">Timeline</a></li>
-<li><a href="Distributions">Distributions</a></li>
-<li><a href="Ramachandran">Ramachandran</a></li>
-<li><a href="Contacts">Contacts</a></li>
-</ul></details></li>
-<li><details><summary>Advanced analysis</summary><ul>
-<li><a href="Ring-pucker">Ring pucker</a></li>
-<li><a href="Shape-space">Shape space</a></li>
-<li><a href="Density-volume">Density volume</a></li>
-</ul></details></li>
-<li><details><summary>Electronic structure</summary><ul>
-<li><a href="Electronic-Structure-Analysis">Overview</a></li>
-<li><a href="Spectra">Spectra</a></li>
-<li><a href="Transition-analysis">Transition analysis</a></li>
-<li><a href="Critical-points">Critical points</a></li>
-</ul></details></li>
-<li><details><summary>Export</summary><ul>
-<li><a href="Import-and-export">Import and export</a></li>
-<li><a href="Structure-export">Structure export</a></li>
-</ul></details></li>
-</ul>
-
+<details><summary>Scripting</summary>
+&emsp;<a href="Script-editor">Script editor</a><br>
+&emsp;<a href="Language-reference">Language reference</a><br>
+&emsp;<a href="Attributes">Attributes</a><br>
+&emsp;<a href="Working-with-series">Working with series</a><br>
+&emsp;<a href="Working-with-layers">Working with layers</a>
 </details>
-
-<details open>
-<summary><strong>Reference</strong></summary>
-
-- [Language reference](Language-reference)
-- [Script reference window](Script-reference)
+<details><summary>Basic analysis</summary>
+&emsp;<a href="Timeline">Timeline</a><br>
+&emsp;<a href="Distributions">Distributions</a><br>
+&emsp;<a href="Ramachandran">Ramachandran</a><br>
+&emsp;<a href="Contacts">Contacts</a>
+</details>
+<details><summary>Advanced analysis</summary>
+&emsp;<a href="Ring-pucker">Ring pucker</a><br>
+&emsp;<a href="Shape-space">Shape space</a><br>
+&emsp;<a href="Density-volume">Density volume</a>
+</details>
+<details><summary>Electronic structure</summary>
+&emsp;<a href="Electronic-Structure-Analysis">Overview</a><br>
+&emsp;<a href="Spectra">Spectra</a><br>
+&emsp;<a href="Transition-analysis">Transition analysis</a><br>
+&emsp;<a href="Critical-points">Critical points</a>
+</details>
+<details><summary>Export</summary>
+&emsp;<a href="Import-and-export">Import and export</a><br>
+&emsp;<a href="Structure-export">Structure export</a>
+</details>
 
 </details>
 

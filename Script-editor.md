@@ -6,7 +6,19 @@ The Script Editor is where you define expressions and assign them to identifiers
 
 For example, `d1 = distance(10, 30);` defines the distance between atoms 10 and 30. Other expressions can return one value for each residue, a distribution such as an RDF, or a spatial distribution volume. Compute properties with **Evaluate** or <kbd>Shift</kbd> + <kbd>Enter</kbd>. Start a comment with `#`.
 
-Press <kbd>F1</kbd> with the mouse over a name in the script, or with the text cursor in it, to open the reference for that procedure. The same text is on the [Language reference](Language-reference) page; see [Script reference window](Script-reference) for the window.
+Press <kbd>F1</kbd> over a name to look it up; see [Help while writing](#help-while-writing).
+
+## Help while writing
+
+![The Script Reference window at the Geometry page](img/Script-reference/script-reference.png)
+
+**Windows > Script Reference** shows the [Language reference](Language-reference) inside the application, so you can look a procedure up while you write.
+
+* Press <kbd>F1</kbd> with the mouse over a name in the script, or with the text cursor in it. The window opens at that procedure and the text cursor stays in the editor. If the name is not a procedure, the reference is searched for it.
+* Press <kbd>F1</kbd> over no name to put the cursor in the window's search box.
+* The sidebar lists the pages and, under each, the procedures. The arrows go back and forward through visited pages; **Contents** returns to the first page.
+* The search box finds procedures, aliases and words in the text. <kbd>Enter</kbd> opens the best match, <kbd>Esc</kbd> clears it, and <kbd>Ctrl</kbd>+<kbd>F</kbd> puts the cursor in it.
+* Every example has **Copy**, which puts it on the clipboard, and, for script code, **Insert**, which adds it to the editor at the text cursor as whole lines.
 
 ## Evaluation and status
 
