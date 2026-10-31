@@ -6,9 +6,11 @@ VIAMD is an interactive analysis tool for molecular dynamics (MD) written in C/C
 
 After [loading a trajectory](Load-data-and-workspaces#loading-structures), you can navigate through it using the [animation window](Animation). Using the [script editor](Script-editor) and VIAMD [language](Language-reference), one can derive a series of geometrical parameters for a molecule or an ensemble of molecules. These parameters can then be followed in the [Timeline](Timeline) and [Distributions](Distributions) windows.
 
+VIAMD also visualizes electronic-structure data alongside the molecular system: orbitals, densities, transitions and fields from QM and QM/MM calculations. Start with [Electronic Structure Representation](Electronic-Structure-Representation) or [Electronic Structure Analysis](Electronic-Structure-Analysis); these topics live alongside the shared visualization and analysis tools rather than in a separate QM workflow.
+
 Use named [periods and markers](Periods-and-markers) to annotate events and compare script-property distributions over different parts of a trajectory. For the atoms shown in the spatial view, use [atom filters](Filtering#atom-filter) and [representation groups](Representations#groups-and-context). The [Ramachandran](Ramachandran) and [Shape space](Shape-space) windows have their own configurable analysis layers.
 
-> **Version scope:** the MD pages describe the `docu` development branch at `a1466a3b`, including upstream development through `8445b91a`. Older binaries can have different controls. [Amber support](Amber-support), [DNA analysis](DNA-analysis) and [Movie Maker](Movie-maker) are documented separately as features on unmerged branches; they are not in that baseline.
+> **Version scope:** the MD pages describe the `docu` development branch at `a1466a3b`, including upstream development through `8445b91a`. The electronic-structure pages cover upstream VeloxChem, Molden, TREXIO and QTAIM support. Older binaries can have different controls. [Amber support](Amber-support), [DNA analysis](DNA-analysis), [Movie Maker](Movie-maker), and chemical-environment attribution and NCI in [Electronic Structure Analysis](Electronic-Structure-Analysis#cp-branch-previews) are documented as features on unmerged branches.
 
 ## Where to start
 
@@ -22,6 +24,8 @@ Use named [periods and markers](Periods-and-markers) to annotate events and comp
 | Compute and plot properties | [Script editor](Script-editor), [Working with series](Working-with-series) |
 | Compare structures in analysis layers | [Working with layers](Working-with-layers), [Ramachandran](Ramachandran), [Shape space](Shape-space) |
 | Mark events and compare parts of a trajectory | [Periods and markers](Periods-and-markers), [Distributions](Distributions) |
+| Visualize orbitals, densities or fields | [Electronic Structure Representation](Electronic-Structure-Representation) |
+| Inspect transitions or electron-density critical points | [Electronic Structure Analysis](Electronic-Structure-Analysis) |
 | Inspect or track bonds | [Bonds and interactions](Bonds-and-interactions) |
 | Try Amber files | [Amber support](Amber-support) (separate branch) |
 | Display neighboring simulation cells | [Periodic images](Periodic-images) |

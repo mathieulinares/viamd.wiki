@@ -1,54 +1,20 @@
-# VIAMD for VeloxChem
+# VeloxChem workflow
 
-VIAMD supports visualization of VeloxChem output. VeloxChem is a Python-based open source quantum chemistry software developed for the calculation of molecular properties and simulation of a variety of spectroscopies. VeloxChem features interactive program access through Jupyter notebooks as well as large-scale calculations in contemporary high-performance computing (HPC) environments. To know more about VeloxChem please visit the [website](https://veloxchem.org/) or the [github](https://github.com/VeloxChem/VeloxChem).
+This page follows one VeloxChem calculation into VIAMD. For reusable features, see [Electronic Structure Representation](Electronic-Structure-Representation) and [Electronic Structure Analysis](Electronic-Structure-Analysis). VeloxChem is an open-source quantum-chemistry package for molecular properties and spectroscopy; see the [website](https://veloxchem.org/) or [source repository](https://github.com/VeloxChem/VeloxChem).
  
 <!-- TODO screenshot: replace the legacy banner image with a current VIAMD VeloxChem workspace overview. -->
 ![image](https://github.com/user-attachments/assets/604e6389-9712-4d7b-a945-9e0c1b187e28)
 
 
-## Installation
-### Step 1: Get up to date with VIAMD
+## Build support
 
-Pull the latest version:
-
-```git pull --recurse-submodules```
-
-### Step 2: Install dependencies 
-Apart from the other dependencies, VIAMD needs the libhdf5-serial-dev library for handling the VeloxChem's hdf5 files.
-
-For Ubuntu:
-```sudo apt-get install libhdf5-serial-dev```
-
-For Mac:
-```brew install hdf5```
-
-### Step 3: Configure using CMAKE
-```
-cd viamd
-mkdir build
-cd build
-cmake -DVIAMD_ENABLE_VELOXCHEM=ON -DMD_ENABLE_VLX=ON ..
-```
-At this stage, the path to the HDF5 libraries should be defined:
-<!-- TODO screenshot: replace the legacy image with the current CMake configuration showing HDF5/VeloxChem enabled. -->
-![image](https://github.com/user-attachments/assets/9592913e-4a21-455d-b188-16a41c8ac19a)
-
-### Step 4: Build
-```
-cmake --build .
-```
-
-### Step 5: Run
-```
-cd bin
-./viamd
-```
+Build VIAMD with `VIAMD_ENABLE_QM=ON` to enable the quantum-chemistry module and its HDF5 readers. See [Install](Install#step-3-configure-using-cmake) for current build instructions; the older VeloxChem-specific CMake switches are no longer needed.
 
 ## Visualizing VeloxChem output
 ### Loading and Representations
-As output, VeloxChem is producing a file.out and a file.h5. Only the h5 file is used for visualization in VIAMD. For the following we are going to use the [output files provided](https://drive.google.com/drive/folders/1hO0n-yMODM_IZ30IdQAhA_T-VPNkj0on?usp=sharing) for a thiophene quinoxaline system.
-* By using the menu *File* > *Open File...*, load the file tq.h5
-* Alternatively you can drag and drop the file tq.h5 in VIAMD.
+VeloxChem produces `.out` and `.h5` files. VIAMD reads the `.h5` for molecular and electronic-structure data. If it references a PE potential file, keep that `.pot` file beside the `.h5` and open the `.h5` as a system to load the environment sites too. See [QM and embedding regions](Electronic-Structure-Representation#qm-and-embedding-regions).
+
+For this example, use the [provided output files](https://drive.google.com/drive/folders/1hO0n-yMODM_IZ30IdQAhA_T-VPNkj0on?usp=sharing) for a thiophene-quinoxaline system. Open `tq.h5` with **File > Open File...** or drag it into VIAMD.
 
 By default VIAMD is going to create two representations, one for the atomic structure using Ball and Stick representation, and one for the electronic structure, with the HOMO orbital represented by default.
 
@@ -64,7 +30,7 @@ In addition to the orbital, you can also plot the molecular orbital density (the
 |![Screenshot from 2025-05-07 09-23-38](https://github.com/user-attachments/assets/ed55150e-083d-4e8b-9eb8-ce058ebdd7d8)|![Screenshot from 2025-05-07 09-25-04](https://github.com/user-attachments/assets/10334ab8-0351-49ca-afcf-a8ac95fe990d)|
 
 ### Orbital grid
-By clicking on *Windows* > *VeloxChem* > *Orbital Grid*, you will display the Orbital Grid.
+Open **Windows > Quantum Chemistry > Orbital Grid** to inspect the molecular orbitals.
 
 <!-- TODO screenshot: replace the legacy image with the current Orbital Grid window showing the orbital table and grid. -->
 <p align="center">
@@ -83,7 +49,7 @@ nstates: 10
 nto: yes
 @end
 ```
-To open the response windows and visualize your spectra, click on *Windows* > *VeloxChem* > *Response*
+Open **Windows > Quantum Chemistry > Response** to visualize the spectrum.
 
 In the response window, you can choose your unit for the x-axis, choose a broadening type and value. By clicking on a specific peak, you will display information about this state. By clicking on *File* > *Export* in the response window, you can export your spectra to xvg or csv file.
 
@@ -92,7 +58,7 @@ In the response window, you can choose your unit for the x-axis, choose a broade
 <img src="https://github.com/user-attachments/assets/2731ff20-0518-4533-ab12-b4c5be7e0952" alt="drawing" width="600">
 </p>
 
-To open the Transition Analysis windows and analyze the different transitions, click on *Windows* > *VeloxChem* > *Transition Analysis*.
+Open **Windows > Quantum Chemistry > Transition Analysis** to inspect individual transitions.
 The Response and Transition Analysis windows are interactively connected, so clicking on the peak in the response window will activate this specific state in the transition Analysis window and vice versa.
 
 <!-- TODO screenshot: replace the legacy image with the current Transition Analysis window showing attachment and detachment densities and transition dipoles. -->
@@ -120,6 +86,3 @@ By clicking on Edit mode, you can rename the groups to THIO and QUIN to update t
 | First Excited State | Fourth Excited State |
 | -------- | ------- |
 |![image](https://github.com/user-attachments/assets/0f1c6dd6-007f-4bf0-b474-15f081a6700c) | ![image](https://github.com/user-attachments/assets/fb287c3d-4c13-4564-820e-151e47b84cd8)|
-
-
-

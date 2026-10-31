@@ -18,6 +18,7 @@
 
 - [Spatial view](Spatial-view)
 - [Representations](Representations)
+- [Electronic Structure Representation](Electronic-Structure-Representation)
 - [Bonds and interactions](Bonds-and-interactions)
 - [Periodic images](Periodic-images)
 - [Rendering](Rendering)
@@ -49,6 +50,7 @@
 - [Shape space](Shape-space)
 - [Density volume](Density-volume)
 - [Contacts](Contacts)
+- [Electronic Structure Analysis](Electronic-Structure-Analysis)
 - [Import and export](Import-and-export)
 - [Structure export](Structure-export)
 - [Language reference](Language-reference)
@@ -59,6 +61,7 @@
 <details>
 <summary><strong>Learn</strong></summary>
 
+- [VeloxChem workflow](VeloxChem)
 - [Example workspaces](Example-workspaces)
 - [Datasets](Datasets)
 - [Videos](Videos)
@@ -71,13 +74,13 @@
 - [Amber support](Amber-support) (branch)
 - [DNA analysis](DNA-analysis) (branch)
 - [Movie maker](Movie-maker) (branch)
+- [Chemical-environment attribution and NCI](Electronic-Structure-Analysis#cp-branch-previews) (CP branch)
 
 </details>
 
 <details>
 <summary><strong>More</strong></summary>
 
-- [VIAMD for VeloxChem](VeloxChem)
 - [Troubleshooting](Troubleshooting)
 - [Contributing to the docs](Contributing-to-the-docs)
 

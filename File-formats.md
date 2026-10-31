@@ -27,8 +27,8 @@ Load the system first, then the trajectory, then the supplemental files. Some fo
 | DCD trajectory | `.dcd` | trajectory |
 | ASE trajectory | `.traj` | system and trajectory |
 | H5MD | `.h5md` | system and trajectory |
-| VeloxChem | `.h5` | system and trajectory, with the quantum chemistry data. See [VeloxChem](VeloxChem) |
-| Molden, TREXIO | `.molden`, `.trexio` | system, with orbitals |
+| VeloxChem | `.h5` | system and trajectory, with quantum-chemistry data. See [Electronic Structure Representation](Electronic-Structure-Representation) |
+| Molden, TREXIO | `.molden`, `.trexio` | system, with orbitals. See [Electronic Structure Representation](Electronic-Structure-Representation) |
 | **Gromacs run input** | `.tpr` | system, with a full topology |
 | Gromacs topology | `.itp`, `.top` | supplemental |
 | **Gromacs energy** | `.edr` | supplemental time series |

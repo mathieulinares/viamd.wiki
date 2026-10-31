@@ -47,7 +47,7 @@ For filters or colors that depend on the current frame, **auto-update** reevalua
 | **Dipole Moment** | a dipole supplied by the loaded data | dipole, index when needed, color, scale, radius and offset |
 | **Simulation Box** | the system's unit cell | color, thickness and axes |
 
-Electronic-structure choices depend on the dataset. See [Rendering](Rendering#isosurfaces) for rendering modes and [VIAMD for VeloxChem](VeloxChem) for the specialized data workflow.
+Electronic-structure choices depend on the loaded data. See [Electronic Structure Representation](Electronic-Structure-Representation) for the available sources and field coloring, and [Rendering](Rendering#isosurfaces) for isosurface rendering modes. The [VeloxChem workflow](VeloxChem) is a worked example.
 
 ### Protein, lipid and nucleic cartoons
 
@@ -101,7 +101,7 @@ The color scale has a legend, automatic or manual range, and a symmetric-range o
 
 ### Fields and isolines on electronic surfaces
 
-An Electronic Structure representation can color its surface by an available field, such as an electrostatic potential, when the dataset contains the information needed to compute it. The field has a color scale and can show isolines.
+An Electronic Structure representation can color its surface by an available field, such as an electrostatic potential, when the dataset contains the information needed to compute it. The field has a color scale and can show isolines. See [Electronic Structure Representation](Electronic-Structure-Representation) for the QM and embedding fields and their data requirements.
 
 On the field legend, hover a value to preview its line, click to add a line, drag an existing line to move it, or right click to edit or remove it. These are lines of a field on a surface, not the density isovalue that defines the surface itself.
 
