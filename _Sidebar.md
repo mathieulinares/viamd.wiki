@@ -5,43 +5,37 @@
 - [Quick tour](Quick-tour)
 - [Load data and workspaces](Load-data-and-workspaces)
 - [File formats](File-formats)
-- [Amber support](Amber-support) (branch)
 - [System window](System-window)
-- [Keyboard and mouse](Keyboard-and-mouse)
 - [Settings](Settings)
 
-**Visualize**
+## Visualize
 - [Spatial view](Spatial-view)
-- [Selection](Selection)
 - [Representations](Representations)
 - [Bonds and interactions](Bonds-and-interactions)
 - [Periodic images](Periodic-images)
-- [Animation](Animation)
 - [Rendering](Rendering)
-- [Movie maker](Movie-maker) (branch)
-  - [Editor and preview](Movie-editor-and-preview)
-  - [Output and timing](Movie-output-and-timing)
-  - [Camera and keyframes](Movie-camera-and-keyframes)
-  - [Looks and representations](Movie-looks-and-representations)
-  - [Overlays](Movie-overlays)
-  - [Timeline](Movie-timeline)
 
-**Analyze**
+## Interact
+- [Linked views](Linked-views)
+- [Selection](Selection)
+- [Animation](Animation)
+- [Filtering](Filtering)
+- [Periods and markers](Periods-and-markers)
+- [Keyboard and mouse](Keyboard-and-mouse)
+
+## Analyze
 - [Script editor](Script-editor)
 - [Attributes](Attributes)
 - [Working with series](Working-with-series)
 - [Working with layers](Working-with-layers)
-- [Filtering](Filtering)
 - [Timeline](Timeline)
-- [Periods and markers](Periods-and-markers)
 - [Distributions](Distributions)
 - [Ramachandran](Ramachandran)
 - [Shape space](Shape-space)
 - [Density volume](Density-volume)
+- [Contacts](Contacts)
 - [Import and export](Import-and-export)
 - [Structure export](Structure-export)
-- [Contacts](Contacts)
-- [DNA analysis](DNA-analysis) (branch)
 - [Language reference](Language-reference)
 - [Script reference window](Script-reference)
 
@@ -50,6 +44,11 @@
 - [Example workspaces](Example-workspaces)
 - [Datasets](Datasets)
 - [Videos](Videos)
+
+**Branch previews**
+- [Amber support](Amber-support) (branch)
+- [DNA analysis](DNA-analysis) (branch)
+- [Movie maker](Movie-maker) (branch)
 
 **More**
 - [VIAMD for VeloxChem](VeloxChem)
