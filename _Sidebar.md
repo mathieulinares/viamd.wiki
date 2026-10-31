@@ -1,29 +1,44 @@
 **[VIAMD](Home)**
-
-**Get started**
-- [Install](Install)
 - [Quick tour](Quick-tour)
+- [Tutorials](Tutorials)
+
+<details open>
+<summary><strong>Get started</strong></summary>
+
+- [Install](Install)
 - [Load data and workspaces](Load-data-and-workspaces)
 - [File formats](File-formats)
 - [System window](System-window)
 - [Settings](Settings)
 
-## Visualize
+</details>
+
+<details>
+<summary><h2>Visualize</h2></summary>
+
 - [Spatial view](Spatial-view)
 - [Representations](Representations)
 - [Bonds and interactions](Bonds-and-interactions)
 - [Periodic images](Periodic-images)
 - [Rendering](Rendering)
 
-## Interact
-- [Linked views](Linked-views)
+</details>
+
+<details>
+<summary><h2>Interact</h2></summary>
+
+- [Visual feedback](Linked-views)
 - [Selection](Selection)
 - [Animation](Animation)
 - [Filtering](Filtering)
 - [Periods and markers](Periods-and-markers)
 - [Keyboard and mouse](Keyboard-and-mouse)
 
-## Analyze
+</details>
+
+<details>
+<summary><h2>Analyze</h2></summary>
+
 - [Script editor](Script-editor)
 - [Attributes](Attributes)
 - [Working with series](Working-with-series)
@@ -39,18 +54,31 @@
 - [Language reference](Language-reference)
 - [Script reference window](Script-reference)
 
-**Learn**
-- [Tutorials](Tutorials)
+</details>
+
+<details>
+<summary><strong>Learn</strong></summary>
+
 - [Example workspaces](Example-workspaces)
 - [Datasets](Datasets)
 - [Videos](Videos)
 
-**Branch previews**
+</details>
+
+<details>
+<summary><strong>Branch previews</strong></summary>
+
 - [Amber support](Amber-support) (branch)
 - [DNA analysis](DNA-analysis) (branch)
 - [Movie maker](Movie-maker) (branch)
 
-**More**
+</details>
+
+<details>
+<summary><strong>More</strong></summary>
+
 - [VIAMD for VeloxChem](VeloxChem)
 - [Troubleshooting](Troubleshooting)
 - [Contributing to the docs](Contributing-to-the-docs)
+
+</details>

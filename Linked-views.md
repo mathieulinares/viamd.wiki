@@ -1,12 +1,13 @@
-# Linked views
+# Visual feedback and linked views
 
-VIAMD presents the same simulation in several views: the 3D structure, properties over time, distributions, and specialized analysis plots. Some interactions connect those views by highlighting or selecting corresponding data.
+Visual feedback helps you see what an interaction refers to, for example by highlighting atoms in the 3D view. VIAMD also links views of the same simulation: an interaction in one view can highlight or select corresponding data in another.
 
-## Examples of cross-view feedback
+## Examples
 
-- **Selection and structure:** Selections in the Ramachandran plot correspond to residues in the 3D view. In Shape Space, hovering over a point highlights its structure in 3D.
+- **Selection preview:** [Selection Query](Selection#query) highlights matching atoms as you type; apply the query to set the active selection.
+- **Selection and structure:** Selections in the [Ramachandran](Ramachandran) plot correspond to residues in the 3D view. In [Shape Space](Shape-space), hovering over a point highlights its structure in 3D.
 - **Properties and structure:** Hover over a script series in the [Timeline](Timeline) to see its associated atoms or geometry in the 3D view.
-- **Periods and distributions:** Mark a period in the Timeline and use it in [Distributions](Distributions) or a period-based analysis layer. Hovering over a period previews its distribution; hovering over a period curve highlights the matching period in the Timeline.
+- **Periods and distributions:** Mark a period in the Timeline and use it in [Distributions](Distributions) or a period-based analysis layer. Hovering over a Timeline period previews a script property's distribution; hovering over a period curve highlights the matching period in the Timeline.
 - **Current frame:** Changing the current frame updates the 3D view and analysis layers configured to show that frame. Layers displaying all frames or a named period instead summarize those frames.
 
 ## Try a simple workflow
